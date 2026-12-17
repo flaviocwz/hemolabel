@@ -68,10 +68,11 @@ window.mountDesigner = function mountDesigner(app) {
   function fit(){
     if(!root.open||!doc)return;
     rulers.update(doc,showRulers&&!preview);
-    const scale=Math.max(.1,Math.min((stage.clientWidth-56)/doc.w,(stage.clientHeight-70)/doc.h))*zoom/100;
-    sheet.style.width=doc.w*scale+'px';sheet.style.height=doc.h*scale+'px';
+    const {w,h}=preview?E.output(doc):doc;
+    const scale=Math.max(.1,Math.min((stage.clientWidth-56)/w,(stage.clientHeight-70)/h))*zoom/100;
+    sheet.style.width=w*scale+'px';sheet.style.height=h*scale+'px';
     $('dsGuides').style.backgroundSize=(scale*5)+'px '+(scale*5)+'px';
-    $('dsSize').textContent=doc.w+' × '+doc.h+' mm  ·  '+doc.dpi+' DPI';
+    $('dsSize').textContent=(preview?'Impressão · ':'Desenho · ')+w+' × '+h+' mm  ·  '+doc.dpi+' DPI';
     $('dsZoom').textContent=zoom+'%';
     $('dsMinus').disabled=zoom<=50;$('dsPlus').disabled=zoom>=300;
   }
@@ -97,7 +98,9 @@ window.mountDesigner = function mountDesigner(app) {
     for(const i of selected)mark(doc.items[i],i===pick&&$('dsRef').value==='last'?'ds-anchor':'');
   }
   function draw(){
-    const issues=E.render($('dsCanvas'),doc,dataFor($('dsSource').value!=='form'));
+    const canvas=$('dsCanvas'),values=dataFor($('dsSource').value!=='form');
+    const issues=preview?E.render(canvas,doc,values,false):E.renderDesign(canvas,doc,values);
+    if(!drag)E.thumbnail($('dsMini'),canvas,doc,preview);
     const issue=$('dsIssue');
     if(!drag)issue.hidden=!issues.length;
     if(!drag)issue.textContent=issues.length?issues.length+' aviso(s) · '+issues.slice(0,2).map(it=>nameOf(doc.items[it.i]).slice(0,35)+' ('+it.msg+')').join(' · '):'';
@@ -116,6 +119,15 @@ window.mountDesigner = function mountDesigner(app) {
     const el=current();
     $('dsName').value=doc.name;
     $('dsW').value=doc.w;$('dsH').value=doc.h;$('dsDpi').value=doc.dpi;
+    const out=E.output(doc);
+    all('[data-print-angle]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.printAngle===out.angle));
+    $('dsDegrees').textContent=out.angle===270?'−90°':out.angle+'°';
+    $('dsShape').textContent=out.format;
+    $('dsMedia').textContent=out.mm;
+    $('dsLookLabel').textContent=preview?'Voltar ao desenho':'Ver saída';
+    $('dsLook').title=preview?'Voltar ao desenho sem alterar a impressão':'Ver a posição no rolo · largura × comprimento';
+    $('dsWide').hidden=!out.warning;
+    $('dsWide').textContent=out.warning;
     const many=selected.length>1;
     $('dsMany').hidden=$('dsBatch').hidden=!many||preview;
     $('dsProps').hidden=!el||preview||many;
@@ -139,7 +151,7 @@ window.mountDesigner = function mountDesigner(app) {
       all('[data-distribute]').forEach(btn=>btn.disabled=selected.length<3);
     }
     $('dsEmpty').hidden=!!el&&!preview;
-    $('dsEmpty').textContent=preview?'Confira a amostra. Clique em Desenho para continuar editando.':'Selecione uma camada ou insira um elemento.';
+    $('dsEmpty').textContent=preview?'Esta é a posição de impressão. Confira a largura do rolo e o comprimento da etiqueta. Clique em Desenho para editar.':'Selecione uma camada ou insira um elemento.';
     if(!el||many)return;
     $('dsType').textContent=E.names[el.type];
     $('dsLock').textContent=el.locked?'Desbloquear':'Bloquear';
@@ -272,6 +284,11 @@ window.mountDesigner = function mountDesigner(app) {
   };
   $('dsEdit').onclick=()=>{preview=false;paint()};
   $('dsView').onclick=()=>{preview=true;paint()};
+  $('dsLook').onclick=()=>$(preview?'dsEdit':'dsView').click();
+  all('[data-print-angle]').forEach(btn=>btn.onclick=()=>{
+    const angle=Number(btn.dataset.printAngle);
+    if(!drag&&angle!==(doc.printRotation||0))change(()=>E.setRotation(doc,angle));
+  });
   $('dsSource').onchange=draw;
   $('dsGrid').onclick=()=>{grid=!grid;paint()};
   $('dsSnap').onclick=()=>{guides=!guides;paint()};
@@ -658,7 +675,8 @@ window.mountDesigner = function mountDesigner(app) {
       if(issues.length)throw Error('Corrija o desenho antes de publicar. '+issues[0].msg+'.');
       if(E.blank($('dsFinal')))throw Error('O desenho ficou totalmente branco. Confira cores e imagens.');
       const old=live(m.name);
-      $('dsSummary').textContent=m.name+' · '+m.w+' × '+m.h+' mm · '+m.dpi+' DPI.'+(old?' A versão publicada anteriormente será substituída.':'');
+      const out=E.output(m);
+      $('dsSummary').textContent=m.name+' · Saída '+out.spec+'. '+out.warning+(old?' A versão publicada anteriormente será substituída.':'');
       if(m.tabs){
         const unbound=m.fields.filter(f=>!m.items.some(el=>M.binding(el)&&el.field===f.id));
         if(unbound.length)$('dsSummary').textContent+=' Só no formulário, sem impressão — '+unbound.map(f=>f.title).join(', ')+'.';
@@ -696,12 +714,14 @@ window.mountDesigner = function mountDesigner(app) {
     if(!doc.items.length)return message('Adicione ao menos um elemento.');
     const source=$('dsSource').value==='form';
     const issues=E.render($('dsProof'),doc,dataFor(!source));
-    const spec=doc.w+' × '+doc.h+' mm · '+doc.dpi+' DPI · '+(source?'Dados do formulário':'Dados fictícios');
+    const out=E.output(doc);
+    const spec='Saída '+out.spec+' · '+(source?'Dados do formulário':'Dados fictícios');
     const printer=app.printer();
     const warn=issues.find(it=>it.msg!=='vazio'||doc.items[it.i].type==='text');
     $('dsSpec').textContent=spec+' · '+(printer||'Sem impressora padrão');
     $('dsMsg').textContent=warn?'Corrija o desenho antes do teste. '+warn.msg+'.':
       (issues.length?'Existem campos vazios. ':'')+'Confira a resolução e as sobreposições. Use somente dados fictícios. O ZPL contém o conteúdo da etiqueta.';
+    if(out.warning)$('dsMsg').textContent+=' '+out.warning;
     $('dsPrint').disabled=warn||!printer;
     $('dsDownload').disabled=warn;
     if(!printer&&!warn)$('dsMsg').textContent+=' Para imprimir, selecione a fila em Administração → Impressora.';
@@ -728,7 +748,7 @@ window.mountDesigner = function mountDesigner(app) {
     if(dirty()&&!confirm('Voltar sem salvar as alterações do modelo?'))return;
     root.close();clip=null;pastes=0;doc=null;drag=null;undo=[];redo=[];selected=[];
     rulers.update(null,false);$('dsMarks').replaceChildren();
-    $('dsCanvas').width=1;
+    $('dsCanvas').width=1;$('dsMini').width=1;
     $('dsNote').hidden=true;
   }
   $('dsExit').onclick=exit;

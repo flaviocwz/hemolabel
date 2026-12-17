@@ -125,3 +125,7 @@ nav{height:60px}main{margin-top:14px}aside{padding:0 14px 14px}.title,aside .tit
 @media(max-height:820px) and (min-width:901px){aside:not(.expanded) .stage{height:clamp(230px,calc(100dvh - 431px),480px)}}
 .expanded #queueSummary{display:none}
 @media(max-width:590px){.sections{grid-template-columns:1fr 1fr;margin:0 12px}.pane{padding:16px 13px}.fieldRow{grid-template-columns:1.3fr 1fr;gap:6px}.fieldRow input,.fieldRow select{font-size:12px}.grid{grid-template-columns:1fr}.logo{width:102px}.tools button[aria-label]{padding:0 5px}#connection{max-width:88px}.adminFoot{padding:10px}}
+/* Mantenha o aviso de download fora dos comandos da impressora. */
+@media(min-width:901px){
+  body>#status.success:not(:empty){left:max(15px,calc(50vw - 740px));max-width:min(45vw,610px);transform:none}
+}

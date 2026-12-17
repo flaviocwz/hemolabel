@@ -108,9 +108,10 @@ window.setupGallery=function setupGallery(app){
     canvas.setAttribute('aria-hidden','true');
     E.render(canvas,m,M.demoData(m),false);
     preview.append(canvas);
-    open.title=m.name;
+    const out=E.output(m);
+    open.title=m.name+' · Impressão '+out.spec;
     const info=node('span','lib-info');
-    info.append(node('strong','',m.name),node('span','lib-spec',m.w+' × '+m.h+' mm  ·  '+m.dpi+' DPI'));
+    info.append(node('strong','',m.name),node('span','lib-spec',out.mm+' · '+m.dpi+' DPI'+(out.angle?' · '+(out.angle===270?'−90':out.angle)+'°':'')));
     if(row.tag)info.append(node('span','lib-tag',row.tag));
     open.append(preview,info);item.append(open);
     if(!example&&row.draft){
@@ -182,7 +183,7 @@ window.setupGallery=function setupGallery(app){
       load();
       const dpi=app.dpi();
       examples=operator?[]:[{model:app.codes(),id:'dsCodes',action:'Usar exemplo com códigos'},
-        {model:{...E.example(),dpi},id:'dsDemo'},...L.examples(dpi).map(model=>({model}))].map(r=>({...r,example:true}));
+        {model:{...E.example(),dpi},id:'dsDemo'},...L.examples(dpi).map(model=>model.printRotation?{model,id:'dsPortrait',action:'Usar com saída deitada'}:{model})].map(r=>({...r,example:true}));
       filter(operator||drafts.length?'all':'examples');
     }catch(e){failure(e)}
     panel.showModal();

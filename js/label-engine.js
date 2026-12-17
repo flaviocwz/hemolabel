@@ -50,7 +50,7 @@ window.LabelEngine = (() => {
     const range=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
     const str=(v,max)=>typeof v==='string' && v.length<=max && !/[\x00-\x1f]/.test(v);
     const has=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key);
-    require(doc?.format==='HemoLabel-layout'&&[1,2,3].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
+    require(doc?.format==='HemoLabel-layout'&&[1,2,3,4].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
     require(range(doc.w,20,110)&&range(doc.h,20,200)&&[203,300].includes(doc.dpi));
     require(Array.isArray(doc.items)&&doc.items.length<=120);
     const fields=M.sanitizeFields(doc.version===1?[]:doc.fields);
@@ -67,7 +67,10 @@ window.LabelEngine = (() => {
       return clean;
     });
     const model={...empty(),fields,name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
-    if(doc.version===3){
+    // A versão 4 impede que editores antigos importem uma etiqueta e ignorem o giro.
+    if(doc.version===4)require([90,180,270].includes(doc.printRotation));
+    else require(!has(doc,'printRotation'));
+    if(doc.version===3||(doc.version===4&&has(doc,'tabs'))){
       require(Array.isArray(doc.tabs)&&doc.tabs.length>0&&doc.tabs.length<=30);
       const remaining=new Set(fields.map(f=>f.id)),titles=new Set();
       model.version=3;
@@ -80,7 +83,28 @@ window.LabelEngine = (() => {
       });
       require(!remaining.size&&list.every(el=>!M.binding(el)||fields.some(f=>f.id===el.field)));
     }else require(!Object.hasOwn(doc,'tabs')&&fields.every(f=>!['number','time'].includes(f.type)&&!(f.type==='date'&&f.initial)));
+    if(doc.version===4)setRotation(model,doc.printRotation);
     return model;
+  }
+  function setRotation(doc,angle){
+    if(![0,90,180,270].includes(angle))throw Error('Posição de impressão inválida.');
+    if(angle){
+      doc.version=4;
+      doc.printRotation=angle;
+    }else{
+      doc.version=doc.tabs?3:2;
+      delete doc.printRotation;
+    }
+  }
+  function output(doc){
+    const angle=doc.printRotation??0;
+    const swapped=angle===90||angle===270;
+    const [w,h]=swapped?[doc.h,doc.w]:[doc.w,doc.h];
+    const turn={0:'Sem giro',90:'90° à direita',180:'180°',270:'90° à esquerda'}[angle];
+    const format=w===h?'Quadrada':w>h?'Deitada':'Em pé';
+    const mm=w+' × '+h+' mm';
+    const warning=w>110?'Saída com '+w+' mm de largura. Confira se a impressora e o rolo comportam essa medida.':'';
+    return {angle,w,h,swapped,turn,format,mm,warning,spec:mm+' · '+turn+' · '+doc.dpi+' DPI'};
   }
   function value(el,data){return M.binding(el)?data[el.field]||'':el.text}
   const dims=(el,dpi)=>[el.x,el.y,el.w,el.h].map(mm=>px(mm,dpi));
@@ -129,7 +153,7 @@ window.LabelEngine = (() => {
     }
     c.restore();return warning;
   }
-  function render(canvas,doc,data,test=true){
+  function renderDesign(canvas,doc,data,test=true){
     const {dpi}=doc;
     canvas.width=px(doc.w,dpi);canvas.height=px(doc.h,dpi);
     const c=canvas.getContext('2d',{willReadFrequently:true});
@@ -156,6 +180,36 @@ window.LabelEngine = (() => {
     c.putImageData(bitmap,0,0);
     return issues;
   }
+  // Em escala 1, as matrizes usam somente coordenadas inteiras e não interpolam.
+  // O desenho mantém os eixos originais. Só a imagem final muda de orientação.
+  function transfer(dest,src,angle,mini=false,clip=src.height){
+    const sideways=angle===90||angle===270;
+    const w=sideways?src.height:src.width,h=sideways?src.width:src.height;
+    const factor=mini?Math.min(230/w,150/h):1;
+    dest.width=Math.max(1,Math.round(w*factor));dest.height=Math.max(1,Math.round(h*factor));
+    const c=dest.getContext('2d',{willReadFrequently:true});
+    c.imageSmoothingEnabled=mini;
+    if(mini){
+      c.fillStyle='#fff';c.fillRect(0,0,dest.width,dest.height);
+      c.scale(dest.width/w,dest.height/h);
+    }
+    if(angle===90)c.transform(0,1,-1,0,w,0);
+    else if(angle===180)c.transform(-1,0,0,-1,w,h);
+    else if(angle===270)c.transform(0,-1,1,0,0,h);
+    c.drawImage(src,0,0,src.width,clip,0,0,src.width,clip);
+  }
+  function thumbnail(dest,src,doc,isPreview){
+    if(isPreview)transfer(dest,src,0,true);
+    else transfer(dest,src,doc.printRotation||0,true,px(doc.h-margin,doc.dpi));
+  }
+  function render(canvas,doc,data,test=true){
+    if(!doc.printRotation)return renderDesign(canvas,doc,data,test);
+    const design=document.createElement('canvas');
+    const issues=renderDesign(design,doc,data,test);
+    transfer(canvas,design,doc.printRotation);
+    design.width=1;
+    return issues;
+  }
   // ^GFA em faixas menores que o limite de bytes por gráfico. Um bit por ponto.
   function zpl(canvas,qty=1){
     if(!Number.isInteger(qty)||qty<1||qty>100)throw Error("Quantidade inválida.");
@@ -178,5 +232,5 @@ window.LabelEngine = (() => {
   function blank(canvas){
     return !canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.includes(0);
   }
-  return {empty,example,item,icons,names,margin,demo,clamp,round,parse,render,zpl,blank};
+  return {empty,example,item,icons,names,margin,demo,clamp,round,parse,render,renderDesign,thumbnail,output,setRotation,zpl,blank};
 })();

@@ -101,7 +101,24 @@ window.LabelLibrary=(()=>{
         a('field',26,43,34,8,{field:'extra_volume',size:4.2,align:'right'}),
         a('qr',65,19,31,31,{field:'extra_volume',fixed:false,text:'TESTE'})
       ]};
-    return [stock,shipping];
+    const portrait={...E.empty(),name:'Rastreio vertical',w:60,h:100,dpi,items:[
+      a('box',3,3,54,12,{fill:true}),
+      a('icon',5,5,8,8,{white:true}),
+      a('text',15,5,39,8,{text:'RASTREIO',size:5.1,white:true}),
+      a('text',4,18,52,5,{text:'NÚMERO DA BOLSA',size:3}),
+      a('field',4,23,52,10,{field:'bag',size:6.4}),
+      a('barcode',3,34,54,13,{field:'bag',fixed:false}),
+      a('line',3,50,54,.4),
+      a('text',4,52,52,5,{text:'INSTITUIÇÃO',size:2.7}),
+      a('field',4,57,52,6,{field:'institution',size:3.5}),
+      a('line',3,65,54,.4),
+      a('icon',4,69,7,7,{icon:'Calendário'}),
+      a('text',4,77,27,5,{text:'DATA DE ENVIO',size:2.7}),
+      a('field',4,82,27,7,{field:'sent',size:4}),
+      a('qr',32,67,25,25,{field:'bag',fixed:false})
+    ]};
+    E.setRotation(portrait,90);
+    return [stock,shipping,portrait];
   }
   return {clean,parse,key,same,available,backup,restore,examples};
 })();

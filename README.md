@@ -1,15 +1,33 @@
-# HemoLabel 3.8
+# HemoLabel 3.9
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-- [Guia ilustrado do Designer 3.8](Guia-Designer-3.8.pdf) · 9 páginas
+- [Guia ilustrado do Designer 3.9](Guia-Designer-3.9.pdf) · 10 páginas
 - [Manual do formulário original 2.3](Manual-HemoLabel-2.3.pdf) · 12 páginas
 - [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
 - [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
 ## Antes de trocar de pasta
 
-Nas versões 3.5 a 3.7, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.8, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+Nas versões 3.5 a 3.8, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.9, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+
+## Desenhar em pé e imprimir de lado
+
+1. Abra **Administração → Padrões → Designer de etiquetas**. Escolha um modelo salvo ou experimente **Modelos → Exemplos → Rastreio vertical**.
+2. Mantenha o desenho na posição mais fácil de ler. No painel direito, em **Posição de impressão**, escolha para onde deve ir o topo do desenho.
+
+| Opção | Giro no papel | Saída de um desenho de 60 × 100 mm |
+| --- | --- | --- |
+| Normal | Sem giro | 60 × 100 mm |
+| Direita | 90° no sentido horário | 100 × 60 mm |
+| Esquerda | 90° no sentido anti-horário | 100 × 60 mm |
+| Invertida | 180° | 60 × 100 mm |
+
+3. Clique em **Ver saída**. A primeira medida é a largura através do rolo e a segunda é o comprimento na direção de avanço. Compare com a mídia e a largura útil do cabeçote. Acima de 110 mm de largura há um aviso adicional. A largura real depende do equipamento, mesmo abaixo desse limite. O aplicativo não reduz a imagem para caber.
+4. Use **Salvar** e **Testar**. Confira uma amostra na impressora com dados fictícios. Após aprovação, use **Publicar**. Um rascunho alterado precisa ser publicado novamente para mudar a saída do operador.
+5. Na tela do operador, **Ver desenho** permite ler o modelo em sua posição original. **Ver impressão** mostra a posição salva. O botão de girar a prévia e o zoom continuam afetando apenas a visualização.
+
+A posição acompanha cada desenho na galeria, na publicação, na cópia, na exportação JSON e no backup. Modelos anteriores abrem sem giro. Modelos com giro usam a versão 4 do formato de desenho e exigem HemoLabel 3.9 ou posterior. As versões anteriores não conseguem restaurar um pacote que contenha esse formato. Selecionar **Normal** volta ao formato anterior do modelo. Os três modelos originais do sistema mantêm o ZPL original.
 
 ## Formulários por setor
 
@@ -21,7 +39,7 @@ Nas versões 3.5 a 3.7, salve os desenhos e abra **Administração → Padrões 
 6. Confira os vínculos, os textos longos e a leitura dos códigos no equipamento. Use **Testar** e publique somente após a aprovação do setor. O operador pode escolher o modelo em **Meus modelos**. Para iniciar sempre nele, selecione-o em **Administração → Setores → Ao iniciar o HemoLabel** e salve as configurações. Se a publicação estiver indisponível, o sistema avisa e abre o modelo original configurado.
 7. Ao conferir ou imprimir, o sistema abre a aba do primeiro campo obrigatório pendente. Use **Limpar** para recomeçar com os valores iniciais. O formulário de cada setor acompanha o modelo no **Backup da galeria**. A escolha do setor inicial fica no backup de configurações. Após restaurar, teste e publique os rascunhos novamente.
 
-Um setor corresponde a um modelo com formulário próprio. Para várias etiquetas do mesmo setor, crie cópias na galeria e dê nomes distintos. As cópias são independentes. Os setores organizam o trabalho no navegador e não controlam o acesso. Use a versão 3.8 ou posterior para abrir os modelos com abas.
+Um setor corresponde a um modelo com formulário próprio. Para várias etiquetas do mesmo setor, crie cópias na galeria e dê nomes distintos. As cópias são independentes. Os setores organizam o trabalho no navegador e não controlam o acesso. Use a versão 3.8 ou posterior para abrir os modelos com abas sem giro.
 
 ## Como começar no Windows
 
@@ -68,17 +86,17 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 
 ## Galeria de modelos
 
-- Abra **Modelos** no Designer para ver os rascunhos. A aba **Exemplos** traz quatro desenhos para adaptar, incluindo lote e validade, com Data Matrix, e destino e volume, com QR Code. As miniaturas mostram valores de exemplo e os textos fixos do desenho.
+- Abra **Modelos** no Designer para ver os rascunhos. A aba **Exemplos** traz cinco desenhos para adaptar, incluindo lote e validade, com Data Matrix, e destino e volume, com QR Code. As miniaturas mostram valores de exemplo e os textos fixos do desenho.
 - Clique na **estrela** para marcar um favorito. A marcação fica neste navegador e é compartilhada pelas duas galerias. A busca aceita parte do nome ou da categoria, mesmo sem acentos.
 - Em **Organizar**, escolha ou digite uma categoria, crie uma cópia com outro nome ou retire a publicação. Para excluir um desenho publicado, retire-o do formulário primeiro.
 - O selo **Rascunho alterado** indica que o desenho salvo difere do modelo em uso. A galeria do operador mostra apenas a versão publicada. Alterar a categoria ou marcar um favorito não muda a etiqueta impressa.
 - Use **Backup da galeria** depois de salvar as alterações. O arquivo JSON contém todos os rascunhos, categorias e favoritos e inclui uma cópia da versão publicada quando ela difere do rascunho. As configurações, a fila, o cadastro de responsáveis e o preenchimento do formulário ficam fora desse arquivo.
-- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6 ou 3.7. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
+- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6, 3.7 ou 3.8. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
 - A seleção de arquivos aceita até 24 MB no total. O espaço disponível no navegador pode ser menor. Se a gravação falhar, guarde os arquivos exportados e confira o espaço disponível.
 
 ## Ferramentas e limites
 
-- Textos, retângulos, elipses, linhas e sete símbolos, com rotação em passos de 90°, ordem, bloqueio, duplicação e histórico. A prévia de desenho traz a marca de teste nos 5 mm inferiores. Essa área fica vazia na versão publicada.
+- Textos, retângulos, elipses, linhas e sete símbolos, com rotação em passos de 90°, ordem, bloqueio, duplicação e histórico. O desenho e a amostra reservam uma faixa de teste nos 5 mm inferiores do desenho. A faixa gira junto com a etiqueta e fica em branco na versão publicada.
 - Além dos 14 campos originais, cada modelo pode ter até 30 campos de texto livre, data ou lista, com preenchimento obrigatório ou opcional. Texto e lista aceitam valores iniciais. Os campos usados em códigos sempre exigem valor.
 - Code 128 usa caracteres ASCII imprimíveis. QR Code e Data Matrix aceitam acentos em UTF-8. Cada código suporta até 160 caracteres, conforme o tamanho disponível. Deixe espaço livre. Teste no leitor correto, inclusive entradas longas e zeros à esquerda. Os códigos são genéricos. O sistema não verifica conformidade com regras de identificação como ISBT 128 ou GS1.
 - PNG, JPEG, WebP e SVG simples de até 4 MB. O editor converte as imagens para preto e branco e as incorpora ao modelo. No máximo 12 imagens e 120 elementos por desenho. Use o botão de códigos para valores variáveis.
@@ -90,7 +108,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. O painel é local e não tem controle de acesso. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.8, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.9, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
@@ -98,9 +116,15 @@ A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não
 
 A seleção por moldura e a referência no último item seguem a documentação do CorelDRAW sobre [seleção](https://product.corel.com/help/CorelDRAW/540111148/CorelDRAW-pt-BR/CorelDRAW-Select-objects.html) e [alinhamento e distribuição](https://product.corel.com/help/CorelDRAW/540111148/CorelDRAW-pt-BR/CorelDRAW-Align-and-distribute-objects.html). O Illustrator descreve [guias inteligentes](https://helpx.adobe.com/illustrator/desktop/measure-and-align/grids-and-guides/work-with-smart-guides.html) e [réguas](https://helpx.adobe.com/illustrator/desktop/measure-and-align/grids-and-guides/about-rulers.html). No HemoLabel, a área útil preserva os 5 mm inferiores do teste. As ferramentas de alinhamento funcionam localmente sem instalar bibliotecas adicionais.
 
+### Orientação da mídia em ZPL
+
+A documentação da Zebra explica que [^PO](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-po.html) inverte a impressão em 180° e que [^FW](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-fw.html) atua sobre campos que aceitam orientação. O Designer já envia gráficos [^GF](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-gf.html). Por isso, o motor gira o bitmap binário com coordenadas inteiras antes de empacotar as linhas. A 90° ou 270°, a largura em pontos [^PW](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-pw.html) e o comprimento [^LL](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-zpl-zpl-commands/r-zpl-ll.html) trocam de valor. A contagem de bytes por linha e as faixas são calculadas depois do giro. Nenhum ajuste permanente de orientação é enviado à impressora.
+
+O [NIIMBlue](https://github.com/MultiMote/niimblue/blob/main/src/components/dialogs/LabelPropsEditor.svelte) separa a direção de impressão e a largura na cabeça térmica. O [zpl-image](https://github.com/metafloor/zpl-image/blob/master/zpl-image.js) trata as quatro orientações antes da codificação. O [brother_ql](https://github.com/pklaus/brother_ql/blob/master/brother_ql/conversion.py) confere as dimensões depois da rotação. São referências técnicas. A implementação do HemoLabel usa o Canvas local do navegador, sem novas dependências.
+
 ## Desenvolvimento
 
-Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py`, `python tests/shortcuts.py` e `python tests/sectors.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os quatro exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos. O sexto testa a criação, o setor inicial, as abas, a validação de campos, a restauração e a separação de rascunhos e publicações.
+Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py`, `python tests/shortcuts.py`, `python tests/sectors.py` e `python tests/orientation.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os cinco exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos. O sexto testa a criação, o setor inicial, as abas, a validação de campos, a restauração e a separação de rascunhos e publicações. O sétimo reconstrói as imagens do ZPL, compara os pixels nas quatro posições em 203 e 300 DPI, decodifica os códigos e verifica a impressão simulada pelo QZ Tray.
 
 Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 

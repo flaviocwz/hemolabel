@@ -167,7 +167,7 @@ window.setupPublished = function setupPublished(app){
       if(E.blank(canvas))
         throw Error('A etiqueta ficou em branco. Confira os campos e o desenho.');
     }catch(e){warning=e.message||'Não foi possível conferir a publicação.'}
-    labelPreview.bitmap(canvas,active,warning);
+    labelPreview.bitmap(canvas,active,warning||E.output(active).warning);
     return warning;
   }
   function validate(){
@@ -180,7 +180,9 @@ window.setupPublished = function setupPublished(app){
   function confirmPrint(){
     const data=values(),fields=app.prefs().fields;
     const lines=Array.from(active.tabs?extras.map(f=>f.id):used,id=>(fields[id]||extras.find(f=>f.id===id)).title+' · '+(data[id]||'—'));
+    const out=E.output(active);
     return confirm(['Conferir impressão de “'+active.name+'”',...lines,
+      'Saída · '+out.mm+' · '+out.turn,...(out.warning?[out.warning]:[]),
       'Fila · '+$('printerName').value+' · '+active.dpi+' DPI','Cópias · '+$('qty').value,
       'Conferiu os campos, os códigos e a etiqueta selecionada?'].join('\n'));
   }

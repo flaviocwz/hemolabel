@@ -1,9 +1,22 @@
-﻿HemoLabel 3.8 | Designer de etiquetas
+﻿HemoLabel 3.9 | Designer de etiquetas
 
-Já usa a 3.7? Antes de trocar de pasta, salve as alterações e faça uma cópia
+Já usa a 3.8? Antes de trocar de pasta, salve as alterações e faça uma cópia
 em Designer de etiquetas > Modelos > Backup da galeria. Exporte separadamente
-as configurações e os responsáveis. Mantenha a pasta antiga. Na 3.8, use
+as configurações e os responsáveis. Mantenha a pasta antiga. Na 3.9, use
 Modelos > Restaurar galeria. Os desenhos voltam como rascunhos.
+
+Desenhar em pé e imprimir de lado (página 10 do guia)
+1. Abra Administração > Padrões > Designer de etiquetas.
+2. Clique em Modelos > Exemplos > Rastreio vertical ou abra seu modelo.
+3. Em Posição de impressão, escolha Direita ou Esquerda para imprimir de lado.
+   Invertida gira 180 graus. Normal mantém o desenho como foi criado.
+4. Clique em Ver saída. Um desenho de 60 x 100 mm, girado para a direita,
+   sai com 100 mm de largura no rolo e 60 mm de comprimento.
+5. Confira se a largura cabe na impressora. Salve e teste com dados fictícios.
+   Leia os códigos no leitor do setor. Após aprovação, publique de novo.
+6. Na tela de impressão, Ver desenho e Ver impressão só mudam a visualização.
+   A posição fica salva no modelo e no backup. Para abrir modelos girados,
+   use o HemoLabel 3.9 ou mais recente. Os desenhos antigos abrem sem giro.
 
 Criar o formulário de outro setor (páginas 8 e 9 do guia)
 1. Abra Administração > Setores. Clique em Novo setor ou Exemplo de estoque.
@@ -23,10 +36,10 @@ Criar o formulário de outro setor (páginas 8 e 9 do guia)
    ajuste os títulos no Designer. Um campo sem vínculo só aparece na tela.
    Campos usados em códigos exigem preenchimento.
 7. O backup da galeria inclui abas e campos. Exporte as configurações à parte.
-   Os setores não separam permissões. Use a versão 3.8 para abrir esses arquivos.
+   Os setores não separam permissões. Use a versão 3.9 para abrir esses arquivos.
 
-Abra Guia-Designer-3.8.pdf. A primeira página mostra como usar as etiquetas
-publicadas. As outras oito páginas explicam como criar modelos e fazer cópias.
+Abra Guia-Designer-3.9.pdf. A primeira página mostra como usar as etiquetas
+publicadas. As outras nove páginas explicam como criar modelos e fazer cópias.
 Para experimentar códigos de barras e QR Code, escolha Modelos > Exemplos >
 Usar exemplo com códigos no Designer.
 
@@ -36,7 +49,7 @@ Usar exemplo com códigos no Designer.
 4. Use Desenho para editar e Prévia para conferir. Teste com dados fictícios.
 5. Dê um nome e clique em Salvar. Reabra pela lista em Modelos.
 6. Use Testar para baixar ZPL ou imprimir uma amostra com a fila configurada.
-   A faixa inferior é de teste. Não use a amostra em atendimento.
+   A faixa de teste gira com a etiqueta. Não use a amostra em atendimento.
 7. Confira a impressão e leia os códigos com o leitor do setor. Somente depois
    da aprovação do setor, clique em Publicar. A etiqueta publicada sai sem
    a faixa de teste. Os últimos 5 mm ficam livres.
@@ -99,7 +112,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.8, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.9, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.
@@ -148,7 +161,7 @@ Administração
   O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
 
 Como testar
-1. Extraia a pasta HemoLabel-3.8 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-3.9 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
@@ -156,7 +169,7 @@ Como testar
 3. Use dados fictícios. O campo Hospital aceita texto livre. Cadastre um nome
    de teste pelo botão ao lado de Responsável pela compatibilidade.
 4. Escolha o modelo e a resolução real do cabeçote. Confira os textos.
-   O controle de fonte altera a impressão. Zoom e rotação só alteram a tela.
+   O controle de fonte altera a impressão. O botão de girar a prévia só altera a tela.
    Clique no percentual para ajustar à janela. Esc fecha a tela cheia.
 5. Clique no indicador QZ Tray no cabeçalho e em Localizar impressoras. Selecione a
    fila correta. Confira fila, modelo, quantidade e resolução na confirmação.
@@ -186,10 +199,11 @@ Use apenas armazenamento autorizado e protegido.
 Verificação da versão
 Em Chromium, com servidor local de teste, 24 combinações com dados fictícios
 produziram ZPL idêntico ao gerado pelo app.js fornecido. O envio ao QZ Tray
-foi simulado nos três modelos. Os quatro exemplos do Designer produziram ZPL
-idêntico ao da versão 3.7 em 16 comparações a 203 e 300 DPI.
-Abertura direta no Windows e impressão em
-hardware real ainda precisam de teste. O botão de impressão agora confirma
+foi simulado nos três modelos. Os quatro exemplos anteriores produziram ZPL
+idêntico ao da versão 3.8 em 16 comparações a 203 e 300 DPI.
+O teste das quatro posições conferiu os pontos da imagem e a leitura dos
+códigos nas duas resoluções. A abertura direta no Windows e a impressão
+em hardware real ainda precisam de teste. O botão de impressão agora confirma
 a fila após a conexão. O arquivo js/qz-tray.js permanece inalterado, sob
 LGPL 2.1. Consulte js/LICENCA-QZ.txt. A marca no cabeçalho é uma aproximação
 vetorial da imagem enviada, em assets/hemolabel.svg.

@@ -14,7 +14,7 @@ def open_gallery():
 def shot(name):
  if os.getenv('SAVE_SCREENSHOTS'):
   t.wait_for_timeout(160)
-  t.locator('#dsShelf').screenshot(path=name+'38.png')
+  t.locator('#dsShelf').screenshot(path=name+'39.png')
 def drafts():
  return t.evaluate("JSON.parse(localStorage.getItem('hemolabel.designer.v2')||'[]')")
 def live():
@@ -31,15 +31,15 @@ def backup():
 def card(i=0):return t.locator('.lib-card').nth(i)
 t.fill('#patient','PRIVADO-NUNCA-EXPORTAR')
 open_gallery()
-assert t.locator('.lib-card').count()==4 and t.is_disabled('#libBackup')
+assert t.locator('.lib-card').count()==5 and t.is_disabled('#libBackup')
 shot('examples')
-# Os quatro exemplos iniciais devem aceitar 203 e 300 dpi sem alertas.
+# Os cinco exemplos iniciais devem aceitar 203 e 300 dpi sem alertas.
 for dpi in ['203','300']:
- for i in range(4):
+ for i in range(5):
   click('libExamples');card(i).locator('.lib-open').click()
   t.select_option('#dsDpi',dpi)
   assert not t.inner_text('#dsIssue'),(dpi,i,t.inner_text('#dsIssue'))
-  if dpi=='203':
+  if dpi=='203' and i<4:
    click('dsSave')
    if i in (0,2,3):publish()
   click('dsLibrary')

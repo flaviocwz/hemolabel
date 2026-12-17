@@ -11,7 +11,11 @@ const labelPreview = (() => {
     parent.append(el);
     return el;
   }
+  let printAngle=0;
   function fit() {
+    $('viewCaption').hidden=!!printAngle;
+    $('switchView').hidden=!printAngle;
+    $('switchView').textContent=angle?'Ver impressão':'Ver desenho';
     if (!root) return;
     const swapped = angle % 180 !== 0;
     const [width,height] = swapped ? [h,w] : [w,h];
@@ -34,6 +38,7 @@ const labelPreview = (() => {
   $('minus').onclick=()=>resize(zoom-25);
   $('plus').onclick=()=>resize(zoom+25);
   $('zoom').onclick=()=>resize(100);
+  $('switchView').onclick=()=>{angle=angle?0:360-printAngle;resize(zoom)};
   $('turn').onclick=()=>{angle=(angle+90)%360;resize(zoom)};
   function expand() {
     const active=viewer.classList.toggle('expanded');
@@ -51,11 +56,13 @@ const labelPreview = (() => {
     return raw.replace(/(?:_[a-f0-9]{2})+/gi,seq=>decoder.decode(Uint8Array.from(seq.match(/[a-f0-9]{2}/gi),v=>parseInt(v,16))));
   }
   function render(zpl, mode, dpi) {
+    printAngle=0;
     const dual=mode==='dual';
     if (mode!==model) {angle=dual?270:0; model=mode;zoom=100;resetCenter=true}
     w=Number(zpl.match(/\^PW(\d+)/)[1]);
     h=Number(zpl.match(/\^LL(\d+)/)[1]);
     const mm = d => Math.round(d*25.4/dpi);
+    $('mediaSpec').title='';
     $('mediaSpec').textContent=(dual?mm(h)+' × '+mm(w):mm(w)+' × '+mm(h))+' mm';
     const warnings=new Set(), boxes=[];
     if(dual && dpi!==203) warnings.add('Modelo fixo de 960 × 640 pontos. A 300 DPI, a área fica menor. Confira a mídia.');
@@ -115,13 +122,18 @@ const labelPreview = (() => {
   }
   function bitmap(canvas,doc,message){
     w=canvas.width;h=canvas.height;
-    if(model!=='pub:'+doc.name){angle=0;zoom=100;resetCenter=true;model='pub:'+doc.name}
+    const out=LabelEngine.output(doc);
+    if(model!=='pub:'+doc.name||printAngle!==out.angle){
+      angle=0;zoom=100;resetCenter=true;model='pub:'+doc.name;
+    }
+    printAngle=out.angle;
     const fragment=document.createDocumentFragment();
     root=node(fragment,'svg',{role:'img','aria-label':'Prévia do modelo '+doc.name});
     drawing=node(root,'g',{});
     node(drawing,'image',{width:w,height:h,href:canvas.toDataURL()});
     paper.replaceChildren(fragment);
-    $('mediaSpec').textContent=doc.w+' × '+doc.h+' mm';
+    $('mediaSpec').textContent=(out.angle?'Saída · ':'')+out.mm;
+    $('mediaSpec').title='Impressão · '+out.spec;
     $('warning').textContent=message;
     fit();
   }
