@@ -46,6 +46,7 @@ window.setupPublished = function setupPublished(app){
   function check(model){
     if(!app.inSync())throw Error('Reabra o sistema para conferir a configuração salva.');
     if(!model.items.length)throw Error('O modelo está vazio.');
+    if(model.tabs)return;
     const prefs=app.prefs(),names=new Set(Object.values(prefs.fields).map(f=>f.title.toLowerCase()));
     for(const id of bindings(model)){
       const field=prefs.fields[id];
@@ -77,15 +78,51 @@ window.setupPublished = function setupPublished(app){
     $('dpi').disabled=!!active;
     if(active)$('dpi').value=active.dpi;
   }
+  let tabIndex=0;
+  function showTab(i){
+    if(!active?.tabs)return;
+    tabIndex=i;
+    const tab=active.tabs[i];
+    Array.from($('opTabs').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
+    $('opBack').disabled=i===0;$('opNext').disabled=i===active.tabs.length-1;
+    $('opProgress').textContent='Aba '+(i+1)+' de '+active.tabs.length;
+    for(const f of extras)$(f.id).closest('.field').hidden=!tab.ids.includes(f.id);
+  }
+  function tabControls(){
+    const tabs=active?.tabs||[],steps=$('opSteps'),bar=$('opTabs');
+    bar.hidden=!tabs.length;steps.hidden=tabs.length<2;
+    const button=(text,fn,id)=>{
+      const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;if(id)b.id=id;return b;
+    };
+    bar.replaceChildren(...tabs.map((g,i)=>button(g.title,()=>showTab(i))));
+    const progress=document.createElement('span');progress.id='opProgress';
+    steps.replaceChildren(button('← Anterior',()=>showTab(tabIndex-1),'opBack'),progress,
+      button('Próxima →',()=>showTab(tabIndex+1),'opNext'));
+    showTab(0);
+  }
+  function validateTabs(){
+    for(const [i,g] of active.tabs.entries()){
+      for(const id of g.ids){
+        const el=$(id);
+        if(!el.validity.valid||el.required&&!el.value.trim()){
+          showTab(i);el.focus();el.reportValidity();
+          app.error('Confira “'+extras.find(f=>f.id===id).title+'” na aba “'+g.title+'”.');return false;
+        }
+      }
+    }
+    return true;
+  }
   function select(model){
     if(!active&&model)previousDpi=$('dpi').value;
     if(active&&!model)$('dpi').value=previousDpi;
     active=model;
     used=active?bindings(active):new Set();
     extras=active?active.fields.filter(f=>used.has(f.id)):[];
+    if(active?.tabs)extras=active.tabs.flatMap(tab=>tab.ids.map(id=>model.fields.find(f=>f.id===id)));
+    $('formHeading').textContent=active?.tabs?active.name:'Dados da etiqueta';
     $('customInputs').hidden=!extras.length;
     $('noFields').hidden=!active||!!used.size;
-    $('extraLegend').textContent=active?.name||'';
+    $('extraLegend').textContent=active?.tabs?'Dados do setor':active?.name||'';
     $('extraFields').replaceChildren();
     for(const f of extras){
       const box=document.createElement('div'),label=document.createElement('label');
@@ -95,15 +132,13 @@ window.setupPublished = function setupPublished(app){
       if(required){
         const mark=document.createElement('span');mark.className='req';mark.textContent=' *';label.append(mark);
       }
-      const ctrl=document.createElement(f.type==='list'?'select':'input');
-      ctrl.id=f.id;ctrl.required=required;ctrl.autocomplete='off';
-      if(f.type==='list')ctrl.replaceChildren(new Option('Selecione',''),...f.options.map(s=>new Option(s,s)));
-      else{ctrl.type=f.type;ctrl.maxLength=160}
-      ctrl.value=f.initial;
+      const ctrl=SectorForms.input(f,app.date);
+      ctrl.id=f.id;ctrl.required=required;
+      ctrl.dataset.initial=ctrl.value;
       ctrl.oninput=ctrl.onchange=app.refresh;
       box.append(label,ctrl);$('extraFields').append(box);
     }
-    visible();sync(false);
+    tabControls();visible();sync(false);
   }
   function extraValues(formatted=true){
     return Object.fromEntries(extras.map(f=>{
@@ -144,7 +179,7 @@ window.setupPublished = function setupPublished(app){
   }
   function confirmPrint(){
     const data=values(),fields=app.prefs().fields;
-    const lines=Array.from(used,id=>(fields[id]||extras.find(f=>f.id===id)).title+' · '+(data[id]||'—'));
+    const lines=Array.from(active.tabs?extras.map(f=>f.id):used,id=>(fields[id]||extras.find(f=>f.id===id)).title+' · '+(data[id]||'—'));
     return confirm(['Conferir impressão de “'+active.name+'”',...lines,
       'Fila · '+$('printerName').value+' · '+active.dpi+' DPI','Cópias · '+$('qty').value,
       'Conferiu os campos, os códigos e a etiqueta selecionada?'].join('\n'));
@@ -163,7 +198,7 @@ window.setupPublished = function setupPublished(app){
       if(!same(active,model))app.change(model);
       return same(active,model);
     },
-    extraValues,confirmPrint,zpl:q=>E.zpl(canvas,q),
-    filled:()=>extras.some(f=>$(f.id).value!==f.initial),
+    extraValues,validateTabs,confirmPrint,zpl:q=>E.zpl(canvas,q),
+    filled:()=>extras.some(f=>$(f.id).value!==$(f.id).dataset.initial),
     restore:data=>extras.forEach(f=>$(f.id).value=data[f.id]||'')};
 };

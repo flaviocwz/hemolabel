@@ -180,7 +180,8 @@ window.mountDesigner = function mountDesigner(app) {
   }
   function paint(scroll=false){
     if(!doc)return;
-    const next={...app.fields(),...Object.fromEntries(doc.fields.map(f=>[f.id,f.title]))};
+    $('dsExtras').textContent=doc.tabs?'Abas e campos':'+ Campos extras';
+    const next={...(doc.tabs?{}:app.fields()),...Object.fromEntries(doc.fields.map(f=>[f.id,f.title]))};
     if(JSON.stringify(titles)!==JSON.stringify(next)){
       titles=next;
       $('dsField').replaceChildren(...Object.entries(titles).map(([id,name])=>new Option(name,id)));
@@ -207,7 +208,7 @@ window.mountDesigner = function mountDesigner(app) {
     if(doc.items.length>=120)return message('Limite de 120 elementos por modelo.');
     const [w,h]={text:[36,7],field:[58,8],icon:[9,9],circle:[14,14],box:[32,14],line:[38,.5],barcode:[54,12],qr:[21,21],matrix:[21,21],image:[28,18]}[type];
     const el=E.item(type,0,0,Math.min(w,doc.w-2),Math.min(h,height()-2));
-    if(M.isCode(el))Object.assign(el,{fixed:false,field:'bag',text:'000123456'});
+    if(M.isCode(el))Object.assign(el,{fixed:false,field:doc.tabs?doc.fields[0].id:'bag',text:'000123456'});
     if(type==='image')el.image=image;
     if(type==='field')el.field=$('dsField').options[0].value;
     position(el,(doc.w-el.w)/2,(height()-el.h)/2);
@@ -237,6 +238,7 @@ window.mountDesigner = function mountDesigner(app) {
     $('exRemove').hidden=!f;fieldType();
   }
   $('dsExtras').onclick=()=>{
+    if(doc.tabs)return openForm(doc,next=>change(()=>{doc=next;choose([]);preview=false}),false,true);
     $('exPick').replaceChildren(new Option('+ Novo campo',''),...doc.fields.map(f=>new Option(f.title,f.id)));
     editField();$('dsManage').showModal();$('exName').focus();
   };
@@ -358,8 +360,13 @@ window.mountDesigner = function mountDesigner(app) {
     let batch;
     try{batch=clipboard.prepare(doc,source,exact,duplicate?0:pastes)}
     catch(e){return message(e.message)}
+    if(doc.tabs&&batch.items.some(el=>M.binding(el)&&!el.field.startsWith('extra_')))
+      return message('Este setor usa campos próprios. Insira um Campo e escolha o vínculo.');
+    if(!doc.tabs&&batch.fields.some(f=>['number','time'].includes(f.type)||f.type==='date'&&f.initial))
+      return message('Este tipo de campo requer um modelo de setor.');
     const extra=batch.fields.length-doc.fields.length;
     change(()=>{
+      if(doc.tabs)doc.tabs.at(-1).ids.push(...batch.fields.slice(doc.fields.length).map(f=>f.id));
       doc.fields=batch.fields;
       doc.items.push(...batch.items);
       choose(batch.ids);
@@ -652,6 +659,10 @@ window.mountDesigner = function mountDesigner(app) {
       if(E.blank($('dsFinal')))throw Error('O desenho ficou totalmente branco. Confira cores e imagens.');
       const old=live(m.name);
       $('dsSummary').textContent=m.name+' · '+m.w+' × '+m.h+' mm · '+m.dpi+' DPI.'+(old?' A versão publicada anteriormente será substituída.':'');
+      if(m.tabs){
+        const unbound=m.fields.filter(f=>!m.items.some(el=>M.binding(el)&&el.field===f.id));
+        if(unbound.length)$('dsSummary').textContent+=' Só no formulário, sem impressão — '+unbound.map(f=>f.title).join(', ')+'.';
+      }
       $('dsApproved').checked=false;$('dsRelease').disabled=true;
       $('dsApproved').onchange=()=>$('dsRelease').disabled=!$('dsApproved').checked;
       $('dsRelease').onclick=()=>{
@@ -723,12 +734,56 @@ window.mountDesigner = function mountDesigner(app) {
   $('dsExit').onclick=exit;
   root.oncancel=e=>{e.preventDefault();if(drag)finish(false);else if(!preview&&(multi||selected.length))$('dsClear').click();else exit()};
   window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
-  $('launchDesigner').onclick=()=>{
+  const openForm=SectorForms.mount(app);
+  function configure(draft,example=false){
+    try{
+      const {list,raw}=read();
+      if(draft){
+        const fresh=list.find(d=>L.key(d.name)===L.key(draft.name));
+        if(!fresh||!L.same(fresh,draft))throw Error('Modelo alterado em outra aba. Reabra Setores.');
+      }
+      openForm(draft,next=>{
+        const idx=list.findIndex(d=>L.key(d.name)===L.key(next.name));
+        if(idx>=0&&(!draft||L.key(draft.name)!==L.key(next.name)))throw Error('Nome já usado. Escolha outro nome para este modelo.');
+        if(idx>=0){
+          if(list[idx].catalog)next.catalog=list[idx].catalog;
+          list[idx]=next;
+        }else list.push(next);
+        write(list,raw);startDesigner(L.clean(next));
+      },example);
+    }catch(e){$('adminMsg').textContent=storageError(e)}
+  }
+  $('scNew').onclick=()=>configure(null);
+  $('scExample').onclick=()=>configure(null,true);
+  $('scOriginal').onclick=()=>configure(null,'original');
+  function sectorList(){
+    try{
+      const {list}=read(),live=app.pub.list().filter(m=>m.tabs);
+      const drafts=list.filter(d=>d.tabs);
+      const rows=drafts.map(d=>{
+        const row=document.createElement('div'),info=document.createElement('span'),title=document.createElement('strong'),edit=document.createElement('button');
+        title.textContent=d.name;const published=live.find(m=>L.key(m.name)===L.key(d.name));
+        info.append(title,d.tabs.length+(d.tabs.length===1?' aba · ':' abas · ')+d.fields.length+(d.fields.length===1?' campo · ':' campos · ')+(!published?'Rascunho':L.same(d,published)?'Publicado':'Rascunho alterado'));
+        edit.textContent='Editar';edit.onclick=()=>configure(L.clean(d));row.append(info,edit);return row;
+      });
+      $('scList').replaceChildren(...rows);
+      if(!rows.length)$('scList').textContent='Comece em branco ou adapte o exemplo de estoque.';
+      const select=$('pStartup'),choice=select.value||select.dataset.initial||'';
+      select.replaceChildren(new Option('Modelo original definido em Padrões',''),...live.map(m=>new Option(m.name,m.name)));
+      if(choice&&!live.some(m=>m.name===choice))select.add(new Option('Indisponível · '+choice,choice));
+      select.value=choice;
+    }catch(e){$('adminMsg').textContent=storageError(e)}
+  }
+  $('pStartup').onchange=()=>{$('pStartup').dataset.initial=$('pStartup').value};
+  $('printer').addEventListener('sectors',sectorList);
+  root.addEventListener('close',()=>{if(!$('sectors').hidden)sectorList()});
+  function startDesigner(model){
     titles=app.fields();
     $('dsField').replaceChildren(...Object.entries(titles).map(([id,name])=>new Option(name,id)));
     $('dsIcon').replaceChildren(...Object.keys(E.icons).map(name=>new Option(name,name)));
-    root.showModal();load({...E.example(),dpi:app.dpi()},true);
+    root.showModal();load(model||{...E.example(),dpi:app.dpi()},!model);
     try{storedRaw=read().raw}catch(e){message(storageError(e))}
     $('dsEdit').focus();
-  };
+  }
+  $('launchDesigner').onclick=()=>startDesigner();
 };

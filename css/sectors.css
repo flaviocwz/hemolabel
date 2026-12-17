@@ -1,0 +1,47 @@
+@media(min-width:591px){#printer .sections{grid-template-columns:repeat(5,1fr)}}
+#scList{background:var(--ds-rail,#eff5fb);padding:10px 15px;border-radius:12px;margin:16px 0;font-size:13px}
+#scList>div,#opSteps{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+#scList>div+div{border-top:1px solid var(--line)}
+#scList strong{display:block;font-size:15px;margin-bottom:5px;overflow-wrap:anywhere}
+#scEditor{width:min(1060px,96vw);padding:24px;color:var(--ds-ink);background:var(--ds-panel);overflow:auto}
+#scEditor h2{font-size:22px}
+#scEditor h3{font-size:16px;letter-spacing:0;text-transform:none;margin:0}
+#scEditor label{display:block;font-size:13px;font-weight:600;margin:15px 0 0}
+#scEditor input:not([type=checkbox]),#scEditor select{display:block;font-weight:400;margin-top:6px;width:100%;height:40px}
+#scEditor button{min-height:34px;padding:0 11px}
+#scEditor .navy{background:#12477d;color:white}
+.sc-top,#scFoot,.sc-line{display:flex;align-items:center;gap:8px}
+.sc-top{align-items:flex-end;margin-bottom:18px}
+.sc-top label{flex:1}
+#scEditor #scSee{height:40px}
+#scBuild{display:grid;grid-template-columns:23fr 29fr 40fr;gap:14px;align-items:stretch}
+#scBuild section,#scPreview{min-width:0;background:var(--ds-rail);padding:16px;border-radius:13px}
+#scBuild section:last-child{background:var(--ds-panel);border:1px solid var(--line)}
+.sc-line h3{margin-right:auto!important}
+label+.sc-line{margin-top:12px}
+#scTabs,#scFields{margin:13px 0;display:grid;gap:6px;max-height:335px;overflow:auto}
+#scEditor :is(#scTabs,#scFields) button{display:block;width:100%;text-align:left;overflow-wrap:anywhere;padding:10px 12px;border:1px solid var(--line);background:var(--ds-panel)}
+#scEditor :is(#scTabs,#scFields) button[aria-pressed=true]{color:var(--ds-accent);background:var(--ds-sel);border-color:var(--ds-accent);box-shadow:inset 3px 0 var(--ds-accent)}
+#scEditor small{display:block;margin-top:4px;font-size:12px;font-weight:400}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scTip{font-size:12px;min-height:34px}
+#scEditor :is(#scDropTab,#scDrop){color:var(--red);margin-left:auto}
+#scPreview{min-height:310px}
+#scFoot{margin-top:19px;justify-content:flex-end}
+#scEditor #scAutoBox{display:flex;align-items:center;gap:7px;margin:0 auto 0 0}
+#scEditor #scAuto{min-height:0;width:16px;height:16px}
+#scEditor #scApply{min-height:41px;padding-inline:20px}
+#scMsg{margin:12px 0 0;padding:12px 16px;border-radius:8px;background:#ffebeb;color:#8a1331}
+#opTabs,#scPreviewTabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;clear:both}
+:is(#opTabs,#scPreviewTabs) button{border-radius:20px;min-height:34px;overflow-wrap:anywhere}
+:is(#opTabs,#scPreviewTabs) [aria-pressed=true],#scEditor #scSee[aria-pressed=true]{background:#154670;color:white;border-color:transparent}
+#opSteps{margin-top:18px;font-size:13px;padding-bottom:0}
+#opSteps button{padding:0 9px}
+#formHeading,#extraFields label{overflow-wrap:anywhere}
+[data-theme=dark] #scList{background:#0d1e31}
+[data-theme=dark] #scEditor :is(#scDropTab,#scDrop){color:#ff9fae}
+@media(max-width:890px){#scBuild{grid-template-columns:1fr 1fr}#scBuild section:last-child{grid-column:1/-1}}
+@media(max-width:575px){#scBuild{display:block}#scBuild section{margin-bottom:9px}#scFoot{flex-wrap:wrap}#scEditor{padding:14px}}
+#scEditor #scInfo{margin:14px 0 0;color:var(--ds-ink);font-size:13px}
+#scEditor #scFoot{margin-top:12px}
+#scEditor #scPreview label{display:block}

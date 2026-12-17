@@ -163,6 +163,7 @@
   }
 
   function validateForm() {
+    if(pub.active?.tabs&&!pub.validateTabs())return false;
     if (!$('form')?.reportValidity()) return false;
     const missing = IDS.filter(id => !$(id).disabled && $(id).required && !$(id).value.trim());
     if (missing.length) {
@@ -325,6 +326,7 @@
       clean.fields[id]={title:f.title.trim(),mode:f.mode};
     }
     check(new Set(IDS.map(id=>clean.fields[id].title.toLowerCase())).size===IDS.length);
+    if(obj.startup!==undefined){check(str(obj.startup,60));if(obj.startup)clean.startup=obj.startup}
     if(clean.fields.sent.mode==='hidden') clean.date='blank';
     return clean;
   }
@@ -359,7 +361,12 @@
     $('valueFont').value=prefs.font;
     $('valueFontOut').textContent=prefs.font;
     if(pub.active)setModel('published',pub.active);
-    else setModel(prefs.model);
+    else if(prefs.startup){
+      let sector;
+      try{sector=pub.list().find(m=>m.tabs&&m.name===prefs.startup)}catch{}
+      if(sector)setModel('published',sector);
+      else{setModel(prefs.model);setStatus('Setor inicial indisponível. Confira o modelo em Administração → Setores.',true)}
+    }else setModel(prefs.model);
   }
   function applySettings(){
     for(const id of IDS){
@@ -409,6 +416,8 @@
     $('fieldRows').append(row);
   }
   function prepare(){
+    $('pStartup').replaceChildren();
+    $('pStartup').dataset.initial=prefs.startup||'';
     for(const k of ['Model','Date','Qty','Hospital','Dpi','Font'])$('p'+k).value=prefs[k.toLowerCase()];
     $('pSize').textContent=prefs.font;
     for(const id of IDS){
@@ -426,9 +435,10 @@
   function pane(name){
     $$('.pane').forEach(p=>p.hidden=p.id!==name);
     $$('[data-pane]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pane===name));
-    $('savePrefs').hidden=!['fields','prefs'].includes(name);
+    $('savePrefs').hidden=!['fields','prefs','sectors'].includes(name);
     $('adminMsg').textContent='';
     $('status').textContent='';
+    if(name==='sectors')$('printer').dispatchEvent(new Event('sectors'));
     $('printer').scrollTop=0;
   }
   $$('[data-pane]').forEach(btn=>btn.onclick=()=>pane(btn.dataset.pane));
@@ -441,6 +451,7 @@
     try{
       if(!$('pQty').checkValidity()){pane('prefs');$('pQty').reportValidity();return}
       const next={...prefs,fields:{}};
+      if($('pStartup').options.length)next.startup=$('pStartup').value;
       for(const k of ['Model','Date','Hospital'])next[k.toLowerCase()]=$('p'+k).value.trim();
       for(const k of ['Qty','Dpi','Font'])next[k.toLowerCase()]=Number($('p'+k).value);
       const used=new Set();
@@ -806,7 +817,7 @@ ${paiBorderExtra}${crossBorderExtra}
       const dpi = Number($('dpi')?.value ?? 203);
       const zpl = generateZPL(collectValues(), dpi, Number($('qty')?.value ?? 1));
       if(pub.active&&!pub.validate())return;
-      const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: 'HEMOSE - Etiqueta transfusional' });
+      const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: pub.active?.tabs?'HemoLabel - Etiqueta de setor':'HEMOSE - Etiqueta transfusional' });
       setStatus('Enviando ZPL à ' + printer + '…');
       await qz.print(config, [zpl]);
       const modelLabel = pub.active ? pub.active.name : $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
@@ -907,11 +918,11 @@ ${paiBorderExtra}${crossBorderExtra}
   });
 
   const pub=window.setupPublished({
-    ids:IDS,prefs:()=>prefs,collect:collectValues,dateBR,inSync:()=>inSync()&&!loadError,
+    ids:IDS,prefs:()=>prefs,collect:collectValues,dateBR,date:localDate,inSync:()=>inSync()&&!loadError,
     change:changeModel,refresh,error:msg=>setStatus(msg,true)
   });
   if (window.mountDesigner) window.mountDesigner({
-    pub,
+    pub,date:localDate,required:id=>prefs.fields[id].mode==='required',
     fields:()=>Object.fromEntries(IDS.map(id=>[id,prefs.fields[id].title])),
     values:pub.values,
     printer:()=>selected||prefs.printer,

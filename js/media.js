@@ -91,15 +91,17 @@ window.LabelMedia = (() => {
     return items.map(f=>{
       if(!f||typeof f.id!=='string'||!/^extra_[a-z0-9]{1,20}$/.test(f.id)||used.has(f.id)
         ||!str(f.title,48)||!f.title.trim()||names.has(f.title.trim().toLowerCase())||
-        !['text','date','list'].includes(f.type)||typeof f.required!=='boolean'||!str(f.initial,100)
+        !['text','date','list','number','time'].includes(f.type)||typeof f.required!=='boolean'||!str(f.initial,100)
         ||!Array.isArray(f.options)||f.options.length>40||!f.options.every(v=>str(v,80)&&v.trim())
         ||(f.type==='list'&&(!f.options.length||(f.initial&&!f.options.includes(f.initial))))
-        ||(f.type==='date'&&f.initial))throw Error('Revise os nomes, opções e valores iniciais dos campos.');
+        ||(f.type==='date'&&f.initial&&!['today'].includes(f.initial))||
+        (f.type==='time'&&f.initial&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.initial))||
+        (f.type==='number'&&f.initial&&(!/^-?\d+(?:\.\d+)?$/.test(f.initial)||!Number.isFinite(+f.initial))))throw Error('Revise os nomes, opções e valores iniciais dos campos.');
       names.add(f.title.trim().toLowerCase());used.add(f.id);
       return {id:f.id,title:f.title.trim(),type:f.type,required:f.required,initial:f.initial,options:[...f.options]};
     });
   }
-  const sample=f=>f.initial||(f.type==='list'?f.options[0]:f.type==='date'?'03/03/2026':'TESTE');
+  const sample=f=>f.type==='date'?'03/03/2026':f.initial||(f.type==='list'?f.options[0]:f.type==='number'?'12':f.type==='time'?'09:30':'TESTE');
   function demoData(doc){
     return {...LabelEngine.demo,...Object.fromEntries(doc.fields.map(f=>[f.id,sample(f)]))};
   }

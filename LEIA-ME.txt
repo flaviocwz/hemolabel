@@ -1,12 +1,32 @@
-﻿HemoLabel 3.7 | Designer de etiquetas
+﻿HemoLabel 3.8 | Designer de etiquetas
 
-Já usa a 3.6? Antes de trocar de pasta, salve as alterações e faça uma cópia
+Já usa a 3.7? Antes de trocar de pasta, salve as alterações e faça uma cópia
 em Designer de etiquetas > Modelos > Backup da galeria. Exporte separadamente
-as configurações e os responsáveis. Mantenha a pasta antiga. Na 3.7, use
+as configurações e os responsáveis. Mantenha a pasta antiga. Na 3.8, use
 Modelos > Restaurar galeria. Os desenhos voltam como rascunhos.
 
-Abra Guia-Designer-3.7.pdf. A primeira página mostra como usar as etiquetas
-publicadas. As outras seis páginas explicam como criar modelos e fazer cópias.
+Criar o formulário de outro setor (páginas 8 e 9 do guia)
+1. Abra Administração > Setores. Clique em Novo setor ou Exemplo de estoque.
+   Copiar campos HEMOSE permite adaptar uma cópia independente dos 14 campos.
+   Ela usa responsável em texto livre e não traz regras clínicas.
+2. Dê um nome ao modelo e às abas. Use + Campo e escolha o tipo, o valor
+   inicial e se o preenchimento será obrigatório ou opcional. São até 30
+   campos por modelo. Para hospitais e códigos com zeros, use Texto livre.
+3. Teste em Ver formulário. Clique em Salvar e abrir Designer. Confira o
+   desenho, as medidas e a impressora. O desenho inicial tem 102 mm de largura.
+4. Use Testar. Após conferência física e aprovação do setor, use Publicar.
+5. No formulário, escolha o setor em Meus modelos. Para abrir sempre nele,
+   volte a Administração > Setores, selecione o modelo em Ao iniciar o
+   HemoLabel e clique em Salvar configurações.
+6. Em Editar, trocar o nome cria uma cópia. Para manter um desenho manual,
+   desmarque Gerar desenho com todos os campos. Vincule os novos campos e
+   ajuste os títulos no Designer. Um campo sem vínculo só aparece na tela.
+   Campos usados em códigos exigem preenchimento.
+7. O backup da galeria inclui abas e campos. Exporte as configurações à parte.
+   Os setores não separam permissões. Use a versão 3.8 para abrir esses arquivos.
+
+Abra Guia-Designer-3.8.pdf. A primeira página mostra como usar as etiquetas
+publicadas. As outras oito páginas explicam como criar modelos e fazer cópias.
 Para experimentar códigos de barras e QR Code, escolha Modelos > Exemplos >
 Usar exemplo com códigos no Designer.
 
@@ -79,7 +99,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.7, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.8, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.
@@ -128,7 +148,7 @@ Administração
   O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
 
 Como testar
-1. Extraia a pasta HemoLabel-3.7 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-3.8 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
@@ -167,7 +187,7 @@ Verificação da versão
 Em Chromium, com servidor local de teste, 24 combinações com dados fictícios
 produziram ZPL idêntico ao gerado pelo app.js fornecido. O envio ao QZ Tray
 foi simulado nos três modelos. Os quatro exemplos do Designer produziram ZPL
-idêntico ao da versão 3.6 em 16 comparações a 203 e 300 DPI.
+idêntico ao da versão 3.7 em 16 comparações a 203 e 300 DPI.
 Abertura direta no Windows e impressão em
 hardware real ainda precisam de teste. O botão de impressão agora confirma
 a fila após a conexão. O arquivo js/qz-tray.js permanece inalterado, sob

@@ -14,7 +14,7 @@ def open_gallery():
 def shot(name):
  if os.getenv('SAVE_SCREENSHOTS'):
   t.wait_for_timeout(160)
-  t.locator('#dsShelf').screenshot(path=name+'37.png')
+  t.locator('#dsShelf').screenshot(path=name+'38.png')
 def drafts():
  return t.evaluate("JSON.parse(localStorage.getItem('hemolabel.designer.v2')||'[]')")
 def live():

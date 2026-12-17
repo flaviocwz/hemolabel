@@ -1,15 +1,27 @@
-# HemoLabel 3.7
+# HemoLabel 3.8
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-- [Guia ilustrado do Designer 3.7](Guia-Designer-3.7.pdf) · 7 páginas
+- [Guia ilustrado do Designer 3.8](Guia-Designer-3.8.pdf) · 9 páginas
 - [Manual do formulário original 2.3](Manual-HemoLabel-2.3.pdf) · 12 páginas
 - [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
 - [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
 ## Antes de trocar de pasta
 
-Na 3.5 ou 3.6, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.7, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+Nas versões 3.5 a 3.7, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.8, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+
+## Formulários por setor
+
+1. Em **Administração → Setores**, comece com **Novo setor**, **Exemplo de estoque** ou **Copiar campos HEMOSE**. Esta última opção cria um formulário independente com os nomes e tipos dos 14 campos. O responsável passa a ser texto livre. Os dados digitados, os padrões do operador e as regras clínicas dos modelos originais ficam de fora.
+2. Nomeie o modelo e as abas. Use **+ Campo** em cada aba. Escolha **Obrigatório** ou **Opcional**. Texto livre mantém zeros à esquerda e permite digitar qualquer hospital. Número aceita decimais. Data pode começar no dia atual. Hora aceita um horário inicial. Para uma lista, separe as opções com `|`. São até 30 campos no total. Cada aba precisa de um campo.
+3. Use as setas para reordenar campos e abas. **Mostrar na aba** move o campo. Uma aba vazia pode ser excluída. **Ver formulário** permite testar a navegação sem guardar o preenchimento.
+4. Clique em **Salvar e abrir Designer**. O rascunho fica na galeria e o primeiro desenho usa 102 mm de largura e altura variável. Ajuste as medidas à mídia. Para alterar o formulário dentro do Designer, clique em **Abas e campos** e salve as mudanças. Editar com outro nome cria uma cópia.
+5. A opção **Gerar desenho com todos os campos** refaz o desenho e as medidas. Para preservar um desenho personalizado, deixe-a desmarcada, ajuste os títulos fixos e vincule manualmente os campos novos em **Campo**. Se um campo excluído ainda estiver vinculado, remova o vínculo antes. A confirmação de publicação informa quais campos permanecem apenas no formulário. Campos vinculados a códigos precisam de valor.
+6. Confira os vínculos, os textos longos e a leitura dos códigos no equipamento. Use **Testar** e publique somente após a aprovação do setor. O operador pode escolher o modelo em **Meus modelos**. Para iniciar sempre nele, selecione-o em **Administração → Setores → Ao iniciar o HemoLabel** e salve as configurações. Se a publicação estiver indisponível, o sistema avisa e abre o modelo original configurado.
+7. Ao conferir ou imprimir, o sistema abre a aba do primeiro campo obrigatório pendente. Use **Limpar** para recomeçar com os valores iniciais. O formulário de cada setor acompanha o modelo no **Backup da galeria**. A escolha do setor inicial fica no backup de configurações. Após restaurar, teste e publique os rascunhos novamente.
+
+Um setor corresponde a um modelo com formulário próprio. Para várias etiquetas do mesmo setor, crie cópias na galeria e dê nomes distintos. As cópias são independentes. Os setores organizam o trabalho no navegador e não controlam o acesso. Use a versão 3.8 ou posterior para abrir os modelos com abas.
 
 ## Como começar no Windows
 
@@ -61,7 +73,7 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 - Em **Organizar**, escolha ou digite uma categoria, crie uma cópia com outro nome ou retire a publicação. Para excluir um desenho publicado, retire-o do formulário primeiro.
 - O selo **Rascunho alterado** indica que o desenho salvo difere do modelo em uso. A galeria do operador mostra apenas a versão publicada. Alterar a categoria ou marcar um favorito não muda a etiqueta impressa.
 - Use **Backup da galeria** depois de salvar as alterações. O arquivo JSON contém todos os rascunhos, categorias e favoritos e inclui uma cópia da versão publicada quando ela difere do rascunho. As configurações, a fila, o cadastro de responsáveis e o preenchimento do formulário ficam fora desse arquivo.
-- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5 ou 3.6. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
+- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6 ou 3.7. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
 - A seleção de arquivos aceita até 24 MB no total. O espaço disponível no navegador pode ser menor. Se a gravação falhar, guarde os arquivos exportados e confira o espaço disponível.
 
 ## Ferramentas e limites
@@ -78,7 +90,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. O painel é local e não tem controle de acesso. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.7, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.8, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
@@ -88,7 +100,7 @@ A seleção por moldura e a referência no último item seguem a documentação 
 
 ## Desenvolvimento
 
-Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py` e `python tests/shortcuts.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os quatro exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos.
+Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py`, `python tests/shortcuts.py` e `python tests/sectors.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os quatro exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos. O sexto testa a criação, o setor inicial, as abas, a validação de campos, a restauração e a separação de rascunhos e publicações.
 
 Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 

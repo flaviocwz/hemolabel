@@ -50,7 +50,7 @@ window.LabelEngine = (() => {
     const range=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
     const str=(v,max)=>typeof v==='string' && v.length<=max && !/[\x00-\x1f]/.test(v);
     const has=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key);
-    require(doc?.format==='HemoLabel-layout'&&[1,2].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
+    require(doc?.format==='HemoLabel-layout'&&[1,2,3].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
     require(range(doc.w,20,110)&&range(doc.h,20,200)&&[203,300].includes(doc.dpi));
     require(Array.isArray(doc.items)&&doc.items.length<=120);
     const fields=M.sanitizeFields(doc.version===1?[]:doc.fields);
@@ -66,7 +66,21 @@ window.LabelEngine = (() => {
       if(el.type==='image'){require(++images<=12);clean.image=M.validateBitmap(el.image)}
       return clean;
     });
-    return {...empty(),fields,name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
+    const model={...empty(),fields,name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
+    if(doc.version===3){
+      require(Array.isArray(doc.tabs)&&doc.tabs.length>0&&doc.tabs.length<=30);
+      const remaining=new Set(fields.map(f=>f.id)),titles=new Set();
+      model.version=3;
+      model.tabs=doc.tabs.map(tab=>{
+        require(str(tab?.title,36)&&tab.title.trim()&&!titles.has(tab.title.trim().toLowerCase()));
+        titles.add(tab.title.trim().toLowerCase());
+        require(Array.isArray(tab.ids)&&tab.ids.length>0&&tab.ids.length<=30);
+        for(const id of tab.ids)require(remaining.delete(id));
+        return {title:tab.title.trim(),ids:tab.ids.slice()};
+      });
+      require(!remaining.size&&list.every(el=>!M.binding(el)||fields.some(f=>f.id===el.field)));
+    }else require(!Object.hasOwn(doc,'tabs')&&fields.every(f=>!['number','time'].includes(f.type)&&!(f.type==='date'&&f.initial)));
+    return model;
   }
   function value(el,data){return M.binding(el)?data[el.field]||'':el.text}
   const dims=(el,dpi)=>[el.x,el.y,el.w,el.h].map(mm=>px(mm,dpi));

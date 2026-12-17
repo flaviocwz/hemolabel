@@ -34,7 +34,7 @@ def shot(name):
  import os
  if os.getenv('SAVE_SCREENSHOTS'):
   t.wait_for_timeout(200)
-  t.screenshot(path=name+'37.png')
+  t.screenshot(path=name+'38.png')
 simulate()
 click('connection');click('findPrinters')
 t.select_option('#printerName','Zebra TESTE 2');click('saveQueue');click('leavePanel')
