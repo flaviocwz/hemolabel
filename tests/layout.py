@@ -1,4 +1,4 @@
-# Testes do Designer 3.6 em Chromium com modelos fictícios.
+# Testes do Designer 3.7 em Chromium com modelos fictícios.
 from support import *
 t=load()
 t.set_default_timeout(3900)

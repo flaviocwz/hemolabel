@@ -16,6 +16,8 @@ window.mountDesigner = function mountDesigner(app) {
   let doc, titles, pick=-1, undo=[], redo=[], drag, lastSaved, storedRaw;
   let zoom=100, grid=true, preview=false, interrupted=false, timer;
   let selected=[],multi=false,guides=true,showRulers=true;
+  const clipboard=window.LabelClipboard;
+  let clip=null,pastes=0;
   const current=()=>doc.items[pick];
   const members=()=>selected.map(i=>doc.items[i]);
   const capture=()=>({data:serialize(),ids:[...selected]});
@@ -55,6 +57,7 @@ window.mountDesigner = function mountDesigner(app) {
   function history(from,to){
     if(!from.length||drag)return;
     to.push(capture());restore(from.pop());
+    $('dsNote').hidden=true;
     preview=false;paint();
   }
   function updateStatus(){
@@ -189,6 +192,8 @@ window.mountDesigner = function mountDesigner(app) {
     $('dsRulers').setAttribute('aria-pressed',showRulers&&!preview);
     $('dsMulti').setAttribute('aria-pressed',multi&&!preview);
     for(const id of ['dsGrid','dsSnap','dsRulers','dsMulti','dsAll'])$(id).disabled=preview;
+    $('dsCut').disabled=$('dsClipCopy').disabled=!editable();
+    $('dsPaste').disabled=preview||!clip;
     sheet.style.cursor=preview?'default':'crosshair';
     draw();inspector();layers();
     if(scroll)$('dsLayers').querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest'});
@@ -197,27 +202,27 @@ window.mountDesigner = function mountDesigner(app) {
     el.x=round(clamp(x,0,doc.w-el.w));
     el.y=round(clamp(y,0,height()-el.h));
   }
-  function insert(type,copy,image){
+  function insert(type,image){
     if(type==='image'&&doc.items.filter(i=>i.type==='image').length>=12)return message('Limite de 12 imagens por modelo.');
     if(doc.items.length>=120)return message('Limite de 120 elementos por modelo.');
     const [w,h]={text:[36,7],field:[58,8],icon:[9,9],circle:[14,14],box:[32,14],line:[38,.5],barcode:[54,12],qr:[21,21],matrix:[21,21],image:[28,18]}[type];
-    const el=copy?{...copy}:E.item(type,0,0,Math.min(w,doc.w-2),Math.min(h,height()-2));
-    if(!copy&&M.isCode(el))Object.assign(el,{fixed:false,field:'bag',text:'000123456'});
-    if(!copy&&type==='image')el.image=image;
-    if(!copy&&type==='field')el.field=$('dsField').options[0].value;
-    position(el,copy?el.x+2:(doc.w-el.w)/2,copy?el.y+2:(height()-el.h)/2);
+    const el=E.item(type,0,0,Math.min(w,doc.w-2),Math.min(h,height()-2));
+    if(M.isCode(el))Object.assign(el,{fixed:false,field:'bag',text:'000123456'});
+    if(type==='image')el.image=image;
+    if(type==='field')el.field=$('dsField').options[0].value;
+    position(el,(doc.w-el.w)/2,(height()-el.h)/2);
     preview=false;
     change(()=>choose([doc.items.push(el)-1]));
     $('dsLayers').scrollTop=0;
     if(type==='text')$('dsText').select();
-    else if(type==='field')$('dsField').focus();
+    else if(type==='field')$('dsField').scrollIntoView({block:'nearest'});
   }
   all('[data-insert]').forEach(btn=>btn.onclick=()=>btn.dataset.insert==='image'?$('dsImage').click():insert(btn.dataset.insert));
   $('dsImage').onchange=async e=>{
     const file=e.target.files[0],target=doc;e.target.value='';if(!file)return;
     try{
       const image=await M.loadImage(file);
-      if(doc===target&&doc)insert('image',null,image);
+      if(doc===target&&doc)insert('image',image);
     }catch(e){message(e.name==='Error'?e.message:'Imagem ilegível. Tente um arquivo PNG.')}
   };
   function fieldType(){
@@ -333,23 +338,50 @@ window.mountDesigner = function mountDesigner(app) {
     else ctrl.onchange=assign;
   });
   $('dsLock').onclick=()=>change(()=>current().locked=!current().locked);
-  function duplicate(){
-    if(!editable()||drag)return;
-    if(selected.length===1)return insert(current().type,current());
-    const items=members();
-    if(doc.items.length+items.length>120||[...doc.items,...items].filter(i=>i.type==='image').length>12)
-      return message('A cópia ultrapassaria o limite de 120 elementos ou 12 imagens.');
-    const b=G.bounds(items);
-    const pos=G.move(items,G.area(doc),b.x+b.w+2>doc.w?-2:2,b.y+b.h+2>height()?-2:2);
-    const order=[...selected].sort((a,b)=>a-b),first=doc.items.length;
-    change(()=>{
-      for(const index of order)doc.items.push({...doc.items[index],...pos[selected.indexOf(index)]});
-      choose(selected.map(i=>first+order.indexOf(i)));
-    });
+  function canEdit(){
+    if(drag||preview)return false;
+    if(!current())message('Selecione um item no desenho ou em Camadas.');
+    else if(current().locked)message('Camada bloqueada. Clique em Desbloquear para editar.');
+    return editable();
   }
+  function copySelection(cut=false){
+    if(!canEdit())return;
+    clip=clipboard.capture(doc,selected,cut);pastes=0;
+    if(cut)remove();
+    $('dsPaste').disabled=false;
+    const n=clip.items.length;
+    message((n===1?'1 item ':n+' itens ')+(cut?'recortado':'copiado')+(n===1?'':'s')+'. Use Ctrl+V para colar.');
+  }
+  function paste(source,exact=false,duplicate=false){
+    if(drag||preview)return;
+    if(!source)return message('Selecione os itens e use Ctrl+C no Designer antes de colar.');
+    let batch;
+    try{batch=clipboard.prepare(doc,source,exact,duplicate?0:pastes)}
+    catch(e){return message(e.message)}
+    const extra=batch.fields.length-doc.fields.length;
+    change(()=>{
+      doc.fields=batch.fields;
+      doc.items.push(...batch.items);
+      choose(batch.ids);
+    });
+    if(!duplicate&&!exact)pastes++;
+    $('dsLayers').scrollTop=0;
+    message((duplicate?'Cópia criada.':batch.items.length===1?'Item colado.':batch.items.length+' itens colados.')+
+      (extra?' Confira os campos extras adicionados.':'')+
+      (batch.used?' Há itens na mesma posição. Arraste a seleção para separá-los.':''));
+  }
+  function duplicate(){
+    if(canEdit())paste(clipboard.capture(doc,selected),false,true);
+  }
+  $('dsClipCopy').onclick=()=>copySelection();
+  $('dsCut').onclick=()=>copySelection(true);
+  $('dsPaste').onclick=()=>paste(clip);
+  $('dsShortcuts').onclick=()=>$('dsKeys').showModal();
   function remove(){
     if(!editable()||drag)return;
+    const n=selected.length;
     change(()=>{doc.items=doc.items.filter((_,i)=>!selected.includes(i));choose([])});
+    message((n===1?'Item excluído.':n+' itens excluídos.')+' Ctrl+Z desfaz a exclusão.');
   }
   $('dsCopy').onclick=$('dsDuplicate').onclick=duplicate;
   $('dsDelete').onclick=$('dsRemove').onclick=remove;
@@ -478,20 +510,64 @@ window.mountDesigner = function mountDesigner(app) {
   sheet.onpointerup=e=>{if(drag?.id===e.pointerId){movePointer(e);finish(true)}};
   sheet.onlostpointercapture=sheet.onpointercancel=e=>{if(drag?.id===e.pointerId)finish(false)};
   window.addEventListener('blur',()=>{if(drag)finish(false)});
-  // Botões de histórico podem perder o foco quando ficam desativados.
-  // Após arrastar na folha, o navegador também pode transferir o foco ao body.
+  // O foco pode ir para body ao reconstruir as camadas ou desativar um botão.
+  // No formulário e nos demais diálogos o teclado continua nativo.
   document.addEventListener('keydown',e=>{
-    if(!root.open||modalOpen()||(!root.contains(e.target)&&e.target!==document.body))return;
-    if(e.key==='Escape'&&drag){e.preventDefault();finish(false);return}
-    if(drag||e.target.matches('input,select,textarea'))return;
-    const k=e.key.toLowerCase(),delta=e.shiftKey?1:.1;
-    if(e.ctrlKey||e.metaKey){
-      const id={z:e.shiftKey?'dsRedo':'dsUndo',y:'dsRedo',d:'dsCopy',s:'dsSave',a:'dsAll'}[k];
-      if(id){e.preventDefault();$(id).click()}
-    }else if(editable()){
-      if(k==='delete'){e.preventDefault();remove();return}
-      const dir={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
-      if(dir){e.preventDefault();arrange(()=>G.move(members(),G.area(doc),delta*dir[0],delta*dir[1]))}
+    if(!root.open||!doc||modalOpen()||e.defaultPrevented||e.isComposing||e.altKey||
+      (!root.contains(e.target)&&e.target!==document.body))return;
+    const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+    if(drag){
+      if(k==='escape'){e.preventDefault();finish(false)}
+      else if(mod&&['s','d'].includes(k))e.preventDefault();
+      return;
+    }
+    const control=e.target.matches('input,select,textarea')||e.target.isContentEditable;
+    if(mod&&k==='s'&&!e.shiftKey){
+      e.preventDefault();
+      if(e.repeat)return;
+      if(e.target.matches('input[type=number]')){
+        if(!e.target.value||!e.target.checkValidity())return message('Confira a medida antes de salvar.');
+        e.target.blur();
+      }
+      $('dsSave').click();
+      return;
+    }
+    if(control){
+      if(!mod&&e.target.matches('input:not([type=checkbox])')&&['enter','escape'].includes(k)){
+        e.preventDefault();$('dsEdit').focus({preventScroll:true});
+      }
+      return;
+    }
+    if(mod&&k==='/'&&!e.shiftKey){e.preventDefault();$('dsShortcuts').click();return}
+    if(preview){
+      if(mod&&k==='d'&&!e.shiftKey)e.preventDefault();
+      return;
+    }
+    if(mod){
+      const action={
+        z:()=>$(e.shiftKey?'dsRedo':'dsUndo').click(),y:()=>$('dsRedo').click(),
+        c:()=>copySelection(),x:()=>copySelection(true),v:()=>paste(clip,e.shiftKey),
+        d:duplicate,a:()=>$('dsAll').click()
+      };
+      if(!Object.hasOwn(action,k)||(e.shiftKey&&!['v','z'].includes(k)))return;
+      e.preventDefault();
+      if(!e.repeat)action[k]();
+      return;
+    }
+    if(k==='delete'||k==='backspace'){
+      e.preventDefault();
+      if(!e.repeat&&canEdit())remove();
+      return;
+    }
+    if(!editable())return;
+    if(k==='f2'&&selected.length===1&&$('dsText').getClientRects().length){
+      e.preventDefault();$('dsText').focus();$('dsText').select();return;
+    }
+    const dir={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]}[k];
+    if(dir){
+      e.preventDefault();
+      const delta=e.shiftKey?1:.1;
+      arrange(()=>G.move(members(),G.area(doc),delta*dir[0],delta*dir[1]));
     }
   });
   // Biblioteca local separada das configurações e do cadastro de profissionais.
@@ -519,7 +595,7 @@ window.mountDesigner = function mountDesigner(app) {
   const mayDiscard=()=>!dirty()||confirm('Descartar as alterações não salvas e abrir outro modelo?');
   function load(model,example=false,imported=false){
     clearTimeout(timer);$('dsNote').hidden=true;
-    doc=model;choose([doc.items.findIndex(el=>el.type==='field')]);multi=false;
+    pastes=0;doc=model;choose([doc.items.findIndex(el=>el.type==='field')]);multi=false;
     $('dsRef').value='selection';$('dsArrange').open=false;clearLines();rulers.cursor(null);
     interrupted=example;undo=[];redo=[];preview=false;zoom=100;
     lastSaved=imported?'':serialize();
@@ -639,13 +715,13 @@ window.mountDesigner = function mountDesigner(app) {
   };
   function exit(){
     if(dirty()&&!confirm('Voltar sem salvar as alterações do modelo?'))return;
-    root.close();doc=null;drag=null;undo=[];redo=[];selected=[];
+    root.close();clip=null;pastes=0;doc=null;drag=null;undo=[];redo=[];selected=[];
     rulers.update(null,false);$('dsMarks').replaceChildren();
     $('dsCanvas').width=1;
     $('dsNote').hidden=true;
   }
   $('dsExit').onclick=exit;
-  root.oncancel=e=>{e.preventDefault();if(drag)finish(false);else if(multi||selected.length>1)$('dsClear').click();else exit()};
+  root.oncancel=e=>{e.preventDefault();if(drag)finish(false);else if(!preview&&(multi||selected.length))$('dsClear').click();else exit()};
   window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
   $('launchDesigner').onclick=()=>{
     titles=app.fields();

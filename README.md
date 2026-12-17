@@ -1,15 +1,15 @@
-# HemoLabel 3.6
+# HemoLabel 3.7
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-- [Guia ilustrado do Designer 3.6](Guia-Designer-3.6.pdf) · 6 páginas
+- [Guia ilustrado do Designer 3.7](Guia-Designer-3.7.pdf) · 7 páginas
 - [Manual do formulário original 2.3](Manual-HemoLabel-2.3.pdf) · 12 páginas
 - [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
 - [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
 ## Antes de trocar de pasta
 
-Na 3.5, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.6, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+Na 3.5 ou 3.6, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.7, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
 
 ## Como começar no Windows
 
@@ -21,6 +21,28 @@ Na 3.5, salve os desenhos e abra **Administração → Padrões → Designer de 
 6. Confira fisicamente o tamanho, a mídia, o corte, as informações e a leitura dos códigos no equipamento de destino. Após aprovação do setor, clique em **Publicar** e confira a prévia final. A confirmação registra uma escolha local do usuário. O sistema não autentica aprovadores nem verifica se houve teste físico.
 7. No formulário, escolha a etiqueta em **Meus modelos** ou abra a **Galeria**. O operador verá os campos vinculados. Trocar entre um modelo personalizado e outro desenho pode limpar o preenchimento, com confirmação quando houver dados.
 8. Editar e salvar mantém a versão em uso. Para substituí-la, repita a conferência e a publicação. Em **Modelos → Organizar → Retirar do formulário**, remova a opção do formulário e preserve o rascunho.
+
+## Atalhos do Designer
+
+No modo **Desenho**, clique em um item na etiqueta ou na lista **Camadas**. Use **Atalhos** na barra inferior para consultar as teclas. Quando estiver digitando, o navegador permite selecionar, copiar, recortar, colar e apagar texto normalmente. Para voltar ao desenho, pressione Enter na caixa de texto ou clique na camada.
+
+| Teclas | O que acontece |
+| --- | --- |
+| Ctrl+C, Ctrl+X e Ctrl+V | Copiar, recortar e colar uma ou várias camadas |
+| Ctrl+Shift+V | Colar nas coordenadas originais, se couber |
+| Delete ou Backspace | Excluir a seleção |
+| Ctrl+D | Duplicar mantendo a cópia anterior disponível para colar |
+| Ctrl+A | Selecionar todas as camadas desbloqueadas |
+| Ctrl+Z, Ctrl+Y ou Ctrl+Shift+Z | Desfazer ou refazer uma ação |
+| F2 e Enter | Editar um texto fixo e voltar ao desenho |
+| Setas ou Shift com setas | Mover 0,1 mm ou 1 mm |
+| Esc | Cancelar o arraste ou desmarcar. Sem seleção, pode sair do Designer |
+| Ctrl+S | Salvar o rascunho na biblioteca |
+| Ctrl+/ | Abrir o painel de atalhos |
+
+Para levar itens a outro modelo, copie a seleção, salve o desenho atual e abra o destino em **Modelos**. Use Ctrl+V. Confira os vínculos e qualquer sobreposição antes de salvar. A colagem mantém as distâncias e a ordem das camadas. Os campos extras necessários acompanham os itens. Se já existir um campo com o mesmo nome ou identificador e outra configuração, o Designer cancela a colagem para evitar trocar o vínculo.
+
+As cópias de elementos ficam na memória da aba até fechar o Designer. Elas contêm o desenho e as definições dos campos usados, inclusive textos fixos e valores iniciais. Os preenchimentos do operador ficam de fora. A cópia de elementos não usa a área de transferência do Windows. Para trazer texto de outro programa, cole em uma caixa de texto. Para trazer uma figura, use **Imagem**.
 
 ## Alinhar e distribuir
 
@@ -39,7 +61,7 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 - Em **Organizar**, escolha ou digite uma categoria, crie uma cópia com outro nome ou retire a publicação. Para excluir um desenho publicado, retire-o do formulário primeiro.
 - O selo **Rascunho alterado** indica que o desenho salvo difere do modelo em uso. A galeria do operador mostra apenas a versão publicada. Alterar a categoria ou marcar um favorito não muda a etiqueta impressa.
 - Use **Backup da galeria** depois de salvar as alterações. O arquivo JSON contém todos os rascunhos, categorias e favoritos e inclui uma cópia da versão publicada quando ela difere do rascunho. As configurações, a fila, o cadastro de responsáveis e o preenchimento do formulário ficam fora desse arquivo.
-- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4 ou 3.5. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
+- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5 ou 3.6. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
 - A seleção de arquivos aceita até 24 MB no total. O espaço disponível no navegador pode ser menor. Se a gravação falhar, guarde os arquivos exportados e confira o espaço disponível.
 
 ## Ferramentas e limites
@@ -56,7 +78,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. O painel é local e não tem controle de acesso. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.6, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.7, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
@@ -66,7 +88,7 @@ A seleção por moldura e a referência no último item seguem a documentação 
 
 ## Desenvolvimento
 
-Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py` e `python tests/layout.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os quatro exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas.
+Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py` e `python tests/shortcuts.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os quatro exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos.
 
 Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 

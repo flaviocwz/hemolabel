@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 3.6 · HEMOSE</title>
+<title>HemoLabel 3.7 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -195,13 +195,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 3.6</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 3.7</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.6</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.7</span></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -245,8 +245,8 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 3.6</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.6.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.6</a>
+<dialog id="help"><h2>HemoLabel 3.7</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.7.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.7</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
 <a class="guide fast" target="_blank" rel="noopener" href="Consulta-rapida-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Consulta rápida (1 página)</a>
 <p>Para mudar as cores da tela, clique na lua ou no sol, ao lado do botão de ajuda. A etiqueta continua branca.</p>
@@ -259,7 +259,7 @@
 <div class="ds-layout">
 <div class="ds-head"><button id="dsExit" title="Voltar ao formulário">←</button><div class="ds-brand"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer</div>
 <input id="dsName" maxlength="60" aria-label="Nome do modelo" placeholder="Nome do modelo"><span id="dsState"></span>
-<button id="dsLibrary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Modelos</button><button id="dsSave"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Salvar</button><button id="dsTest"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Testar</button><button class="ds-main" id="dsPublish"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v5h16v-5"/></svg> Publicar</button></div>
+<button id="dsLibrary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Modelos</button><button id="dsSave" title="Salvar modelo (Ctrl+S)" aria-keyshortcuts="Control+S"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Salvar</button><button id="dsTest"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Testar</button><button class="ds-main" id="dsPublish"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v5h16v-5"/></svg> Publicar</button></div>
 <div class="ds-left ds-pane">
 <h3>Inserir</h3>
 <div class="ds-palette">
@@ -291,6 +291,11 @@
 <div id="dsIssue" hidden></div>
 <div class="ds-bottom">
 <select id="dsSource" aria-label="Dados para visualizar"><option value="demo">Dados fictícios</option><option value="form">Dados do formulário</option></select>
+<div class="ds-clipboard" role="group" aria-label="Área de transferência do Designer">
+<button id="dsCut" title="Recortar (Ctrl+X)" aria-label="Recortar" aria-keyshortcuts="Control+X"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 9l13 11M8 15 21 4"/></svg></button>
+<button id="dsClipCopy" title="Copiar (Ctrl+C)" aria-label="Copiar" aria-keyshortcuts="Control+C"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 9h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM5 15H3V3h12v3"/></svg></button>
+<button id="dsPaste" title="Colar (Ctrl+V)" aria-label="Colar" aria-keyshortcuts="Control+V"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H5v17h14V4h-4M9 2h6v5H9zM9 12h6m-6 4h4"/></svg></button>
+<button id="dsShortcuts" title="Atalhos do teclado (Ctrl+/)" aria-haspopup="dialog" aria-controls="dsKeys" aria-label="Atalhos do teclado" aria-keyshortcuts="Control+/"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM5 9h.5m3 0H9m3 0h.5m3 0h.5m3 0h.2M5 12h.5m3 0H9m3 0h.5m3 0h.5m3 0h.2M8 15.5h8"/></svg><span>Atalhos</span></button></div>
 <div class="ds-row"><button id="dsMinus" aria-label="Diminuir zoom">−</button><button id="dsZoom" title="Ajustar à janela">100%</button><button id="dsPlus" aria-label="Ampliar zoom">+</button></div></div>
 </div>
 <div class="ds-right ds-pane">
@@ -325,7 +330,7 @@
 <div class="ds-row ds-commands">
 <button id="dsRotate" title="Girar 90°">↻</button><button id="dsFront" title="Subir camada">↑</button>
 <button id="dsBack" title="Descer camada">↓</button><button id="dsCenter" title="Centralizar na largura da etiqueta"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M3 8h18v8H3z"/></svg></button></div>
-<div class="ds-row"><button id="dsCopy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM6 16H3V3h13v3"/></svg> Duplicar</button><button id="dsDelete" title="Excluir elemento"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg></button></div></div>
+<div class="ds-row"><button id="dsCopy" title="Duplicar (Ctrl+D)" aria-keyshortcuts="Control+D"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM6 16H3V3h13v3"/></svg> Duplicar</button><button id="dsDelete" title="Excluir (Delete)" aria-keyshortcuts="Delete Backspace"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg></button></div></div>
 <p id="dsLocked" hidden>Camada bloqueada. Clique em Desbloquear para editar.</p>
 </div>
 <div id="dsMany" hidden>
@@ -348,7 +353,7 @@
 <p id="dsGapHelp"></p>
 </div>
 </details>
-<div class="ds-row" hidden id="dsBatch"><button id="dsDuplicate">Duplicar</button><button id="dsRemove">Excluir</button></div>
+<div class="ds-row" hidden id="dsBatch"><button id="dsDuplicate" title="Duplicar (Ctrl+D)" aria-keyshortcuts="Control+D">Duplicar</button><button id="dsRemove" title="Excluir (Delete)" aria-keyshortcuts="Delete Backspace">Excluir</button></div>
 <button id="dsGuide"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg> Como usar o Designer</button>
 </div>
 <div id="dsNote" role="status" hidden></div>
@@ -423,9 +428,36 @@
 <label class="ds-check"><input type="checkbox" id="dsApproved">Conferi a etiqueta física, os dados e a leitura dos códigos. O setor aprovou este modelo.</label>
 <button class="ds-main" id="dsRelease" disabled>Publicar neste computador</button>
 </dialog>
+<dialog id="dsKeys" class="ds-modal" aria-labelledby="dsKeysTitle">
+<div class="ds-sub"><h2 id="dsKeysTitle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM5 9h.5m3 0H9m3 0h.5m3 0h.5m3 0h.2M5 12h.5m3 0H9m3 0h.5m3 0h.5m3 0h.2M8 15.5h8"/></svg>Atalhos do teclado</h2><button data-dismiss aria-label="Fechar atalhos">×</button></div>
+<p>Em <b>Desenho</b>, clique em um item na etiqueta ou em <b>Camadas</b>. Para escolher mais de um, segure <b>Shift</b> enquanto clica.</p>
+<div class="ds-keygrid">
+<section><h3>Editar a seleção</h3><dl>
+<div><dt>Copiar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>C</kbd></dd></div>
+<div><dt>Recortar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>X</kbd></dd></div>
+<div><dt>Colar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>V</kbd></dd></div>
+<div><dt>Colar na posição original</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>V</kbd></dd></div>
+<div><dt>Duplicar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>D</kbd></dd></div>
+<div><dt>Excluir</dt><dd><kbd>Delete</kbd></dd></div>
+<div><dt>Selecionar itens livres</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>A</kbd></dd></div>
+<div><dt>Desmarcar ou cancelar arraste</dt><dd><kbd>Esc</kbd></dd></div>
+</dl></section>
+<section><h3>Ajustar e salvar</h3><dl>
+<div><dt>Mover 0,1 mm</dt><dd><kbd>Setas</kbd></dd></div>
+<div><dt>Mover 1 mm</dt><dd><kbd>Shift</kbd><span>+</span><kbd>Setas</kbd></dd></div>
+<div><dt>Editar texto fixo</dt><dd><kbd>F2</kbd></dd></div>
+<div><dt>Voltar ao desenho</dt><dd><kbd>Enter</kbd></dd></div>
+<div><dt>Desfazer</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>Z</kbd></dd></div>
+<div><dt>Refazer</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>Y</kbd></dd></div>
+<div><dt>Salvar modelo</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>S</kbd></dd></div>
+<div><dt>Ver atalhos</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>/</kbd></dd></div>
+</dl></section>
+</div>
+<p class="ds-keytip"><b>Está digitando?</b> Copiar, colar e apagar atuam no texto. Pressione <b>Enter</b> para voltar ao desenho. Os itens copiados podem ser colados em outro modelo até você fechar o Designer.</p>
+</dialog>
 <dialog id="dsHelp" class="ds-modal">
 <div class="ds-sub"><h2>Seu primeiro modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.6.pdf">Abrir guia ilustrado do Designer</a>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.7.pdf">Abrir guia ilustrado do Designer</a>
 <ol>
 <li>Em <b>Modelos</b>, clique na estrela para marcar favoritos. Em <b>Organizar</b>, escolha uma categoria ou faça uma cópia. Em <b>Exemplos</b>, abra um modelo pronto para adaptar.</li>
 <li>Experimente o desenho inicial ou escolha <b>Modelos → Em branco</b>. Ajuste as medidas em milímetros e a resolução real da impressora.</li>
@@ -434,6 +466,7 @@
 <li>Use <b>Code 128</b> para texto sem acentos, <b>QR Code</b> ou <b>Data Matrix</b>. Escolha o campo ou marque <b>Usar texto fixo</b>. Deixe uma margem livre. Confira com o leitor do setor.</li>
 <li>Com <b>Imagem</b>, insira PNG, JPEG, WebP ou SVG simples de até 4 MB. A impressão será em preto e branco.</li>
 <li>Para selecionar vários itens, segure <b>Shift</b> e clique, use <b>Vários</b> em Camadas ou arraste uma moldura a partir de um espaço vazio. A moldura inclui os itens inteiros. <b>Ctrl+A</b> escolhe todas as camadas desbloqueadas. <b>Esc</b> desfaz a seleção múltipla.</li>
+<li>Para copiar itens, use <b>Ctrl+C</b> e <b>Ctrl+V</b>. Use <b>Ctrl+X</b> para recortar e <b>Delete</b> para excluir. O botão <b>Atalhos</b> na barra inferior mostra as outras teclas. Dentro de uma caixa de texto, pressione <b>Enter</b> para voltar ao desenho.</li>
 <li>Em <b>Alinhar e distribuir</b>, escolha a seleção, o último item ou a área útil. Esta última opção move o conjunto inteiro. Com três itens ou mais, <b>Espaços iguais</b> mantém os dois extremos fixos.</li>
 <li>As réguas marcam milímetros. Quando você aproxima centros e bordas, as guias mostram o encaixe. Segure <b>Alt</b> para mover livremente. Réguas, guias e grade ficam fora da impressão.</li>
 <li>Arraste o elemento ou os quadradinhos nas bordas. Use as setas para mover 0,1 mm, ou Shift e setas para mover 1 mm. A grade aparece a cada 5 mm e encaixa a cada 1 mm.</li>
@@ -449,6 +482,7 @@
 <script src="js/library.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/clipboard.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
 <script src="js/preview.js"></script>
