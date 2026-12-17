@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 3.4 · HEMOSE</title>
+<title>HemoLabel 3.5 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/designer.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 <header><nav>
@@ -158,7 +159,8 @@
 <button data-model="modern" aria-pressed="false">Moderno</button>
 <button data-model="dual" aria-pressed="false">Segmento + Bolsa</button>
 </div>
-<label id="publishedBox" hidden>Meus modelos<select id="publishedModel" aria-label="Modelos publicados"></select></label>
+<div id="publishedBox" hidden><label for="publishedModel">Meus modelos</label><select id="publishedModel" aria-label="Modelos publicados"></select>
+<button id="openGallery" title="Ver galeria dos modelos publicados" aria-label="Ver galeria dos modelos publicados"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> <span>Galeria</span></button></div>
 <select hidden id="model" aria-label="Modelo"><option value="standard">Padrão</option><option value="modern">Moderno</option><option value="dual">Segmento + Bolsa</option><option value="published">Personalizado</option></select>
 <div class="stage" id="stage" tabindex="0" aria-label="Etiqueta em escala ajustável"><div id="paper"></div></div>
 <div class="bar">
@@ -192,13 +194,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 3.4</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 3.5</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.4</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.5</span></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -226,7 +228,7 @@
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup das configurações</h3>
-<p>Para copiar os desenhos, use Designer → Modelos → Exportar modelo.</p>
+<p>Para copiar todos os desenhos, use Designer → Modelos → Backup da galeria. Para um só, use Exportar modelo.</p>
 <p>O arquivo JSON inclui os padrões salvos, as opções dos campos e a impressora. Não contém o preenchimento da etiqueta. Para copiar os responsáveis, use Arquivos → Cadastro e backup.</p>
 <div class="row"><button class="navy" id="exportPrefs">Exportar JSON</button><button id="importPrefs">Importar JSON</button></div>
 <input type="file" accept=".json,application/json" id="readPrefs" hidden>
@@ -242,8 +244,8 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 3.4</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b>. Os guias da versão 2.3 cobrem a operação original.</p>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.4.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.4</a>
+<dialog id="help"><h2>HemoLabel 3.5</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.5.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.5</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
 <a class="guide fast" target="_blank" rel="noopener" href="Consulta-rapida-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Consulta rápida (1 página)</a>
 <p>Para mudar as cores da tela, clique na lua ou no sol, ao lado do botão de ajuda. A etiqueta continua branca.</p>
@@ -323,14 +325,50 @@
 </div>
 <div id="dsNote" role="status" hidden></div>
 </div></dialog>
-<dialog id="dsShelf" class="ds-modal">
-<div class="ds-sub"><h2>Meus modelos</h2><button data-dismiss aria-label="Fechar">×</button></div>
-<p>Crie um desenho ou abra uma cópia salva neste navegador.</p>
-<div class="ds-row"><button id="dsNew">+ Em branco</button><button id="dsDemo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Usar exemplo</button></div>
-<button id="dsCodes">Usar exemplo com códigos</button><div id="dsList"></div>
+<dialog id="dsShelf" class="ds-modal" aria-labelledby="libTitle">
+<div class="lib-head">
+<div><h2 id="libTitle">Galeria de modelos</h2><div id="libCaption"></div></div>
+<button id="dsNew" class="ds-main">＋ Em branco</button>
+<button data-dismiss aria-label="Fechar">×</button>
+</div>
+<div class="lib-nav" role="group" aria-label="Filtrar desenhos">
+<button data-lib="all">Todos</button><button data-lib="stars">Favoritos</button><button data-lib="live">Publicados</button><button data-lib="drafts">Rascunhos</button><button data-lib="examples" id="libExamples">Exemplos</button>
+</div>
+<div class="lib-filters">
+<div class="lib-search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="libSearch" type="search" placeholder="Buscar por nome ou categoria" aria-label="Buscar por nome ou categoria" autocomplete="off"></div>
+<select id="libCategory" aria-label="Filtrar por categoria"></select>
+<output id="libCount"></output>
+</div>
+<div id="dsList"></div>
+<div id="libPages" hidden><button id="libPrev" aria-label="Página anterior">‹</button><span id="libPage"></span><button id="libNext" aria-label="Próxima página">›</button></div>
+<p id="libStatus" role="status"></p>
+<div id="libFiles">
+<div><b>Desenho aberto no editor</b>
+<div><button id="dsExport">Exportar modelo</button><button id="dsImport">Importar JSON</button></div></div>
+<div><b>Todos os modelos salvos</b>
+<div><button id="libBackup"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Backup da galeria</button><button id="libRestore" title="Escolha um backup ou vários arquivos de modelo da versão anterior">Restaurar galeria</button></div></div>
+<input hidden id="dsFile" type="file" accept=".json,application/json">
+<input hidden id="libFile" multiple type="file" accept=".json,application/json">
+</div></dialog>
+<dialog class="ds-modal" id="libEdit" aria-labelledby="libEditTitle">
+<div class="ds-sub"><h2 id="libEditTitle">Organizar modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<p id="libEditName"></p>
+<label>Categoria<input id="libTag" maxlength="40" list="libSuggestions" placeholder="Ex. Almoxarifado" autocomplete="off"></label>
+<datalist id="libSuggestions"></datalist>
+<p>Escolha uma categoria ou digite um novo nome. Para remover, deixe em branco.</p>
+<button id="libApply" class="ds-main">Salvar categoria</button>
 <hr>
-<div class="ds-row"><button id="dsExport">Exportar modelo</button><button id="dsImport">Importar JSON</button><input hidden id="dsFile" type="file" accept=".json,application/json"></div>
-<p>O arquivo inclui textos fixos, imagens, vínculos, campos extras, opções e padrões. Nunca grave dados de pessoas nos modelos.</p>
+<label>Nome da cópia<input id="libNewName" maxlength="60" autocomplete="off"></label>
+<button id="libDuplicate">Criar cópia como rascunho</button>
+<hr>
+<div class="ds-row"><button id="libWithdraw">Retirar do formulário</button><button id="libDelete">Excluir modelo</button></div>
+<p id="libActiveNote">Retire o modelo do formulário antes de excluir.</p>
+</dialog>
+<dialog class="ds-modal" id="libReview" aria-labelledby="libReviewTitle">
+<div class="ds-sub"><h2 id="libReviewTitle">Restaurar galeria</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<p id="libSummary"></p><ul id="libNames"></ul>
+<p>Os desenhos entram como rascunhos. Os modelos e as publicações deste computador serão preservados. Confira e teste cada modelo antes de publicar.</p>
+<div class="ds-row"><button data-dismiss>Cancelar</button><button class="ds-main" id="libConfirm">Adicionar à galeria</button></div>
 </dialog>
 <dialog id="dsTests" class="ds-modal">
 <div class="ds-sub"><h2>Impressão de teste</h2><button data-dismiss aria-label="Fechar">×</button></div>
@@ -359,8 +397,9 @@
 </dialog>
 <dialog id="dsHelp" class="ds-modal">
 <div class="ds-sub"><h2>Seu primeiro modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.4.pdf">Abrir guia ilustrado do Designer</a>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.5.pdf">Abrir guia ilustrado do Designer</a>
 <ol>
+<li>Em <b>Modelos</b>, clique na estrela para marcar favoritos. Em <b>Organizar</b>, escolha uma categoria ou faça uma cópia. Em <b>Exemplos</b>, abra um modelo pronto para adaptar.</li>
 <li>Experimente o desenho inicial ou escolha <b>Modelos → Em branco</b>. Ajuste as medidas em milímetros e a resolução real da impressora.</li>
 <li>Clique em <b>Campo</b> e escolha um item em <b>Vincular ao formulário</b>. Você pode repetir o mesmo campo. Use <b>Texto</b> para um título fixo.</li>
 <li>Em <b>Campos extras</b>, crie um campo de texto, data ou lista. Vincule-o usando <b>Campo</b> ou um código. Para testar, use dados fictícios.</li>
@@ -368,14 +407,16 @@
 <li>Com <b>Imagem</b>, insira PNG, JPEG, WebP ou SVG simples de até 4 MB. A impressão será em preto e branco.</li>
 <li>Arraste o elemento ou os quadradinhos nas bordas. Use as setas para mover 0,1 mm, ou Shift e setas para mover 1 mm. A grade aparece a cada 5 mm e encaixa a cada 1 mm.</li>
 <li>Escolha <b>Prévia</b> para ocultar as guias. Use <b>Dados do formulário</b> para conferir seus vínculos com um preenchimento fictício da tela anterior.</li>
-<li>Clique em <b>Salvar</b>. Para levar o modelo a outro computador, use <b>Modelos → Exportar modelo</b>. Faça essa cópia antes de atualizar o sistema.</li>
+<li>Clique em <b>Salvar</b>. Para levar o modelo a outro computador, use <b>Modelos → Exportar modelo</b>. Use <b>Backup da galeria</b> para todos os desenhos salvos. Em outro computador, use <b>Restaurar galeria</b>. Você também pode selecionar vários modelos individuais das versões 3.1 e 3.4 nesse botão. O arquivo contém textos fixos, padrões e imagens sem senha. Evite dados pessoais.</li>
 <li>Em <b>Testar</b>, confira as medidas, os textos e a fila. A faixa de teste ocupa os últimos 5 mm. Nunca use a amostra em atendimento.</li>
-<li>Após aprovação, clique em <b>Publicar</b>. No formulário, escolha o desenho em <b>Meus modelos</b>. Salvar um rascunho não altera a versão publicada. Em <b>Modelos</b>, use <b>Retirar</b> para tirá-la do formulário.</li>
+<li>Após aprovação, clique em <b>Publicar</b>. No formulário, escolha o desenho em <b>Meus modelos</b>. Salvar um rascunho não altera a versão publicada. Em <b>Modelos</b>, use <b>Organizar → Retirar do formulário</b> para tirá-la do formulário.</li>
 </ol>
 </dialog>
 <script src="js/bwip.min.js"></script>
 <script src="js/media.js"></script>
 <script src="js/label-engine.js"></script>
+<script src="js/library.js"></script>
+<script src="js/gallery.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
 <script src="js/preview.js"></script>

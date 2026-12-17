@@ -158,6 +158,11 @@ window.setupPublished = function setupPublished(app){
   };
   window.addEventListener('storage',e=>{if(e.key===key||!e.key)sync()});
   return {get active(){return active},list,check,update,visible,select,sync,render,validate,values,
+    choose:model=>{
+      if(!same(find(list(),model.name),model))throw Error(stale);
+      if(!same(active,model))app.change(model);
+      return same(active,model);
+    },
     extraValues,confirmPrint,zpl:q=>E.zpl(canvas,q),
     filled:()=>extras.some(f=>$(f.id).value!==f.initial),
     restore:data=>extras.forEach(f=>$(f.id).value=data[f.id]||'')};

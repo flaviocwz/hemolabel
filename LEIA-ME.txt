@@ -1,8 +1,8 @@
-﻿HemoLabel 3.4 | Designer de etiquetas
+﻿HemoLabel 3.5 | Designer de etiquetas
 
-Abra Guia-Designer-3.4.pdf. A primeira página mostra como usar as etiquetas
-publicadas. As outras três páginas explicam como criar modelos e fazer cópias.
-Para experimentar códigos de barras e QR Code, escolha Modelos >
+Abra Guia-Designer-3.5.pdf. A primeira página mostra como usar as etiquetas
+publicadas. As outras quatro páginas explicam como criar modelos e fazer cópias.
+Para experimentar códigos de barras e QR Code, escolha Modelos > Exemplos >
 Usar exemplo com códigos no Designer.
 
 1. Abra o sistema e clique em Administração > Padrões > Designer de etiquetas.
@@ -17,7 +17,8 @@ Usar exemplo com códigos no Designer.
    a faixa de teste. Os últimos 5 mm ficam livres.
 8. Na tela do operador, escolha a etiqueta em Meus modelos. Ao editar o desenho,
    salvar preserva a versão publicada. Publique de novo para substituí-la.
-   Para retirar a etiqueta do formulário, use Modelos > Retirar.
+   Para retirar a etiqueta do formulário, use Modelos > Organizar >
+   Retirar do formulário.
 
 Use + Campos extras para criar um campo de texto, lista ou data. Depois
 clique em Campo ou em um código e escolha o vínculo à direita. Campos que
@@ -28,10 +29,25 @@ Os destaques e as regras dos modelos originais não são copiados para os novos.
 Em Arquivos, para recuperar os dados gravados com senha de uma etiqueta
 personalizada, abra a mesma versão publicada.
 
+Galeria e backup
+No Designer, clique em Modelos. Use a estrela para marcar favoritos.
+Clique em Organizar para criar uma categoria ou fazer uma cópia. A galeria
+do operador só mostra as versões publicadas. As miniaturas usam exemplos.
+
+Para copiar todos os desenhos, salve o trabalho e clique em Modelos >
+Backup da galeria. Guarde o arquivo JSON. Ele inclui os desenhos salvos,
+categorias e favoritos. Se uma etiqueta publicada for diferente do desenho
+salvo, ela também será guardada e restaurada com “em uso na origem” no nome.
+No destino, clique em Modelos > Restaurar galeria. Escolha o backup, confira
+a lista e clique em Adicionar à galeria. Modelos idênticos com o mesmo nome
+são ignorados. Desenhos diferentes com o mesmo nome recebem um número.
+O sistema preserva os modelos existentes e adiciona apenas rascunhos.
+Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar.
+
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Faça isso para cada desenho, inclusive os antigos da versão 3.1. A cópia
-leva o rascunho. Teste e publique de novo no destino. Essa cópia é separada
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.5, você pode
+selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.
 Se precisar de ajuda, clique em Como usar o Designer dentro do editor.
@@ -45,7 +61,7 @@ O navegador guarda a preferência neste perfil e caminho, separada das
 configurações administrativas e do backup. O tema inicial é claro.
 A etiqueta permanece branca. A troca de tema não altera dados ou impressão.
 
-Atualização a partir da versão 2.2, 2.3 ou 3.1
+Atualização a partir da versão 2.2, 2.3, 3.1 ou 3.4
 Antes de mudar de pasta, exporte na versão antiga as configurações em
 Administração > Backup > Exportar JSON e os responsáveis em
 Arquivos > Cadastro e backup de responsáveis > Exportar.
@@ -79,7 +95,7 @@ Administração
   O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
 
 Como testar
-1. Extraia a pasta HemoLabel-3.4 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-3.5 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar

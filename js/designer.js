@@ -1,7 +1,7 @@
 // Designer offline. O documento contém vínculos por identificador, nunca valores do formulário.
 window.mountDesigner = function mountDesigner(app) {
   'use strict';
-  const E=window.LabelEngine, M=window.LabelMedia, {clamp,round}=E;
+  const L=window.LabelLibrary, E=window.LabelEngine, M=window.LabelMedia, {clamp,round}=E;
   const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
   const root=$('studio'), sheet=$('dsSheet'), stage=$('dsStage'), frame=$('dsFrame');
   const key='hemolabel.designer.v2';
@@ -305,7 +305,7 @@ window.mountDesigner = function mountDesigner(app) {
     const raw=draftRaw();
     const list=JSON.parse(raw||'[]');
     if(!Array.isArray(list))throw Error('Biblioteca inválida.');
-    return {raw,list:list.map(item=>E.parse(JSON.stringify(item)))};
+    return {raw,list:list.map(L.parse)};
   }
   function write(list,raw){
     if(draftRaw()!==raw)throw Error('Modelos alterados em outra aba. Reabra a lista antes de salvar.');
@@ -340,56 +340,22 @@ window.mountDesigner = function mountDesigner(app) {
       const idx=list.findIndex(m=>m.name.toLowerCase()===doc.name.toLowerCase());
       if(idx>=0){
         if(!confirm('Substituir o modelo “'+list[idx].name+'”?'))return;
+        if(list[idx].catalog)model.catalog=list[idx].catalog;
         list[idx]=model;
       }else list.push(model);
       write(list,raw);lastSaved=serialize();interrupted=false;updateStatus();
       message('Modelo salvo na biblioteca. Para disponibilizar essa versão, clique em Publicar.');
     }catch(e){message(storageError(e))}
   };
-  function showLibrary(){
-    const area=$('dsList');area.replaceChildren();
-    try{
-      const {raw,list}=read(),publications=app.pub.list();storedRaw=raw;
-      if(!list.length)area.textContent='Nenhum modelo salvo ainda.';
-      list.forEach((m,i)=>{
-        const row=document.createElement('div');row.className='ds-row';
-        const open=document.createElement('button'),del=document.createElement('button');
-        open.textContent=m.name+' · '+m.w+' × '+m.h+' mm';
-        open.onclick=()=>{if(mayDiscard())load(m)};
-        del.textContent='Excluir';
-        del.onclick=()=>{
-          try{if(live(m.name))return alert('Retire a publicação antes de excluir este modelo.')}catch(e){return alert(storageError(e))}
-          if(!confirm('Excluir “'+m.name+'” da biblioteca deste navegador?'))return;
-          try{
-            write(list.filter((_,n)=>i!==n),raw);
-            if(m.name===doc.name){lastSaved='';updateStatus()}
-            showLibrary();
-          }catch(e){alert(storageError(e))}
-        };
-        row.append(open);
-        const active=publications.find(p=>p.name.toLowerCase()===m.name.toLowerCase());
-        if(active){
-          const remove=document.createElement('button');
-          open.textContent+=JSON.stringify(active)===JSON.stringify(m)?' · Publicado':' · Rascunho alterado';
-          remove.textContent='Retirar';
-          remove.onclick=()=>{
-            if(!confirm('Retirar “'+m.name+'” do formulário dos operadores deste navegador? O rascunho continuará salvo.'))return;
-            try{app.pub.update(null,active);showLibrary()}catch(e){alert(storageError(e))}
-          };
-          row.append(remove);
-        }
-        row.append(del);area.append(row);
-      });
-    }catch(e){area.textContent=storageError(e)}
-    if(!$('dsShelf').open)$('dsShelf').showModal();
-  }
-  $('dsLibrary').onclick=showLibrary;
-  $('dsNew').onclick=()=>{if(mayDiscard())load({...E.empty(),dpi:app.dpi()},false,true)};
-  $('dsDemo').onclick=()=>{if(mayDiscard())load({...E.example(),dpi:app.dpi()},true)};
-  $('dsCodes').onclick=()=>{
-    if(!mayDiscard())return;
+  window.setupGallery({
+    read,write,download,storageError,pub:app.pub,dpi:app.dpi,
+    track:raw=>{storedRaw=raw},
+    open:(model,example)=>{if(mayDiscard())load(L.clean(model),example)},
+    deleted:name=>{if(doc&&L.key(doc.name)===L.key(name)){lastSaved='';updateStatus()}},
+    fresh:()=>{if(mayDiscard())load({...E.empty(),dpi:app.dpi()},false,true)},
+    codes:()=>{
     const a=E.item;
-    load({...E.empty(),name:'Rastreio • Exemplo',w:90,h:55,dpi:app.dpi(),items:[
+    return {...E.empty(),name:'Rastreio • Exemplo',w:90,h:55,dpi:app.dpi(),items:[
       a('box',3,3,84,9,{fill:true}),a('icon',5,4,6.5,6.5,{white:true}),
       a('text',14,4,48,7,{text:'IDENTIFICAÇÃO',white:true,size:4.5}),
       a('text',62,4,22,7,{text:'HEMOSE',white:true,size:3.5,align:'right'}),
@@ -397,15 +363,16 @@ window.mountDesigner = function mountDesigner(app) {
       a('field',5,19,53,9,{field:'bag',size:6}),
       a('barcode',3,30,54,14,{field:'bag',fixed:false,text:'000123456'}),
       a('line',59,15,.3,30),a('qr',61,16,26,26,{field:'bag',fixed:false,text:'000123456'})
-    ]},true);
-  };
+    ]};
+    }
+  });
   $('dsPublish').onclick=()=>{
     try{
       if(dirty()||interrupted)throw Error('Salve o modelo antes de publicar.');
       const m=E.parse(serialize());
       const checkDraft=()=>{
         const draft=read().list.find(d=>d.name===m.name);
-        if(JSON.stringify(draft)!==JSON.stringify(m))throw Error('Reabra ou salve o desenho antes de publicar.');
+        if(!draft||!L.same(draft,m))throw Error('Reabra ou salve o desenho antes de publicar.');
         app.pub.check(m);
       };
       checkDraft();
@@ -436,7 +403,9 @@ window.mountDesigner = function mountDesigner(app) {
     const file=e.target.files[0];e.target.value='';if(!file)return;
     try{
       if(file.size>1800000)throw Error('Arquivo muito grande.');
-      const model=E.parse(await file.text());
+      const raw=await file.text();
+      if(JSON.parse(raw)?.format==='HemoLabel-library')throw Error('Para este arquivo, use Restaurar galeria.');
+      const model=E.parse(raw);
       if($('dsShelf').open&&mayDiscard()){load(model,false,true);message('Importado. Revise o desenho e clique em Salvar.')}
     }catch(e){alert(e instanceof SyntaxError?'O arquivo não contém um modelo JSON válido.':e.message)}
   };

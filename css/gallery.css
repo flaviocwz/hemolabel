@@ -1,0 +1,91 @@
+#openGallery{gap:6px;min-height:36px;color:var(--blue);padding:0 11px}
+#openGallery .ico{width:16px;height:16px}
+#publishedBox select{flex:1}
+@media(max-width:1070px){#openGallery span{display:none}}
+#dsShelf{width:min(1080px,96vw);max-height:95dvh;background:var(--ds-panel);padding:0;overflow:auto}
+#dsShelf[open]{display:flex;flex-direction:column}
+#dsShelf :is(.lib-head,.lib-nav,.lib-filters,#libPages,#libFiles,#libStatus){flex:none}
+.lib-head,.lib-filters,.lib-nav,.lib-bottom,#libFiles,#libFiles>div>div,#libPages{display:flex;align-items:center;gap:10px}
+.lib-head{padding:20px 24px 14px}
+.lib-head>div{margin-right:auto}
+#libTitle{font-size:23px;letter-spacing:-.6px;margin:0}
+#libCaption{font-size:13px;color:var(--muted);line-height:1.4;margin-top:5px}
+.lib-nav{gap:18px;border-bottom:1px solid var(--line);padding:0 24px;overflow:auto}
+#dsShelf .lib-nav button{white-space:nowrap;padding:0 4px 9px;flex-shrink:0;color:var(--muted);background:transparent;border:none;border-radius:0;border-bottom:3px solid transparent}
+#dsShelf .lib-nav button:is([aria-pressed=true],:hover){border-color:var(--ds-accent);color:var(--ds-accent)}
+.lib-filters{padding:13px 24px;background:var(--ds-rail)}
+.lib-search{position:relative;flex:1;max-width:420px}
+.lib-search .ico{position:absolute;left:12px;top:11px;color:var(--muted);pointer-events:none}
+#libSearch,#libCategory{margin:0;font-size:13px}
+#libSearch{padding-left:38px}
+#libCategory{width:min(225px,36%)}
+#libCount{white-space:nowrap;margin-left:auto;color:var(--muted);font-size:13px;font-weight:600}
+#dsList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:auto;min-height:150px;background:var(--ds-rail);padding:0 24px 18px;max-height:550px;align-items:start}
+#dsList.lib-examples,#dsList.lib-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lib-card{position:relative;background:var(--ds-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 2px 4px #09223a08}
+.lib-card:hover{border-color:var(--ds-accent)}
+#dsShelf .lib-open{padding:0;overflow:hidden;display:block;width:100%;border:0;background:transparent;border-radius:0;text-align:left;color:var(--ds-ink)}
+#dsShelf .lib-open:focus-visible{outline-offset:-3px}
+.lib-art{display:flex;padding:13px 40px;height:135px;background-color:var(--ds-bed);background-image:radial-gradient(var(--ds-dot) .7px, transparent 1px);background-size:12px 12px}
+.lib-art canvas{margin:auto;max-width:100%;max-height:100%;height:auto;width:auto;box-shadow:0 2px 9px #10284525;object-fit:contain}
+.lib-open:hover .lib-art{background-color:var(--ds-sel)}
+.lib-examples .lib-art{padding-inline:16px;height:165px}
+.lib-four:not(.lib-examples) .lib-art{height:154px;padding:16px 38px 16px 16px}
+#dsList.lib-four .lib-bottom{gap:3px;padding-inline:8px}
+.lib-four .lib-badge{font-size:11px}
+.lib-card{display:flex;flex-direction:column;align-self:stretch}
+.lib-card .lib-bottom{margin-top:auto}
+.lib-info{display:grid;gap:4px;padding:12px 14px 10px}
+.lib-info strong,.lib-tag{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lib-info strong{font-size:15px}
+.lib-spec,.lib-tag{color:var(--muted);font-size:12px;font-weight:500}
+.lib-tag{font-weight:600;color:var(--ds-accent)}
+.lib-bottom{border-top:1px solid var(--line);padding:5px 10px 5px 14px;justify-content:space-between}
+#dsShelf .lib-link{background:transparent;color:var(--ds-accent);border:0;padding:0 6px;min-height:30px}
+#dsShelf .lib-link:hover{background:var(--ds-sel)}
+#dsShelf .lib-star{position:absolute;top:7px;right:7px;width:29px;min-height:29px;line-height:1;padding:0;color:var(--muted);font-size:21px;background:var(--ds-panel);border-color:var(--line)}
+#dsShelf .lib-star:is(:hover,[aria-pressed=true]){background:#fff5d7;color:#986100;border-color:#f5d36f}
+.lib-badge{font-size:11.5px;color:var(--muted);background:var(--ds-rail);border-radius:5px;padding:4px 7px;font-weight:600}
+.lib-live{color:#10694d;background:#dcf6ea}
+.lib-changed{color:#81500b;background:#fff1cf}
+[data-theme=dark] .lib-live{color:#90efc9;background:#103f39}
+[data-theme=dark] .lib-changed{color:#ffdc9d;background:#503c21}
+#libPages{justify-content:center;gap:14px;font-size:12px;color:var(--muted);background:var(--ds-rail);padding:0 0 12px}
+#libPages button{min-height:28px;padding:0 11px;font-size:19px}
+#libStatus{font-size:13px;background:var(--ds-sel);color:var(--ds-ink);padding:9px 24px;margin:0}
+#libStatus:empty{display:none}
+#libStatus.lib-error{background:#fff1d5;color:#723703}
+#libFiles{padding:14px 24px 18px;justify-content:space-between;border-top:1px solid var(--line);gap:16px;flex-wrap:wrap}
+#libFiles b{display:block;font-size:12px;margin-bottom:8px;color:var(--muted)}
+#libFiles button{min-height:34px;padding-inline:11px}
+#dsShelf #libBackup{background:var(--ds-sel);border-color:transparent;color:var(--ds-accent)}
+.lib-empty{grid-column:1/-1;text-align:center;display:grid;gap:10px;padding:24px 10px;justify-items:center;color:var(--muted)}
+.lib-empty strong{color:var(--ds-ink);font-size:16px}
+#libTag,#libNewName{margin-top:6px}
+#libDelete{color:var(--red)}
+#libEditName{font-weight:700}
+#libSummary{white-space:pre-line}
+#libNames{max-height:29vh;overflow:auto;overflow-wrap:anywhere}
+#libApply,#libDuplicate{width:100%;margin-top:10px}
+@media(max-width:950px){
+  #dsList,#dsList.lib-examples,#dsList.lib-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lib-nav{gap:12px}
+  #libFiles{gap:6px}
+  #libFiles>div>div{gap:5px}
+  #libFiles button{font-size:12px;padding:0 7px}
+}
+@media(max-height:800px){
+  .lib-head{padding-block:12px}.lib-filters{padding-block:9px}#libFiles{padding-block:10px}
+  .lib-art{height:107px;padding-block:9px}
+  .lib-info{padding-block:8px}
+}
+@media(max-width:630px){
+  #dsList,#dsList.lib-examples,#dsList.lib-four{grid-template-columns:1fr}
+  #libCount{display:none}
+  .lib-head,.lib-nav,.lib-filters,#dsList,#libFiles{padding-inline:12px}
+  #libTitle{font-size:18px}
+  #libCaption{font-size:12px}
+  #libSearch{font-size:12px}
+  #libCategory{max-width:41%}
+  .lib-head button{flex-shrink:0}
+}

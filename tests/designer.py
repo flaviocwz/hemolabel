@@ -74,7 +74,7 @@ click('dsSave');click('dsLibrary')
 saved=export()
 assert model()[0]==saved
 t.reload();click('adminBtn');click('launchDesigner');click('dsLibrary')
-t.click('#dsList button:first-child')
+t.click('#dsList .lib-open')
 assert t.inner_text('#dsCount')=='6'
 click('dsLibrary')
 assert export()==saved

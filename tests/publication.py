@@ -34,7 +34,7 @@ def shot(name):
  import os
  if os.getenv('SAVE_SCREENSHOTS'):
   t.wait_for_timeout(200)
-  t.screenshot(path=name+'34.png')
+  t.screenshot(path=name+'35.png')
 simulate()
 click('connection');click('findPrinters')
 t.select_option('#printerName','Zebra TESTE 2');click('saveQueue');click('leavePanel')
@@ -42,14 +42,14 @@ t.select_option('#printerName','Zebra TESTE 2');click('saveQueue');click('leaveP
 old=t.evaluate("""()=>{const doc=LabelEngine.example();delete doc.fields;doc.version=1;
 localStorage.setItem('hemolabel.designer.v1',JSON.stringify([doc]));return doc}""")
 click('adminBtn');click('launchDesigner');click('dsLibrary')
-t.click('#dsList button:first-child')
+t.click('#dsList .lib-open')
 click('dsLibrary')
 assert export()['items']==old['items']
 t.set_input_files('#dsFile',{'name':'v31.json','mimeType':'application/json','buffer':json.dumps(old).encode()})
 t.wait_for_selector('#dsShelf',state='hidden')
 click('dsSave')
 assert model()[0]['version']==2 and model()[0]['items']==old['items']
-click('dsLibrary');click('dsCodes')
+click('dsLibrary');click('libExamples');click('dsCodes')
 t.fill('#dsName','Rastreio de teste')
 assert not t.inner_text('#dsIssue'),(t.inner_text('#dsIssue'),errors)
 shot('designer')
@@ -79,12 +79,12 @@ assert 'acentos' in t.inner_text('#warning')
 click('print');assert t.evaluate('sentJobs.length')==1
 t.fill('#bag','000765432')
 click('adminBtn');click('launchDesigner');click('dsLibrary')
-t.click('#dsList .ds-row:nth-child(2) button:first-child')
+t.click('#dsList .lib-card:nth-child(2) .lib-open')
 t.select_option('#dsDpi','203');click('dsSave')
 click('dsExit');click('leavePanel')
 assert get_zpl()==z
 click('adminBtn');click('launchDesigner');click('dsLibrary')
-t.click('#dsList .ds-row:nth-child(2) button:nth-child(2)')
+t.click('#dsList .lib-card:nth-child(2) .lib-link');click('libWithdraw')
 close();click('dsExit');click('leavePanel')
 assert 'retirado' in t.inner_text('#warning')
 click('print');assert t.evaluate('sentJobs.length')==1

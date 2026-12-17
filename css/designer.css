@@ -70,10 +70,6 @@ body:has(#studio[open]){overflow:hidden}
 .ds-modal li{margin:10px 0}
 .ds-modal ol{padding-left:20px}
 #dsProof{display:block;max-width:100%;max-height:49vh;margin:12px auto;box-shadow:0 0 0 1px #ced7e1}
-#dsList{margin:17px 0;max-height:39vh;overflow:auto}
-#dsList .ds-row{margin:8px 0}
-#dsList .ds-row button:first-child{justify-content:start;padding:7px 12px;text-align:left;overflow-wrap:anywhere}
-#dsList .ds-row button:last-child{flex:none;padding:0 12px}
 @media(max-width:1100px){.ds-layout{grid-template-columns:182px 1fr 235px}.ds-pane{padding:12px 10px}.ds-head{gap:7px}.ds-brand{font-size:17px;padding-right:10px}#studio #dsName{max-width:192px}.ds-bar,.ds-bottom{padding-inline:6px}.ds-row{gap:4px}}
 @media(max-height:780px){.ds-palette{margin-block:8px;padding-bottom:10px}#studio .ds-palette button{height:50px;gap:2px}#studio .ds-right label{margin-top:6px}.ds-layout{grid-template-rows:56px minmax(0,1fr)}}
 @media print{#studio,.ds-modal{display:none!important}}
@@ -83,8 +79,7 @@ body:has(#studio[open]){overflow:hidden}
 #studio .ds-palette button{height:54px;gap:4px}
 #studio #dsExtras{grid-column:1/-1;background:var(--ds-rail);color:var(--ds-accent);height:36px}
 #studio #dsName{min-width:110px}
-#dsCodes,#dsRelease{width:100%;margin-top:9px}
-#dsList .ds-row button:nth-child(2):not(:last-child){flex:none;padding-inline:8px}
+#dsRelease{width:100%;margin-top:9px}
 #dsFinal{display:block;max-width:100%;max-height:37vh;margin:auto;border:1px solid var(--line)}
 #dsManage label{margin-block:8px}
 #dsManage :is(input,select){margin-top:5px}
