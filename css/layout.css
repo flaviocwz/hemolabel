@@ -1,0 +1,52 @@
+/* Ferramentas da área de desenho. As réguas e marcações ficam fora do canvas da etiqueta. */
+#dsViewport{position:relative;flex:1;min-height:0;isolation:isolate;background:var(--ds-panel)}
+#dsStage{position:absolute;inset:0;padding:23px 22px 35px}
+#dsViewport.with-rulers #dsStage{top:23px;left:26px}
+#dsViewport:not(.with-rulers) :is(canvas[id^=dsRuler],#dsUnit){display:none}
+#dsRulerX,#dsRulerY,#dsUnit{position:absolute;color:var(--muted);pointer-events:none}
+#dsRulerX{top:0;left:26px;height:23px;width:calc(100% - 26px);border-bottom:1px solid var(--line)}
+#dsRulerY{top:23px;left:0;width:26px;height:calc(100% - 23px);border-right:1px solid var(--line)}
+#dsUnit{left:0;top:0;width:26px;height:23px;display:grid;place-items:center;font-size:10px;font-weight:600;line-height:1;background:var(--ds-rail)}
+#dsMarks,#dsMarquee,.ds-line,#dsMarks span{position:absolute;pointer-events:none}
+#dsMarks{inset:0}
+#dsMarks span{outline:1.5px solid #1262dc;background:#146ee616}
+#dsMarks span.ds-outer{outline:1px dashed #1258a7;outline-offset:4px;background:none}
+#dsMarks span.ds-anchor{outline:3px solid #00877c;background:#00ae9a15}
+#dsMarquee{outline:1px solid #1458c0;background:#347ee72e}
+.ds-line{background:#d51893;box-shadow:0 0 0 .5px #fff8}
+#dsGuideX{width:1px;top:-9px;bottom:-9px}
+#dsGuideY{height:1px;left:-9px;right:-9px}
+.ds-line:after{content:attr(data-mm);position:absolute;background:#a50c72;color:#fff;font-size:10px;padding:2px 4px;border-radius:3px;white-space:nowrap}
+#dsGuideX:after{top:-10px;right:3px}
+#dsGuideY:after{left:-10px;bottom:3px}
+#dsSheet.many{cursor:move}
+#dsLayers button[aria-pressed=true]{font-weight:650}
+#dsLayers button.ds-key{box-shadow:inset 3px 0 #12ae9c}
+.ds-selection-tools{margin-top:10px;display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+#studio .ds-selection-tools button,#studio #dsClear{font-size:12px;padding:0 6px;min-height:30px;gap:5px}
+#dsArrange{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
+#dsArrange summary{color:var(--ds-accent);font-weight:650;font-size:14px;cursor:pointer}
+#dsArrange p,#dsBounds{font-size:12px;color:var(--muted);line-height:1.4;margin:8px 0}
+#dsAlignButtons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#studio #dsAlignButtons button{display:flex;flex-direction:column;gap:4px;padding:4px 2px;min-height:48px;font-size:11.5px}
+#dsAlignButtons button .ico,#dsSpace button .ico{color:var(--ds-accent);width:18px;height:18px}
+#dsSpace{margin-top:16px}
+#studio #dsSpace h3{margin-bottom:8px;font-size:13px}
+#studio #dsSpace button{padding:0 3px;font-size:12px;gap:4px}
+#dsBatch{margin-top:15px}
+#dsBatch button{flex:1}
+#dsRemove{color:var(--red)}
+.ds-bar{gap:6px}
+#studio .ds-visual{gap:4px}
+#studio .ds-visual button{gap:5px;font-size:12px}
+#studio .ds-visual button[aria-pressed=true]{border-color:transparent}
+@media(max-width:1100px){#studio .ds-visual span{display:none}#studio .ds-visual button{padding:0 7px}}
+@media(max-width:900px){#studio .ds-visual button{padding:0 4px}#studio .ds-tabs button{padding-inline:6px}}
+@media(max-height:780px){#dsArrange{margin-top:10px;padding-top:9px}#dsSpace{margin-top:10px}.ds-selection-tools{margin-top:5px}#dsLayers{min-height:85px}}
+#studio{user-select:none}
+#studio :is(input,select){user-select:text}
+#studio #dsRefHelp{overflow-wrap:anywhere}
+#studio #dsLayers button[aria-pressed=true]{background:var(--ds-sel);color:var(--ds-accent)}
+#dsMarks span{border-radius:0}
+#dsAlignButtons .ico{stroke-width:1.55}
+@media(max-height:760px){#dsMany .ds-two{gap:5px}#studio #dsMany label{font-size:11px}#dsArrange p,#dsBounds{margin-block:6px}}

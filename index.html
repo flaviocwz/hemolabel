@@ -1,13 +1,14 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 3.5 · HEMOSE</title>
+<title>HemoLabel 3.6 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/theme.css">
 <link rel="stylesheet" href="css/designer.css">
 <link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
 <header><nav>
@@ -194,13 +195,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 3.5</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 3.6</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.5</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.6</span></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -244,8 +245,8 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 3.5</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.5.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.5</a>
+<dialog id="help"><h2>HemoLabel 3.6</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.6.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.6</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
 <a class="guide fast" target="_blank" rel="noopener" href="Consulta-rapida-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Consulta rápida (1 página)</a>
 <p>Para mudar as cores da tela, clique na lua ou no sol, ao lado do botão de ajuda. A etiqueta continua branca.</p>
@@ -271,16 +272,22 @@
 <button data-insert="image"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1"/></svg> Imagem</button>
 <input id="dsImage" hidden type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
 <button id="dsExtras">+ Campos extras</button></div>
-<div class="ds-sub"><h3>Camadas</h3><span id="dsCount"></span></div><div id="dsLayers"></div></div>
+<div class="ds-sub"><h3>Camadas</h3><span id="dsCount"></span></div><div class="ds-selection-tools"><button id="dsMulti" aria-pressed="false" title="Clique para escolher vários itens, ou use Shift e clique"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 18l3 3 5-7"/></svg> Vários</button><button id="dsAll" title="Selecionar todas as camadas desbloqueadas (Ctrl+A)">Todas</button></div>
+<div id="dsLayers"></div></div>
 <div class="ds-center">
 <div class="ds-bar">
 <div class="ds-row"><button id="dsUndo" title="Desfazer (Ctrl+Z)">↶</button><button id="dsRedo" title="Refazer (Ctrl+Y)">↷</button></div>
 <div class="ds-tabs"><button id="dsEdit">Desenho</button><button id="dsView">Prévia</button></div>
-<button id="dsGrid" title="Grade de 5 mm e encaixe de 1 mm"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg> Grade</button></div>
+<div class="ds-row ds-visual"><button id="dsGrid" aria-label="Grade" title="Grade de 5 mm e encaixe de 1 mm"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/></svg> <span>Grade</span></button>
+<button id="dsSnap" aria-label="Guias inteligentes" title="Encaixar nas bordas e nos centros ao arrastar. Alt suspende o encaixe."><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M5 5h4M5 5v4M19 19h-4m4 0v-4"/></svg> <span>Guias</span></button>
+<button id="dsRulers" aria-label="Réguas em milímetros" title="Mostrar réguas em milímetros"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h20v12H2zM6 6v6m4-6v3m4-3v6m4-6v3"/></svg> <span>Réguas</span></button></div></div>
+<div id="dsViewport"><canvas id="dsRulerX" aria-hidden="true"></canvas><canvas id="dsRulerY" aria-hidden="true"></canvas><span id="dsUnit">mm</span>
 <div id="dsStage"><div id="dsSheet">
 <canvas id="dsCanvas" aria-label="Área de desenho da etiqueta"></canvas>
-<div id="dsGuides"></div><div id="dsFrame" hidden></div><div id="dsSize"></div>
-</div></div>
+<div id="dsGuides"></div><div id="dsFrame" hidden></div>
+<div id="dsMarks" aria-hidden="true"></div><div id="dsMarquee" hidden></div>
+<div id="dsGuideX" class="ds-line" hidden></div><div id="dsGuideY" class="ds-line" hidden></div>
+<div id="dsSize"></div></div></div></div>
 <div id="dsIssue" hidden></div>
 <div class="ds-bottom">
 <select id="dsSource" aria-label="Dados para visualizar"><option value="demo">Dados fictícios</option><option value="form">Dados do formulário</option></select>
@@ -321,6 +328,27 @@
 <div class="ds-row"><button id="dsCopy"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM6 16H3V3h13v3"/></svg> Duplicar</button><button id="dsDelete" title="Excluir elemento"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg></button></div></div>
 <p id="dsLocked" hidden>Camada bloqueada. Clique em Desbloquear para editar.</p>
 </div>
+<div id="dsMany" hidden>
+<div class="ds-sub"><h3 id="dsN" aria-live="polite"></h3><button id="dsClear" title="Desmarcar tudo (Esc)">Desmarcar</button></div>
+<div class="ds-two">
+<label>X do conjunto (mm)<input type="number" min="0" step=".1" id="dsGX"></label>
+<label>Y do conjunto (mm)<input type="number" min="0" step=".1" id="dsGY"></label>
+</div>
+<p id="dsBounds"></p>
+</div>
+<details id="dsArrange" hidden><summary>Alinhar e distribuir</summary>
+<label id="dsReference">Alinhar em relação a<select id="dsRef"><option value="selection">Seleção</option><option value="last">Último item selecionado</option><option value="page">Área útil da etiqueta</option></select></label>
+<p id="dsRefHelp"></p>
+<div id="dsAlignButtons"><button data-align="x0" title="Alinhar à esquerda" aria-label="Alinhar à esquerda"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2v20M6 5h14v5H6zM6 14h8v5H6z"/></svg>Esquerda</button><button data-align="x1" title="Centralizar na horizontal" aria-label="Centralizar na horizontal"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v3m0 5v4m0 5v3M3 5h18v5H3zM7 14h10v5H7z"/></svg>Centro</button><button data-align="x2" title="Alinhar à direita" aria-label="Alinhar à direita"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 2v20M4 5h14v5H4zM10 14h8v5h-8z"/></svg>Direita</button><button data-align="y0" title="Alinhar pelo topo" aria-label="Alinhar pelo topo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h20M5 6h5v14H5zM14 6h5v8h-5z"/></svg>Topo</button><button data-align="y1" title="Centralizar na vertical" aria-label="Centralizar na vertical"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h3m5 0h4m5 0h3M5 3h5v18H5zM14 7h5v10h-5z"/></svg>Meio</button><button data-align="y2" title="Alinhar pela base" aria-label="Alinhar pela base"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 21h20M5 4h5v14H5zM14 10h5v8h-5z"/></svg>Base</button></div>
+<div id="dsSpace">
+<h3>Espaços iguais</h3>
+<div class="ds-two">
+<button data-distribute="x"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3v18M22 3v18M6 7v10m6-10v10m6-10v10"/></svg>Horizontal</button>
+<button data-distribute="y"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2h18M3 22h18M7 6h10M7 12h10M7 18h10"/></svg>Vertical</button></div>
+<p id="dsGapHelp"></p>
+</div>
+</details>
+<div class="ds-row" hidden id="dsBatch"><button id="dsDuplicate">Duplicar</button><button id="dsRemove">Excluir</button></div>
 <button id="dsGuide"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg> Como usar o Designer</button>
 </div>
 <div id="dsNote" role="status" hidden></div>
@@ -397,7 +425,7 @@
 </dialog>
 <dialog id="dsHelp" class="ds-modal">
 <div class="ds-sub"><h2>Seu primeiro modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
-<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.5.pdf">Abrir guia ilustrado do Designer</a>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.6.pdf">Abrir guia ilustrado do Designer</a>
 <ol>
 <li>Em <b>Modelos</b>, clique na estrela para marcar favoritos. Em <b>Organizar</b>, escolha uma categoria ou faça uma cópia. Em <b>Exemplos</b>, abra um modelo pronto para adaptar.</li>
 <li>Experimente o desenho inicial ou escolha <b>Modelos → Em branco</b>. Ajuste as medidas em milímetros e a resolução real da impressora.</li>
@@ -405,6 +433,9 @@
 <li>Em <b>Campos extras</b>, crie um campo de texto, data ou lista. Vincule-o usando <b>Campo</b> ou um código. Para testar, use dados fictícios.</li>
 <li>Use <b>Code 128</b> para texto sem acentos, <b>QR Code</b> ou <b>Data Matrix</b>. Escolha o campo ou marque <b>Usar texto fixo</b>. Deixe uma margem livre. Confira com o leitor do setor.</li>
 <li>Com <b>Imagem</b>, insira PNG, JPEG, WebP ou SVG simples de até 4 MB. A impressão será em preto e branco.</li>
+<li>Para selecionar vários itens, segure <b>Shift</b> e clique, use <b>Vários</b> em Camadas ou arraste uma moldura a partir de um espaço vazio. A moldura inclui os itens inteiros. <b>Ctrl+A</b> escolhe todas as camadas desbloqueadas. <b>Esc</b> desfaz a seleção múltipla.</li>
+<li>Em <b>Alinhar e distribuir</b>, escolha a seleção, o último item ou a área útil. Esta última opção move o conjunto inteiro. Com três itens ou mais, <b>Espaços iguais</b> mantém os dois extremos fixos.</li>
+<li>As réguas marcam milímetros. Quando você aproxima centros e bordas, as guias mostram o encaixe. Segure <b>Alt</b> para mover livremente. Réguas, guias e grade ficam fora da impressão.</li>
 <li>Arraste o elemento ou os quadradinhos nas bordas. Use as setas para mover 0,1 mm, ou Shift e setas para mover 1 mm. A grade aparece a cada 5 mm e encaixa a cada 1 mm.</li>
 <li>Escolha <b>Prévia</b> para ocultar as guias. Use <b>Dados do formulário</b> para conferir seus vínculos com um preenchimento fictício da tela anterior.</li>
 <li>Clique em <b>Salvar</b>. Para levar o modelo a outro computador, use <b>Modelos → Exportar modelo</b>. Use <b>Backup da galeria</b> para todos os desenhos salvos. Em outro computador, use <b>Restaurar galeria</b>. Você também pode selecionar vários modelos individuais das versões 3.1 e 3.4 nesse botão. O arquivo contém textos fixos, padrões e imagens sem senha. Evite dados pessoais.</li>
@@ -417,6 +448,7 @@
 <script src="js/label-engine.js"></script>
 <script src="js/library.js"></script>
 <script src="js/gallery.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
 <script src="js/preview.js"></script>
