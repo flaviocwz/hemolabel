@@ -1,0 +1,68 @@
+.guide{display:flex;align-items:center;gap:10px;color:#16477c;padding:14px;background:#eff5fc;border:1px solid #c9ddf4;border-radius:10px;font-weight:650}
+.guide:hover{background:#e1efff}
+#themeSwitch .moon{color:#325f99}
+:root:not([data-theme="dark"]) .sun,[data-theme="dark"] .moon{display:none}
+@media(max-width:1170px){.org{display:none}}
+@media(max-width:985px){#themeLabel{display:none}#themeSwitch{padding-inline:9px}}
+@media(max-width:650px){.tools button[data-open="files"] span{display:none}}
+@media(max-width:475px){
+  nav{height:auto;min-height:60px;flex-wrap:wrap;justify-content:center;padding-block:8px}
+  .tools{margin:0;justify-content:center;gap:5px}
+  .logo{width:120px}
+  #connection{max-width:100px}
+  #themeSwitch{padding-inline:6px}
+}
+@media(max-width:430px){.tools{width:100%}#connection{max-width:none}}
+@media screen {
+  :root[data-theme="dark"]{
+    color-scheme:dark;color:#edf4ff;
+    --line:#33475e;--blue:#96c6ff;--muted:#b5c6dc;--navy:#e1edff;--red:#ff8d99;
+    --panel:#142337;--control:#0d1a2b;--rail:#0b182a;--raised:#213650;
+  }
+  [data-theme="dark"] body{background:#0a1422}
+  [data-theme="dark"] .logo{content:url("../assets/hemolabel-escuro.svg")}
+  [data-theme="dark"] :is(header,article,aside,dialog,.adminFoot){background:var(--panel);color:#edf4ff}
+  [data-theme="dark"] fieldset{border-color:var(--line)}
+  [data-theme="dark"] :is(label,dialog p,#queueHint,#printer small){color:#c7d6e9}
+  [data-theme="dark"] :is(input,select,.fieldRow select:disabled){
+    background:var(--control);border-color:#526982;color:#f0f6ff;
+  }
+  [data-theme="dark"] input[type=range]{background:transparent;accent-color:#82bfff}
+  [data-theme="dark"] :is(input,select):hover{border-color:#8fb4df}
+  [data-theme="dark"] input::placeholder,[data-theme="dark"] select:required:invalid,
+  [data-theme="dark"] .fieldRow select:disabled{color:#a7bad1}
+  [data-theme="dark"] :is(input,select):is(.cond-pai-pos,.cond-cross-incomp){
+    background:#501d2a;color:#ffcdd4;border-color:#ff8094
+  }
+  [data-theme="dark"] :focus-visible{outline:3px solid #7abbff;outline-offset:2px}
+  [data-theme="dark"] button{color:#dfedff;background:var(--raised);border-color:#425b75}
+  [data-theme="dark"] button:hover{background:#2b4665}
+  [data-theme="dark"] :is(.bar button,.plain){background:transparent;border-color:transparent}
+  [data-theme="dark"] .bar button:hover,[data-theme="dark"] .expanded #full{background:#304968}
+  [data-theme="dark"] .plain:hover{color:#ffbcc6;background:#562331}
+  [data-theme="dark"] #themeSwitch .sun{color:#ffdb89}
+  [data-theme="dark"] #connection{color:#d7e7f7}
+  [data-theme="dark"] i{background:#afc1da;box-shadow:0 0 0 3px #384e69}
+  [data-theme="dark"] .online i{background:#4ee2a9;box-shadow:0 0 0 3px #1a5044}
+  [data-theme="dark"] legend svg.ico{background:#1e3a59;color:#9dd0ff}
+  [data-theme="dark"] #grp-bolsa svg.ico{color:#ff92a4;background:#502538}
+  [data-theme="dark"] :is(.tabs,.sections){background:var(--rail)}
+  [data-theme="dark"] :is(.tabs,.sections) button{color:#ccdbef;background:transparent}
+  [data-theme="dark"] :is(.tabs,.sections) button:hover{background:#263f5b}
+  [data-theme="dark"] :is(.tabs,.sections) button[aria-pressed=true],[data-theme="dark"] .navy{
+    background:#9ccaff;color:#0b233f;border-color:#9ccaff
+  }
+  [data-theme="dark"] .navy:hover{background:#bfdeff}
+  [data-theme="dark"] :is(.prefCard,#queueSummary,#mediaSpec,.guide){background:#213853;color:#d1e6ff;border-color:#405c78}
+  [data-theme="dark"] #queueSummary:hover,[data-theme="dark"] .guide:hover{background:#304e70}
+  [data-theme="dark"] .stage{background-color:#0b1625;background-image:radial-gradient(#253b54 .85px,transparent 1px)}
+  [data-theme="dark"] #paper{color-scheme:light;background:#fff;box-shadow:0 4px 18px #04090f80}
+  [data-theme="dark"] #warning:not(:empty){background:#4a351a;color:#ffdda2}
+  [data-theme="dark"] .actions .primary{background:#d51b39;color:#fff}
+  [data-theme="dark"] .actions .primary:hover{background:#e21f3e}
+  [data-theme="dark"] #status:not(:empty){background:#254669;color:white;box-shadow:0 0 0 1px #52789d}
+  [data-theme="dark"] #status.error:not(:empty),[data-theme="dark"] #adminMsg:not(:empty){background:#6d2133;color:#ffe4ea}
+  [data-theme="dark"] dialog::backdrop{background:#020810b8}
+}
+
+.guide.fast{margin-top:8px}

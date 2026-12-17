@@ -1,0 +1,101 @@
+HemoLabel 3.1 | Designer de etiquetas para testes
+
+1. Abra o sistema e clique em Administração > Padrões > Designer de etiquetas.
+2. Edite o exemplo ou escolha Modelos > Em branco.
+3. Adicione Campo e escolha o vínculo com o formulário à direita.
+4. Use Desenho para editar e Prévia para conferir. Teste com dados fictícios.
+5. Dê um nome e clique em Salvar. Reabra pela lista em Modelos.
+6. Use Testar para baixar ZPL ou imprimir uma amostra com a fila configurada.
+   A faixa inferior é de teste. Não use a amostra em atendimento.
+
+Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
+clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
+Essa cópia é separada das configurações e dos responsáveis.
+Se precisar de ajuda, clique em Como usar o Designer dentro do editor.
+
+Formulário e impressão original
+Abra Manual-HemoLabel-2.3.pdf na pasta ou clique em ? > Abrir manual ilustrado.
+A página 2 é um resumo que pode ficar junto ao computador.
+
+Para mudar as cores da tela, clique em Modo escuro (lua) ou Modo claro (sol).
+O navegador guarda a preferência neste perfil e caminho, separada das
+configurações administrativas e do backup. O tema inicial é claro.
+A etiqueta permanece branca. A troca de tema não altera dados ou impressão.
+
+Atualização a partir da versão 2.2 ou 2.3
+Antes de mudar de pasta, exporte na versão antiga as configurações em
+Administração > Backup > Exportar JSON e os responsáveis em
+Arquivos > Cadastro e backup de responsáveis > Exportar.
+Guarde os dois arquivos fora da pasta do sistema. Mantenha a pasta antiga.
+Extraia o ZIP inteiro e abra o novo INICIAR_HEMOSE.bat. Importe os arquivos
+nos menus correspondentes, confira a fila, os padrões e a resolução da Zebra.
+O preenchimento salvo com senha não acompanha esses arquivos.
+
+Administração
+• Impressora > Localizar impressoras > escolha a fila ZPL pelo nome exato >
+  Definir como padrão. Isso salva a escolha imediatamente, só no HemoLabel.
+  Para testar outra fila temporariamente, selecione-a sem salvar como padrão.
+  Remover padrão apaga a preferência local. O Windows não é modificado.
+  Se a fila esperada não aparecer, o envio é interrompido. Confira o QZ Tray,
+  a fila no Windows e a resolução. A lista não comprova que a Zebra está online.
+• Padrões permite configurar hospital, data local, modelo, DPI, cópias e fonte.
+  Hospital sempre permite digitação. A data automática usa o relógio do PC.
+• Campos permite renomear campos na tela e mudar a obrigatoriedade ou
+  visibilidade dos campos complementares. Campos essenciais ficam protegidos.
+  Os títulos impressos continuam os mesmos. Ocultar limpa o valor do campo.
+• Clique em Salvar configurações para gravar Padrões e Campos. Se houver uma
+  etiqueta em andamento, os valores iniciais passam a valer na próxima.
+  Limpar inicia nova etiqueta com os padrões salvos. Confira os valores.
+• Backup exporta configurações salvas e a preferência de fila para JSON.
+  Para restaurar em outro computador, importe e confira impressora e DPI.
+  O cadastro de responsáveis é exportado à parte. Guarde os arquivos com cuidado.
+  Restaurar configurações repõe os padrões de fábrica e remove a fila preferida.
+• As preferências usam o armazenamento do navegador, sem banco ou servidor.
+  Use o mesmo perfil, navegador e caminho. Modo privado, limpeza de dados ou
+  falha de energia durante a escrita podem causar perda. Mantenha backup.
+  O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
+
+Como testar
+1. Extraia a pasta HemoLabel-3.1 inteira. Mantenha a versão anterior separada.
+2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
+   O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
+   do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
+   instalado e aberto no Windows para impressão direta.
+3. Use dados fictícios. O campo Hospital aceita texto livre. Cadastre um nome
+   de teste pelo botão ao lado de Responsável pela compatibilidade.
+4. Escolha o modelo e a resolução real do cabeçote. Confira os textos.
+   O controle de fonte altera a impressão. Zoom e rotação só alteram a tela.
+   Clique no percentual para ajustar à janela. Esc fecha a tela cheia.
+5. Clique no indicador QZ Tray no cabeçalho e em Localizar impressoras. Selecione a
+   fila correta. Confira fila, modelo, quantidade e resolução na confirmação.
+   O indicador mostra a conexão ao QZ Tray. Verifique a saída física da Zebra.
+6. Antes de usar, valide cada modelo em mídia de teste, incluindo os destaques,
+   acentuação, nomes longos, horários, áreas em branco e corte. A versão
+   requer avaliação do setor responsável e aprovação institucional.
+
+O que a prévia mostra
+A prévia SVG interpreta os comandos ZPL usados pelos três modelos do sistema.
+As fontes e quebras são simulações. O laranja marca possíveis excessos de texto
+e não é impresso. A ausência de aviso não garante que o conteúdo caiba.
+Padrão e Moderno usam 102 x 85 mm. Segmento + Bolsa abre em posição de leitura.
+O ZPL original desse modelo é fixo em 960 x 640 pontos, inclusive a 300 DPI.
+Em posição de leitura isso equivale a aproximadamente 80 x 120 mm a 203 DPI
+e 54 x 81 mm a 300 DPI. Não houve redimensionamento do ZPL.
+
+Dados locais
+O navegador pode separar dados por perfil e caminho do arquivo. Antes de mudar
+de pasta, exporte o cadastro de responsáveis na versão anterior. Na nova, use
+Arquivos > Cadastro e backup de responsáveis > Importar. Esse JSON só contém
+nomes. O backup de configurações é separado.
+Arquivos > Salvar dados grava um preenchimento criptografado e substitui o
+anterior no navegador. O arquivo ZPL baixado contém dados sem criptografia.
+Use apenas armazenamento autorizado e protegido.
+
+Verificação da versão
+Em Chromium, com servidor local de teste, 24 combinações com dados fictícios
+produziram ZPL idêntico ao gerado pelo app.js fornecido. O envio ao QZ Tray
+foi simulado nos três modelos. Abertura direta no Windows e impressão em
+hardware real ainda precisam de teste. O botão de impressão agora confirma
+a fila após a conexão. O arquivo js/qz-tray.js permanece inalterado, sob
+LGPL 2.1. Consulte js/LICENCA-QZ.txt. A marca no cabeçalho é uma aproximação
+vetorial da imagem enviada, em assets/hemolabel.svg.

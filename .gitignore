@@ -1,0 +1,13 @@
+*.zpl
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+.env*
+HemoLabel*.json
+HEMOSE*.json
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

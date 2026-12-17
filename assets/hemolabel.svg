@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 367 86">
+<defs>
+<linearGradient id="red" x2=".3" y2="1"><stop stop-color="#ff4132"/><stop offset=".48" stop-color="#e60918"/><stop offset="1" stop-color="#95000b"/></linearGradient>
+<linearGradient id="blue" x2=".3" y2="1"><stop stop-color="#174470"/><stop offset="1" stop-color="#00132d"/></linearGradient>
+</defs>
+<path d="M6 66C-5 35 89-4 101 17S53 76 21 76Q7 76 6 66Z" stroke="#d90413" stroke-width="5" fill="none"/>
+<path fill="url(#blue)" stroke="#fff" stroke-width="2" d="M45 21H81Q107 21 108 43V64L70 73H36Z"/>
+<path d="M70 45H103M66 27H92" stroke="white" stroke-width="3"/>
+<path d="M95 36h5" stroke="#9cf439" stroke-linecap="round" stroke-width="2"/>
+<path fill="white" stroke="#011936" stroke-width="2" d="M69 50h31l14 25-30 6z"/>
+<path stroke="#031931" stroke-width="2.2" d="M80 56l5 9m-1-9 5 9m-1-9 5 9m0-9 5 9m-1-9 5 9m-15 6 17-2"/>
+<path d="M45 2C38 20 17 33 17 49a27 25 0 0 0 54 0C71 33 52 18 45 2Z" fill="url(#red)" stroke="#fff" stroke-width="1"/>
+<path d="M45 12Q40 35 22 46Q24 37 45 12" fill="white" opacity=".7"/>
+<path d="M44 34v22M33 45h22" stroke="white" stroke-width="8"/>
+<path d="M2 52Q-7 101 78 61Q1 90 2 52" fill="url(#red)"/>
+<g font-family="Arial, sans-serif" font-weight="1000" font-size="56" font-style="italic" letter-spacing="-2" stroke-width="2.6" paint-order="stroke">
+<text x="113" y="61" fill="#041e3c" stroke="#041e3c" textLength="146" lengthAdjust="spacingAndGlyphs">Hemo</text>
+<text x="259" y="61" fill="url(#red)" stroke="#ce0715" textLength="102" lengthAdjust="spacingAndGlyphs">label</text></g>
+<path fill="url(#red)" d="M117 68L359 65Q357 71 343 71Z"/>
+</svg>
