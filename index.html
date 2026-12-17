@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 3.1 · HEMOSE</title>
+<title>HemoLabel 3.4 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -145,6 +145,9 @@
           </div>
         </fieldset>
 
+<fieldset class="form-group" id="customInputs" hidden>
+<legend class="group-label" id="extraLegend"></legend><div class="fields" id="extraFields"></div></fieldset>
+<p hidden id="noFields">Este modelo tem conteúdo fixo. Confira a prévia e a quantidade antes de imprimir.</p>
         </form>
 <footer><span><b>*</b> Campos obrigatórios</span><button id="generate"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg> Conferir campos</button></footer>
 </article>
@@ -155,7 +158,8 @@
 <button data-model="modern" aria-pressed="false">Moderno</button>
 <button data-model="dual" aria-pressed="false">Segmento + Bolsa</button>
 </div>
-<select hidden id="model" aria-label="Modelo"><option value="standard">Padrão</option><option value="modern">Moderno</option><option value="dual">Segmento + Bolsa</option></select>
+<label id="publishedBox" hidden>Meus modelos<select id="publishedModel" aria-label="Modelos publicados"></select></label>
+<select hidden id="model" aria-label="Modelo"><option value="standard">Padrão</option><option value="modern">Moderno</option><option value="dual">Segmento + Bolsa</option><option value="published">Personalizado</option></select>
 <div class="stage" id="stage" tabindex="0" aria-label="Etiqueta em escala ajustável"><div id="paper"></div></div>
 <div class="bar">
 <div class="row zoom">
@@ -188,13 +192,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 3.1</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 3.4</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.1</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.4</span></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -222,6 +226,7 @@
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup das configurações</h3>
+<p>Para copiar os desenhos, use Designer → Modelos → Exportar modelo.</p>
 <p>O arquivo JSON inclui os padrões salvos, as opções dos campos e a impressora. Não contém o preenchimento da etiqueta. Para copiar os responsáveis, use Arquivos → Cadastro e backup.</p>
 <div class="row"><button class="navy" id="exportPrefs">Exportar JSON</button><button id="importPrefs">Importar JSON</button></div>
 <input type="file" accept=".json,application/json" id="readPrefs" hidden>
@@ -237,7 +242,8 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 3.1</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar e testar novos modelos. Os guias da versão 2.3 cobrem a operação original.</p>
+<dialog id="help"><h2>HemoLabel 3.4</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b>. Os guias da versão 2.3 cobrem a operação original.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.4.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.4</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
 <a class="guide fast" target="_blank" rel="noopener" href="Consulta-rapida-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Consulta rápida (1 página)</a>
 <p>Para mudar as cores da tela, clique na lua ou no sol, ao lado do botão de ajuda. A etiqueta continua branca.</p>
@@ -250,14 +256,19 @@
 <div class="ds-layout">
 <div class="ds-head"><button id="dsExit" title="Voltar ao formulário">←</button><div class="ds-brand"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer</div>
 <input id="dsName" maxlength="60" aria-label="Nome do modelo" placeholder="Nome do modelo"><span id="dsState"></span>
-<button id="dsLibrary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Modelos</button><button id="dsSave"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Salvar</button><button id="dsTest" class="ds-main"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Testar</button></div>
+<button id="dsLibrary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Modelos</button><button id="dsSave"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Salvar</button><button id="dsTest"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Testar</button><button class="ds-main" id="dsPublish"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v5h16v-5"/></svg> Publicar</button></div>
 <div class="ds-left ds-pane">
 <h3>Inserir</h3>
 <div class="ds-palette">
 <button data-insert="text"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7V4h16v3M12 4v16M8 20h8"/></svg> Texto</button><button data-insert="field"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg> Campo</button>
 <button data-insert="box"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/></svg> Retângulo</button><button data-insert="circle"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0"/></svg> Elipse</button>
 <button data-insert="line"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19 20 5"/></svg> Linha</button><button data-insert="icon"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2C10 6 5 10 5 14a7 7 0 0 0 14 0c0-4-5-8-7-12Z M9 14q0 2 2 3"/></svg> Símbolo</button>
-</div>
+<button data-insert="barcode"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4v16M5 4v16M9 4v16M11 4v16M14 4v16M19 4v16M22 4v16"/></svg> Code 128</button>
+<button data-insert="qr"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 14v3h3v4m4-7v3m0 4h-.1"/></svg> QR Code</button>
+<button data-insert="matrix"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 3h2m4 0h2m4 0h2M7 8h4v4H7v4m9-8h1m4 0v2m0 4v2m-9 0h4v-4"/></svg> Data Matrix</button>
+<button data-insert="image"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1"/></svg> Imagem</button>
+<input id="dsImage" hidden type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+<button id="dsExtras">+ Campos extras</button></div>
 <div class="ds-sub"><h3>Camadas</h3><span id="dsCount"></span></div><div id="dsLayers"></div></div>
 <div class="ds-center">
 <div class="ds-bar">
@@ -285,8 +296,9 @@
 <div id="dsProps" hidden>
 <div class="ds-sub"><h3 id="dsType"></h3><button id="dsLock" title="Bloquear ou desbloquear"></button></div>
 <div id="dsEditables">
+<label class="ds-check" data-for="barcode qr matrix"><input type="checkbox" data-prop="fixed">Usar texto fixo</label>
 <label data-for="text">Texto fixo<input maxlength="160" id="dsText" data-prop="text" autocomplete="off"></label>
-<label data-for="field">Vincular ao formulário<select id="dsField" data-prop="field"></select></label>
+<label data-for="field barcode qr matrix">Vincular ao formulário<select id="dsField" data-prop="field"></select></label>
 <label data-for="icon">Símbolo<select id="dsIcon" data-prop="icon"></select></label>
 <div class="ds-two" data-for="text field">
 <label>Fonte (mm)<input type="number" data-prop="size" min="1" max="40" step=".1"></label>
@@ -295,7 +307,7 @@
 <label>Borda (mm)<input type="number" data-prop="stroke" min=".2" max="5" step=".1"></label>
 <label class="ds-check"><input type="checkbox" data-prop="fill">Preencher</label></div>
 <div class="ds-row"><label class="ds-check" data-for="text field"><input type="checkbox" data-prop="bold">Negrito</label>
-<label class="ds-check"><input type="checkbox" data-prop="white">Branco</label></div>
+<label class="ds-check" data-for="text field icon box circle line"><input type="checkbox" data-prop="white">Branco</label></div>
 <div class="ds-two">
 <label>X (mm)<input type="number" data-prop="x" min="0" step=".1"></label>
 <label>Y (mm)<input type="number" data-prop="y" min="0" step=".1"></label>
@@ -315,10 +327,10 @@
 <div class="ds-sub"><h2>Meus modelos</h2><button data-dismiss aria-label="Fechar">×</button></div>
 <p>Crie um desenho ou abra uma cópia salva neste navegador.</p>
 <div class="ds-row"><button id="dsNew">+ Em branco</button><button id="dsDemo"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Usar exemplo</button></div>
-<div id="dsList"></div>
+<button id="dsCodes">Usar exemplo com códigos</button><div id="dsList"></div>
 <hr>
 <div class="ds-row"><button id="dsExport">Exportar modelo</button><button id="dsImport">Importar JSON</button><input hidden id="dsFile" type="file" accept=".json,application/json"></div>
-<p>O arquivo leva o desenho, os textos fixos e os vínculos. Evite dados pessoais nos textos fixos.</p>
+<p>O arquivo inclui textos fixos, imagens, vínculos, campos extras, opções e padrões. Nunca grave dados de pessoas nos modelos.</p>
 </dialog>
 <dialog id="dsTests" class="ds-modal">
 <div class="ds-sub"><h2>Impressão de teste</h2><button data-dismiss aria-label="Fechar">×</button></div>
@@ -327,20 +339,46 @@
 <p id="dsMsg" role="status"></p>
 <div class="ds-row"><button id="dsDownload"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Baixar ZPL</button><button class="ds-main" id="dsPrint"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir teste</button></div>
 </dialog>
+<dialog id="dsManage" class="ds-modal">
+<div class="ds-sub"><h2>Campos extras</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<p>Esses campos pertencem a este modelo. O operador só verá os que você vincular ao desenho. Campos usados em códigos sempre exigem preenchimento.</p>
+<label>Escolha um campo<select id="exPick"></select></label>
+<div class="ds-two"><label>Nome<input id="exName" maxlength="48" placeholder="Ex. Lote"></label>
+<label>Tipo<select id="exKind"><option value="text">Texto livre</option><option value="list">Lista de opções</option><option value="date">Data</option></select></label></div>
+<label hidden>Separe as opções com a barra vertical |<input id="exOptions" maxlength="3239" placeholder="Setor A | Setor B"></label>
+<label>Valor inicial opcional<input id="exDefault" maxlength="100" placeholder="Evite dados pessoais"></label>
+<label class="ds-check"><input type="checkbox" id="exReq">Preenchimento obrigatório</label>
+<div class="ds-row"><button id="exRemove">Excluir</button><button class="ds-main" id="exApply">Salvar campo</button></div>
+</dialog>
+<dialog id="dsReview" class="ds-modal">
+<div class="ds-sub"><h2>Publicar para o operador</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<p id="dsSummary"></p><canvas id="dsFinal"></canvas>
+<p>Prévia final com exemplos, sem a faixa de teste. Esta versão ficará disponível neste navegador, em <b>Meus modelos</b>.</p>
+<label class="ds-check"><input type="checkbox" id="dsApproved">Conferi a etiqueta física, os dados e a leitura dos códigos. O setor aprovou este modelo.</label>
+<button class="ds-main" id="dsRelease" disabled>Publicar neste computador</button>
+</dialog>
 <dialog id="dsHelp" class="ds-modal">
 <div class="ds-sub"><h2>Seu primeiro modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.4.pdf">Abrir guia ilustrado do Designer</a>
 <ol>
 <li>Experimente o desenho inicial ou escolha <b>Modelos → Em branco</b>. Ajuste as medidas em milímetros e a resolução real da impressora.</li>
 <li>Clique em <b>Campo</b> e escolha um item em <b>Vincular ao formulário</b>. Você pode repetir o mesmo campo. Use <b>Texto</b> para um título fixo.</li>
+<li>Em <b>Campos extras</b>, crie um campo de texto, data ou lista. Vincule-o usando <b>Campo</b> ou um código. Para testar, use dados fictícios.</li>
+<li>Use <b>Code 128</b> para texto sem acentos, <b>QR Code</b> ou <b>Data Matrix</b>. Escolha o campo ou marque <b>Usar texto fixo</b>. Deixe uma margem livre. Confira com o leitor do setor.</li>
+<li>Com <b>Imagem</b>, insira PNG, JPEG, WebP ou SVG simples de até 4 MB. A impressão será em preto e branco.</li>
 <li>Arraste o elemento ou os quadradinhos nas bordas. Use as setas para mover 0,1 mm, ou Shift e setas para mover 1 mm. A grade aparece a cada 5 mm e encaixa a cada 1 mm.</li>
 <li>Escolha <b>Prévia</b> para ocultar as guias. Use <b>Dados do formulário</b> para conferir seus vínculos com um preenchimento fictício da tela anterior.</li>
 <li>Clique em <b>Salvar</b>. Para levar o modelo a outro computador, use <b>Modelos → Exportar modelo</b>. Faça essa cópia antes de atualizar o sistema.</li>
 <li>Em <b>Testar</b>, confira as medidas, os textos e a fila. A faixa de teste ocupa os últimos 5 mm. Nunca use a amostra em atendimento.</li>
+<li>Após aprovação, clique em <b>Publicar</b>. No formulário, escolha o desenho em <b>Meus modelos</b>. Salvar um rascunho não altera a versão publicada. Em <b>Modelos</b>, use <b>Retirar</b> para tirá-la do formulário.</li>
 </ol>
 </dialog>
+<script src="js/bwip.min.js"></script>
+<script src="js/media.js"></script>
 <script src="js/label-engine.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
 <script src="js/preview.js"></script>
+<script src="js/publication.js"></script>
 <script src="js/app.js"></script>
 </body></html>

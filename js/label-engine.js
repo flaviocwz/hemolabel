@@ -1,8 +1,8 @@
-// Motor dos modelos experimentais. Todas as dimensões do documento são em mm.
+// Motor dos modelos criados no Designer. Todas as dimensões do documento são em mm.
 // A prévia final e o ZPL usam o mesmo bitmap preto e branco.
 window.LabelEngine = (() => {
   'use strict';
-  const margin = 5;
+  const M=window.LabelMedia, margin=5;
   const icons = {
     Gota: 'M12 2 C10 6 5 10 5 15 A7 7 0 0 0 19 15 C19 10 14 6 12 2 Z M9 14 Q9 17 12 18',
     Pessoa: 'M4 21 V19 Q4 14 12 14 T20 19 V21 M16 7 A4 4 0 1 1 8 7 A4 4 0 1 1 16 7',
@@ -12,7 +12,7 @@ window.LabelEngine = (() => {
     Telefone: 'M4 3 H8 L10 8 L8 10 Q10 14 14 16 L16 14 L21 16 V20 Q20 23 14 20 Q5 16 3 7 Q2 4 4 3Z',
     Calendário: 'M3 5 H21 V21 H3 Z M3 10 H21 M8 3 V7 M16 3 V7 M8 15 H9 M14 15 H15'
   };
-  const names={text:'Texto',field:'Campo',box:'Retângulo',circle:'Elipse',line:'Linha',icon:'Símbolo'};
+  const names={text:'Texto',field:'Campo',box:'Retângulo',circle:'Elipse',line:'Linha',icon:'Símbolo',barcode:'Code 128',qr:'QR Code',matrix:'Data Matrix',image:'Imagem'};
   const demo={patient:'EXEMPLO FICTÍCIO',institution:'HOSPITAL DE TESTE',bed:'A-02',recabo:'O+',record:'000048',bag:'000123456',bagabo:'O+',pai:'Negativa',cross:'Compatível',sent:'03/03/2026',compat:'EQUIPE DE TESTE',release:'TESTE LOCAL',start:'09:00',end:'10:00'};
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const round=n=>Math.round(n*10)/10;
@@ -21,7 +21,7 @@ window.LabelEngine = (() => {
     return {type,x,y,w,h,angle:0,locked:false,fill:false,stroke:.4,white:false,
       text:'Novo texto',field:'patient',icon:'Gota',size:4,bold:true,align:'left',...opts};
   }
-  function empty(){return {format:'HemoLabel-layout',version:1,name:'Nova etiqueta',w:102,h:85,dpi:203,items:[]}}
+  function empty(){return {format:'HemoLabel-layout',version:2,fields:[],name:'Nova etiqueta',w:102,h:85,dpi:203,items:[]}}
   function example(){
     const doc=empty(), a=doc.items;
     doc.name='Identificação • Exemplo';
@@ -50,20 +50,25 @@ window.LabelEngine = (() => {
     const range=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
     const str=(v,max)=>typeof v==='string' && v.length<=max && !/[\x00-\x1f]/.test(v);
     const has=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key);
-    require(doc?.format==='HemoLabel-layout'&&doc.version===1&&str(doc.name,60)&&doc.name.trim());
+    require(doc?.format==='HemoLabel-layout'&&[1,2].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
     require(range(doc.w,20,110)&&range(doc.h,20,200)&&[203,300].includes(doc.dpi));
     require(Array.isArray(doc.items)&&doc.items.length<=120);
+    const fields=M.sanitizeFields(doc.version===1?[]:doc.fields);
+    let images=0;
     const list=doc.items.map(el=>{
       require(has(names,el?.type)&&range(el.x,0,doc.w)&&range(el.y,0,doc.h));
       require(range(el.w,.3,doc.w-el.x+.0001)&&range(el.h,.3,doc.h-margin-el.y+.0001));
-      require(str(el.text,160)&&has(demo,el.field)&&has(icons,el.icon)&&range(el.size,1,40)&&range(el.stroke,.2,5));
+      require(str(el.text,160)&&(has(demo,el.field)||fields.some(f=>f.id===el.field))&&has(icons,el.icon)&&range(el.size,1,40)&&range(el.stroke,.2,5));
       require([0,90,180,270].includes(el.angle)&&['left','center','right'].includes(el.align));
       for(const k of ['locked','white','fill','bold'])require(typeof el[k]==='boolean');
-      return Object.fromEntries(Object.keys(item('text',0,0,1,1)).map(k=>[k,el[k]]));
+      const clean=Object.fromEntries(Object.keys(item('text',0,0,1,1)).map(k=>[k,el[k]]));
+      if(M.isCode(el)){require(typeof el.fixed==='boolean');clean.fixed=el.fixed}
+      if(el.type==='image'){require(++images<=12);clean.image=M.validateBitmap(el.image)}
+      return clean;
     });
-    return {...empty(),name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
+    return {...empty(),fields,name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
   }
-  function value(el,data){return el.type==='field'?data[el.field]||'':el.text}
+  function value(el,data){return M.binding(el)?data[el.field]||'':el.text}
   const dims=(el,dpi)=>[el.x,el.y,el.w,el.h].map(mm=>px(mm,dpi));
   function draw(c,el,dpi,content){
     const [x,y,w,h]=dims(el,dpi);
@@ -75,6 +80,11 @@ window.LabelEngine = (() => {
     c.lineWidth=t;
     let warning='';
     switch(el.type){
+      case 'barcode':case 'qr':case 'matrix':
+        // Os módulos inteiros evitam deformação mesmo após girar 90 graus.
+        c.translate((w-a)/2-Math.round((w-a)/2),(h-b)/2-Math.round((h-b)/2));
+        warning=M.drawCode(c,el.type,content,a,b);break;
+      case 'image':M.drawImage(c,el.image,a,b);break;
       case 'box':
         if(el.fill||2*t>=Math.min(a,b))c.fillRect(0,0,a,b);
         else c.strokeRect(t/2,t/2,a-t,b-t);
@@ -105,7 +115,7 @@ window.LabelEngine = (() => {
     }
     c.restore();return warning;
   }
-  function render(canvas,doc,data){
+  function render(canvas,doc,data,test=true){
     const {dpi}=doc;
     canvas.width=px(doc.w,dpi);canvas.height=px(doc.h,dpi);
     const c=canvas.getContext('2d',{willReadFrequently:true});
@@ -114,18 +124,27 @@ window.LabelEngine = (() => {
     doc.items.forEach((el,i)=>{
       const msg=draw(c,el,dpi,value(el,data));
       if(msg)issues.push({i,msg});
+      if(M.isCode(el)&&doc.items.some((o,j)=>{
+        if(i===j||o.x>=el.x+el.w||el.x>=o.x+o.w||o.y>=el.y+el.h||el.y>=o.y+o.h)return false;
+        if(o.type==='box'&&!o.fill&&el.x>=o.x+o.stroke&&el.y>=o.y+o.stroke&&
+          el.x+el.w<=o.x+o.w-o.stroke&&el.y+el.h<=o.y+o.h-o.stroke)return false;
+        return true;
+      }))issues.push({i,msg:'outra camada sobre o código'});
     });
+    if(test){
     const start=px(doc.h-margin,dpi);
     c.fillStyle='black';c.fillRect(0,start,canvas.width,Math.max(1,px(.25,dpi)));
     c.font='bold '+px(2.6,dpi)+'px Arial,sans-serif';c.textAlign='center';
     c.fillText(doc.w<38?'TESTE':'TESTE  •  SEM VALIDADE',canvas.width/2,start+px(3.5,dpi),canvas.width-8);
+    }
     const bitmap=c.getImageData(0,0,canvas.width,canvas.height);
     for(let i=0,d=bitmap.data;i<d.length;i+=4)d[i]=d[i+1]=d[i+2]=d[i]<145?0:255;
     c.putImageData(bitmap,0,0);
     return issues;
   }
   // ^GFA em faixas menores que o limite de bytes por gráfico. Um bit por ponto.
-  function zpl(canvas){
+  function zpl(canvas,qty=1){
+    if(!Number.isInteger(qty)||qty<1||qty>100)throw Error("Quantidade inválida.");
     const {width:w,height:h}=canvas,bytes=Math.ceil(w/8);
     const d=canvas.getContext('2d').getImageData(0,0,w,h).data;
     const lines=Math.floor(16000/bytes),hex=Array.from({length:256},(_,v)=>v.toString(16).padStart(2,'0').toUpperCase());
@@ -140,7 +159,10 @@ window.LabelEngine = (() => {
       }
       z+='^FS\n';
     }
-    return z+'^PQ1,0,1,N\n^XZ';
+    return z+'^PQ'+qty+',0,1,N\n^XZ';
   }
-  return {empty,example,item,icons,names,margin,demo,clamp,round,parse,render,zpl};
+  function blank(canvas){
+    return !canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data.includes(0);
+  }
+  return {empty,example,item,icons,names,margin,demo,clamp,round,parse,render,zpl,blank};
 })();

@@ -1,43 +1,47 @@
-# HemoLabel 3.1
+# HemoLabel 3.4
 
-Editor visual de etiquetas em português para uso local no Windows. A versão 3.1 reúne o desenho livre da etapa 3.0, os vínculos com o formulário e a geração de ZPL para testes. Os três modelos originais continuam disponíveis no formulário.
+Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-## Começar
+- [Guia ilustrado do Designer 3.4](Guia-Designer-3.4.pdf) · 4 páginas
+- [Manual do formulário original 2.3](Manual-HemoLabel-2.3.pdf) · 12 páginas
+- [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
+- [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
-1. No GitHub, use **Code → Download ZIP**. No Windows, clique com o botão direito no ZIP e escolha **Extrair Tudo**. Mantenha a pasta anterior.
-2. Abra **INICIAR_HEMOSE.bat** ou abra **index.html** no Edge ou Chrome. O editor funciona sem servidor e sem internet.
-3. Clique em **Administração → Padrões → Designer de etiquetas**. O desenho inicial usa dados fictícios.
-4. Use **Modelos → Em branco** ou edite o exemplo. Ajuste largura, altura e DPI. Arraste os elementos e mova os quadrados azuis para mudar o tamanho.
-5. Clique em **Campo** e, à direita, escolha **Vincular ao formulário**. Para usar o mesmo valor duas vezes, duplique o campo. Os títulos fixos são criados em **Texto**.
-6. Para testar o vínculo, preencha a tela principal com dados fictícios antes de abrir o Designer. Troque **Dados fictícios** por **Dados do formulário** e clique em **Prévia**.
-7. Dê um nome ao desenho e clique em **Salvar**. Em **Modelos**, clique no nome para reabrir. Para criar uma cópia, altere o nome e salve.
-8. Clique em **Testar**. Confira todas as áreas e escolha **Baixar ZPL** ou **Imprimir teste**. Para a impressão direta, instale e abra o QZ Tray no Windows e configure a fila em **Administração → Impressora**.
+## Como começar no Windows
 
-## Ferramentas
+1. Extraia o ZIP inteiro em uma nova pasta. Guarde a versão anterior e os backups. Abra **INICIAR_HEMOSE.bat** ou **index.html** no Edge ou Chrome. A edição funciona offline, sem banco de dados ou servidor.
+2. Abra **Administração → Padrões → Designer de etiquetas**. Em **Modelos**, escolha **Usar exemplo com códigos** para experimentar ou **Em branco** para começar do zero. Confira as medidas e a resolução real da impressora.
+3. Use **Texto** para títulos e **Campo** para vincular o valor digitado pelo operador. Para criar um novo campo, selecione **+ Campos extras**. Depois de salvá-lo, use **Campo** ou um código para vinculá-lo ao desenho.
+4. Arraste o elemento e ajuste o tamanho pelos quadradinhos. A grade tem intervalos de 5 mm, com encaixe a cada 1 mm. Use Alt para soltar o encaixe, as setas para mover 0,1 mm e Shift com as setas para 1 mm.
+5. Nomeie o desenho e clique em **Salvar**. Em **Testar**, baixe o ZPL ou imprima uma amostra com dados fictícios. Para imprimir, abra o QZ Tray instalado no Windows e selecione a fila em **Administração → Impressora**. O botão **Definir como padrão** guarda a escolha para o HemoLabel.
+6. Confira fisicamente o tamanho, a mídia, o corte, as informações e a leitura dos códigos no equipamento de destino. Após aprovação do setor, clique em **Publicar** e confira a prévia final. A confirmação registra uma escolha local do usuário. O sistema não autentica aprovadores nem verifica se houve teste físico.
+7. No formulário, escolha a etiqueta em **Meus modelos**. O operador verá os campos vinculados. Trocar entre um modelo personalizado e outro desenho pode limpar o preenchimento, com confirmação quando houver dados.
+8. Editar e salvar mantém a versão em uso. Para substituí-la, repita a conferência e a publicação. Em **Modelos → Retirar**, remova a opção do formulário e preserve o rascunho.
 
-- Caixas de texto, campos vinculados aos 14 campos existentes, retângulos, elipses, linhas e sete símbolos.
-- Grade de 5 mm, encaixe de 1 mm, setas para ajuste de 0,1 mm, Shift + seta para 1 mm e Alt ao arrastar para ignorar o encaixe.
-- Posição e tamanho em milímetros, alinhamento, negrito, rotação em passos de 90°, bloqueio, duplicação, ordem das camadas e histórico de desfazer/refazer.
-- Botão **Como usar o Designer** no editor. As instruções de operação do formulário estão no [manual ilustrado da versão 2.3](Manual-HemoLabel-2.3.pdf) e na [folha de consulta rápida](Consulta-rapida-HemoLabel-2.3.pdf).
+## Ferramentas e limites
 
-## Limites e segurança
+- Textos, retângulos, elipses, linhas e sete símbolos, com rotação em passos de 90°, ordem, bloqueio, duplicação e histórico. A prévia de desenho traz a marca de teste nos 5 mm inferiores. Essa área fica vazia na versão publicada.
+- Além dos 14 campos originais, cada modelo pode ter até 30 campos de texto livre, data ou lista, com preenchimento obrigatório ou opcional. Texto e lista aceitam valores iniciais. Os campos usados em códigos sempre exigem valor.
+- Code 128 usa caracteres ASCII imprimíveis. QR Code e Data Matrix aceitam acentos em UTF-8. Cada código suporta até 160 caracteres, conforme o tamanho disponível. Deixe espaço livre. Teste no leitor correto, inclusive entradas longas e zeros à esquerda. Os códigos são genéricos. O sistema não verifica conformidade com regras de identificação como ISBT 128 ou GS1.
+- PNG, JPEG, WebP e SVG simples de até 4 MB. O editor converte as imagens para preto e branco e as incorpora ao modelo. No máximo 12 imagens e 120 elementos por desenho. Use o botão de códigos para valores variáveis.
+- Modelos personalizados usam o mesmo bitmap para a prévia e o ZPL em faixas `^GFA` a 203 ou 300 DPI. Os arquivos podem ser maiores do que o ZPL nativo. Padrão, Moderno e Segmento + Bolsa usam os geradores originais. Os destaques clínicos automáticos desses modelos não são adicionados ao desenho livre.
 
-O Designer é experimental. A amostra inclui uma faixa de teste que ocupa os últimos 5 mm e indica que a impressão não tem validade. Novos desenhos ficam na biblioteca do editor, separados dos modelos operacionais. Confira cortes, sobreposição, contraste, resolução, mídia e fila. Os alertas de texto não detectam todos os problemas. O sistema não verifica se uma impressora física está pronta.
+## Dados e segurança
 
-O uso assistencial depende de avaliação e aprovação formal pela instituição. As amostras do editor não devem ser usadas em atendimento. Utilize somente dados fictícios nos testes. O arquivo ZPL reproduz o conteúdo visível sem criptografia.
+Use apenas dados fictícios em testes. O uso assistencial depende de validação e aprovação institucional. A ausência de avisos não garante que todos os elementos estão legíveis ou completos. A conexão ao QZ Tray não comprova que a impressora está pronta.
 
-## Dados locais e atualização
+A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. O painel é local e não tem controle de acesso. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Antes de trocar de versão, exporte as configurações e os responsáveis separadamente. Consulte o [LEIA-ME](LEIA-ME.txt). Salve os modelos com **Modelos → Exportar modelo** e restaure cada arquivo com **Importar JSON → Salvar**. A biblioteca depende do navegador, perfil e caminho do arquivo. O backup administrativo não inclui os desenhos.
+Exporte cada rascunho em **Modelos → Exportar modelo**. Para recuperar, use **Importar JSON → Salvar**. A versão 3.4 aceita desenhos 3.1. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
 
-O JSON de um desenho contém posições, formas, nomes, textos fixos e referências aos campos. Não inclua dados pessoais em textos fixos, nomes de modelos, exemplos ou arquivos enviados ao GitHub.
+A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
-## Implementação
+## Desenvolvimento
 
-A interface usa JavaScript e Canvas nativos. O motor em `js/label-engine.js` desenha o modelo em milímetros a 203 ou 300 DPI. A imagem monocromática é convertida em faixas ZPL ^GFA. Isso preserva o desenho da prévia e pode gerar arquivos maiores que os modelos de texto nativo. Os geradores originais estão em `js/app.js`.
+Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py` e `python tests/publication.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL.
 
-Para verificar o Designer no ambiente de desenvolvimento com Python 3, Pillow, Playwright e Chromium disponíveis, execute `python tests/designer.py`. O teste usa dados fictícios, uma porta temporária na interface local e um simulador de impressão. Essas dependências servem apenas para testes.
+Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 
 ## Direitos
 
-O projeto não tem licença de código aberto definida. A biblioteca QZ Tray 2.3.0 permanece sob sua [licença LGPL 2.1](js/LICENCA-QZ.txt). A divulgação deste repositório não concede direitos sobre marcas institucionais.
+O projeto não tem licença de código aberto definida. A biblioteca QZ Tray 2.3.0 permanece sob sua [licença LGPL 2.1](js/LICENCA-QZ.txt). A biblioteca de códigos incorpora partes de bwip-js 4.11.4 e do Barcode Writer in Pure PostScript sob [licença MIT](js/LICENCA-BWIP.txt). A divulgação não concede direitos sobre marcas institucionais.

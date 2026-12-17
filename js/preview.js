@@ -113,5 +113,17 @@ const labelPreview = (() => {
     $('warning').textContent=[...warnings].join(' ');
     fit();
   }
-  return {render};
+  function bitmap(canvas,doc,message){
+    w=canvas.width;h=canvas.height;
+    if(model!=='pub:'+doc.name){angle=0;zoom=100;resetCenter=true;model='pub:'+doc.name}
+    const fragment=document.createDocumentFragment();
+    root=node(fragment,'svg',{role:'img','aria-label':'Prévia do modelo '+doc.name});
+    drawing=node(root,'g',{});
+    node(drawing,'image',{width:w,height:h,href:canvas.toDataURL()});
+    paper.replaceChildren(fragment);
+    $('mediaSpec').textContent=doc.w+' × '+doc.h+' mm';
+    $('warning').textContent=message;
+    fit();
+  }
+  return {render,bitmap};
 })();

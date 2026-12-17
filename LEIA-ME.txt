@@ -1,4 +1,9 @@
-HemoLabel 3.1 | Designer de etiquetas para testes
+﻿HemoLabel 3.4 | Designer de etiquetas
+
+Abra Guia-Designer-3.4.pdf. A primeira página mostra como usar as etiquetas
+publicadas. As outras três páginas explicam como criar modelos e fazer cópias.
+Para experimentar códigos de barras e QR Code, escolha Modelos >
+Usar exemplo com códigos no Designer.
 
 1. Abra o sistema e clique em Administração > Padrões > Designer de etiquetas.
 2. Edite o exemplo ou escolha Modelos > Em branco.
@@ -7,10 +12,28 @@ HemoLabel 3.1 | Designer de etiquetas para testes
 5. Dê um nome e clique em Salvar. Reabra pela lista em Modelos.
 6. Use Testar para baixar ZPL ou imprimir uma amostra com a fila configurada.
    A faixa inferior é de teste. Não use a amostra em atendimento.
+7. Confira a impressão e leia os códigos com o leitor do setor. Somente depois
+   da aprovação do setor, clique em Publicar. A etiqueta publicada sai sem
+   a faixa de teste. Os últimos 5 mm ficam livres.
+8. Na tela do operador, escolha a etiqueta em Meus modelos. Ao editar o desenho,
+   salvar preserva a versão publicada. Publique de novo para substituí-la.
+   Para retirar a etiqueta do formulário, use Modelos > Retirar.
+
+Use + Campos extras para criar um campo de texto, lista ou data. Depois
+clique em Campo ou em um código e escolha o vínculo à direita. Campos que
+alimentam códigos exigem um valor. Use Code 128 para texto sem acentos.
+Teste QR Code e Data Matrix com o leitor real. Não há validação de padrões
+como ISBT 128 ou GS1. Imagem aceita PNG, JPEG, WebP e SVG simples até 4 MB.
+Os destaques e as regras dos modelos originais não são copiados para os novos.
+Em Arquivos, para recuperar os dados gravados com senha de uma etiqueta
+personalizada, abra a mesma versão publicada.
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Essa cópia é separada das configurações e dos responsáveis.
+Faça isso para cada desenho, inclusive os antigos da versão 3.1. A cópia
+leva o rascunho. Teste e publique de novo no destino. Essa cópia é separada
+das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
+textos fixos, listas ou padrões. O JSON não tem senha.
 Se precisar de ajuda, clique em Como usar o Designer dentro do editor.
 
 Formulário e impressão original
@@ -22,7 +45,7 @@ O navegador guarda a preferência neste perfil e caminho, separada das
 configurações administrativas e do backup. O tema inicial é claro.
 A etiqueta permanece branca. A troca de tema não altera dados ou impressão.
 
-Atualização a partir da versão 2.2 ou 2.3
+Atualização a partir da versão 2.2, 2.3 ou 3.1
 Antes de mudar de pasta, exporte na versão antiga as configurações em
 Administração > Backup > Exportar JSON e os responsáveis em
 Arquivos > Cadastro e backup de responsáveis > Exportar.
@@ -56,7 +79,7 @@ Administração
   O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
 
 Como testar
-1. Extraia a pasta HemoLabel-3.1 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-3.4 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
@@ -99,3 +122,6 @@ hardware real ainda precisam de teste. O botão de impressão agora confirma
 a fila após a conexão. O arquivo js/qz-tray.js permanece inalterado, sob
 LGPL 2.1. Consulte js/LICENCA-QZ.txt. A marca no cabeçalho é uma aproximação
 vetorial da imagem enviada, em assets/hemolabel.svg.
+
+O Designer usa bwip-js 4.11.4 e Barcode Writer in Pure PostScript sob
+licença MIT. Consulte js/LICENCA-BWIP.txt.

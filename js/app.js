@@ -164,7 +164,7 @@
 
   function validateForm() {
     if (!$('form')?.reportValidity()) return false;
-    const missing = IDS.filter(id => $(id).required && !$(id).value.trim());
+    const missing = IDS.filter(id => !$(id).disabled && $(id).required && !$(id).value.trim());
     if (missing.length) {
       $(missing[0])?.focus();
       setStatus('Preencha todos os campos obrigatórios antes de gerar ou imprimir.', true);
@@ -175,7 +175,7 @@
       setStatus('A quantidade deve ser um número inteiro entre 1 e 100.', true);
       return false;
     }
-    return true;
+    return !pub.active||pub.validate();
   }
 
   function dateBR(s) {
@@ -186,19 +186,36 @@
 
   function refresh() {
     applyConditionalHighlights();
+    if(pub.active)return pub.render();
     const dpi = Number($('dpi').value);
     labelPreview.render(generateZPL(collectValues(), dpi, 1), $('model').value, dpi);
   }
-  function setModel(val) {
+  function changeModel(model,original=prefs.model){
+    if(model||pub.active){
+      const hasValues=pub.filled()||IDS.some(id=>$(id).value&&
+        !(id==='institution'&&$(id).value===prefs.hospital)&&
+        !(id==='sent'&&prefs.date==='today'&&$(id).value===localDate()));
+      if(hasValues&&!confirm('Trocar o modelo vai limpar os dados preenchidos desta etiqueta. Continuar?')){
+        pub.sync();return;
+      }
+      for(const id of IDS)$(id).value='';
+      $('institution').value=prefs.hospital;
+      $('sent').value=prefs.date==='today'?localDate():'';
+    }
+    setModel(model?'published':original,model);
+  }
+  function setModel(val,layout=null) {
+    if(val==='published'&&!layout)return;
+    pub.select(layout);
     $('model').value = val;
     $$('[data-model]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.model===val));
     refresh();
   }
-  $$('[data-model]').forEach(btn=>btn.onclick=()=>setModel(btn.dataset.model));
+  $$('[data-model]').forEach(btn=>btn.onclick=()=>changeModel(null,btn.dataset.model));
   $('dpi').addEventListener('change',refresh);
   $('form').onsubmit=e=>e.preventDefault();
   $('clear').onclick=()=>{
-    if(!IDS.some(id=>$(id).value) || confirm('Limpar os dados desta etiqueta?')) {
+    if((!pub.filled()&&!IDS.some(id=>$(id).value)) || confirm('Limpar os dados desta etiqueta?')) {
       $('form').reset();
       $('patient').focus();
     }
@@ -225,10 +242,13 @@
   });
 
   // Reset do formulário
-  $('form')?.addEventListener('reset', () => setTimeout(() => { newDefaults(); setStatus('Nova etiqueta com os padrões salvos.'); }, 0));
+  $('form')?.addEventListener('reset', () => setTimeout(() => {
+    newDefaults();
+    document.querySelector('#form .field:not([hidden]) :is(input,select):not(:disabled)')?.focus();
+    setStatus('Nova etiqueta com os padrões salvos.'); }, 0));
 
   // Seletor de modelo (radio + select)
-  $('model')?.addEventListener('change', (e) => setModel(e.target.value));
+  $('model')?.addEventListener('change', (e) => changeModel(null,e.target.value));
   // Controle de tamanho dos valores
   function updateValueFont() {
     const dots = Number($('valueFont')?.value ?? 25);
@@ -243,6 +263,7 @@
   // --------------------------------------------------------------------------
   function confirmPrint() {
     if (!validateForm()) return false;
+    if(pub.active)return pub.confirmPrint();
     refresh();
     const v = collectValues();
     const { paiHighlight, crossHighlight } = applyConditionalHighlights();
@@ -337,7 +358,8 @@
     $('dpi').value=prefs.dpi;
     $('valueFont').value=prefs.font;
     $('valueFontOut').textContent=prefs.font;
-    setModel(prefs.model);
+    if(pub.active)setModel('published',pub.active);
+    else setModel(prefs.model);
   }
   function applySettings(){
     for(const id of IDS){
@@ -354,11 +376,11 @@
       }
       if(['record','bed','release'].includes(id))field.placeholder=field.required?'':'Opcional';
     }
-    showQueue();
+    pub.visible();showQueue();
     refresh();
   }
   function commit(next){
-    const active=IDS.some(id=>$(id).value && !(id==='institution'&&$(id).value===prefs.hospital) &&
+    const active=!!pub.active||IDS.some(id=>$(id).value && !(id==='institution'&&$(id).value===prefs.hospital) &&
        !(id==='sent'&&prefs.date==='today'&&$(id).value===localDate()));
     const erased=IDS.filter(id=>next.fields[id].mode==='hidden'&&$(id).value);
     if(erased.length&&!confirm('Ocultar vai limpar os campos preenchidos abaixo. Continuar?\n'+erased.map(id=>titles[id]).join(', ')))return;
@@ -740,6 +762,7 @@ ${paiBorderExtra}${crossBorderExtra}
 
   // Dispatcher: escolhe função ZPL conforme modelo selecionado
   function generateZPL(values, dpi, qty) {
+    if(pub.active)return pub.zpl(qty);
     const model = $('model')?.value;
     if (model === 'dual') return makeZPLDual(values, dpi, qty);
     return makeZPL(values, dpi, qty);
@@ -760,13 +783,14 @@ ${paiBorderExtra}${crossBorderExtra}
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
-    const modelLabel = $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
+    const modelLabel = pub.active ? pub.active.name : $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
     setStatus(`Arquivo ZPL (${modelLabel}, ${d} DPI, ${q}x) gerado para download. Valide alinhamento e escala em etiqueta de teste antes de qualquer uso.`);
   });
 
   // Impressão direta na Zebra (RAW)
   async function printDirectZebra() {
     if (!validateForm()) return;
+    const expectedModel=pub.active, expectedMode=$('model').value;
     $('print').disabled=true;
     try {
       if (!inSync() || loadError) throw Error('Confira as configurações locais. Reabra o sistema ou restaure os padrões antes de imprimir.');
@@ -777,13 +801,15 @@ ${paiBorderExtra}${crossBorderExtra}
         return;
       }
       if(!inSync() || printer!==$('printerName').value) throw Error('A fila ou a configuração mudou. Confira os ajustes.');
+      if(pub.active!==expectedModel||$('model').value!==expectedMode)throw Error('O modelo mudou. Confira a prévia.');
       if (!confirmPrint()) { setStatus('Impressão cancelada.'); return; }
       const dpi = Number($('dpi')?.value ?? 203);
       const zpl = generateZPL(collectValues(), dpi, Number($('qty')?.value ?? 1));
+      if(pub.active&&!pub.validate())return;
       const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: 'HEMOSE - Etiqueta transfusional' });
       setStatus('Enviando ZPL à ' + printer + '…');
       await qz.print(config, [zpl]);
-      const modelLabel = $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
+      const modelLabel = pub.active ? pub.active.name : $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
       setStatus('Comando ZPL (' + modelLabel + ', ' + dpi + ' DPI) enviado à fila ' + printer + '. Confirme fisicamente a escala, o corte e todos os dados antes de qualquer uso.');
     } catch (e) {
       setStatus('Impressão não confirmada. '+e.message,true);
@@ -801,12 +827,15 @@ ${paiBorderExtra}${crossBorderExtra}
 
   $('save')?.addEventListener('click', async () => {
     try {
+      const layout=pub.active;
       const pass = $('savepass')?.value;
       if (!pass || pass.length < 12) { setStatus('Defina uma senha com pelo menos 12 caracteres para criptografar o preenchimento local.', true); return; }
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(pass, salt);
-      const data = new TextEncoder().encode(JSON.stringify(collectValues()));
+      if(layout!==pub.active)throw Error();
+      const values=collectValues();
+      const data = new TextEncoder().encode(JSON.stringify(layout?{layout,values,extras:pub.extraValues(false)}:values));
       const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data);
       const payload = { salt: Array.from(salt), iv: Array.from(iv), cipher: Array.from(new Uint8Array(cipher)) };
       localStorage.setItem('hemose_label_encrypted_v1', JSON.stringify(payload));
@@ -824,7 +853,13 @@ ${paiBorderExtra}${crossBorderExtra}
       const salt = new Uint8Array(p.salt), iv = new Uint8Array(p.iv), cipher = new Uint8Array(p.cipher);
       const key = await deriveKey(pass, salt);
       const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
-      const v = JSON.parse(new TextDecoder().decode(plain));
+      const saved = JSON.parse(new TextDecoder().decode(plain));
+      if(JSON.stringify(saved.layout||null)!==JSON.stringify(pub.active)){
+        setStatus(saved.layout?'Selecione a mesma versão do modelo “'+saved.layout.name+'” para carregar.':'Escolha um dos três modelos originais antes de carregar.',true);
+        return;
+      }
+      const v=saved.layout?saved.values:saved;
+      if(saved.layout)pub.restore(saved.extras);
       IDS.forEach(id => { const el = $(id); if (el) el.value = el.disabled ? '' : (v[id] || ''); });
       refresh();
       setStatus('Dados descriptografados e carregados para esta sessão. Confira todos os campos.');
@@ -871,9 +906,14 @@ ${paiBorderExtra}${crossBorderExtra}
     dialog.showModal();
   });
 
+  const pub=window.setupPublished({
+    ids:IDS,prefs:()=>prefs,collect:collectValues,dateBR,inSync:()=>inSync()&&!loadError,
+    change:changeModel,refresh,error:msg=>setStatus(msg,true)
+  });
   if (window.mountDesigner) window.mountDesigner({
+    pub,
     fields:()=>Object.fromEntries(IDS.map(id=>[id,prefs.fields[id].title])),
-    values:()=>{const v=collectValues();v.sent=dateBR(v.sent);return v},
+    values:pub.values,
     printer:()=>selected||prefs.printer,
     dpi:()=>Number($('dpi').value),
     async printTest(zpl, expected, description){

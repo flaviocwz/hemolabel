@@ -1,10 +1,16 @@
 // Designer offline. O documento contém vínculos por identificador, nunca valores do formulário.
 window.mountDesigner = function mountDesigner(app) {
   'use strict';
-  const E=window.LabelEngine, {clamp,round}=E;
+  const E=window.LabelEngine, M=window.LabelMedia, {clamp,round}=E;
   const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
   const root=$('studio'), sheet=$('dsSheet'), stage=$('dsStage'), frame=$('dsFrame');
-  const key='hemolabel.designer.v1';
+  const key='hemolabel.designer.v2';
+  const draftRaw=()=>localStorage.getItem(key)??localStorage.getItem('hemolabel.designer.v1');
+  const live=name=>app.pub.list().find(m=>m.name.toLowerCase()===name.toLowerCase());
+  function dataFor(sample){
+    if(sample)return M.demoData(doc);
+    return {...Object.fromEntries(doc.fields.map(f=>[f.id,f.initial])),...app.values()};
+  }
   const serialize=()=>JSON.stringify(doc);
   let doc, titles, pick=-1, undo=[], redo=[], drag, lastSaved, storedRaw;
   let zoom=100, grid=true, preview=false, interrupted=false, timer;
@@ -13,7 +19,7 @@ window.mountDesigner = function mountDesigner(app) {
   const editable=()=>current()&&!current().locked&&!preview;
   const height=()=>doc.h-E.margin;
   const modalOpen=()=>document.querySelector('.ds-modal[open]');
-  const nameOf=el=>el.type==='text'?el.text||'Texto vazio':el.type==='field'?titles[el.field]:el.type==='icon'?el.icon:E.names[el.type];
+  const nameOf=el=>M.isCode(el)?E.names[el.type]+' · '+(el.fixed?'Fixo':titles[el.field]):el.type==='text'?el.text||'Texto vazio':el.type==='field'?titles[el.field]:el.type==='icon'?el.icon:E.names[el.type];
   function message(msg){
     clearTimeout(timer);
     $('dsNote').hidden=false;$('dsNote').textContent=msg;
@@ -56,7 +62,7 @@ window.mountDesigner = function mountDesigner(app) {
     frame.append(handle);
   }
   function draw(){
-    const issues=E.render($('dsCanvas'),doc,$('dsSource').value==='form'?app.values():E.demo);
+    const issues=E.render($('dsCanvas'),doc,dataFor($('dsSource').value!=='form'));
     const issue=$('dsIssue');
     issue.hidden=!issues.length;
     issue.textContent=issues.length?issues.length+' aviso(s) · '+issues.slice(0,2).map(it=>nameOf(doc.items[it.i]).slice(0,35)+' ('+it.msg+')').join(' · '):'';
@@ -85,6 +91,10 @@ window.mountDesigner = function mountDesigner(app) {
     $('dsFront').disabled=pick===doc.items.length-1;
     $('dsBack').disabled=pick===0;
     all('#studio [data-for]').forEach(n=>n.hidden=!n.dataset.for.split(' ').includes(el.type));
+    if(M.isCode(el)){
+      $('dsField').parentElement.hidden=el.fixed;
+      $('dsText').parentElement.hidden=!el.fixed;
+    }
     all('#studio [data-prop]').forEach(input=>{
       const v=el[input.dataset.prop];
       if(input.type==='checkbox')input.checked=v;
@@ -106,6 +116,11 @@ window.mountDesigner = function mountDesigner(app) {
   }
   function paint(scroll=false){
     if(!doc)return;
+    const next={...app.fields(),...Object.fromEntries(doc.fields.map(f=>[f.id,f.title]))};
+    if(JSON.stringify(titles)!==JSON.stringify(next)){
+      titles=next;
+      $('dsField').replaceChildren(...Object.entries(titles).map(([id,name])=>new Option(name,id)));
+    }
     $('dsEdit').setAttribute('aria-pressed',!preview);
     $('dsView').setAttribute('aria-pressed',preview);
     $('dsGrid').setAttribute('aria-pressed',grid&&!preview);
@@ -118,10 +133,13 @@ window.mountDesigner = function mountDesigner(app) {
     el.x=round(clamp(x,0,doc.w-el.w));
     el.y=round(clamp(y,0,height()-el.h));
   }
-  function insert(type,copy){
+  function insert(type,copy,image){
+    if(type==='image'&&doc.items.filter(i=>i.type==='image').length>=12)return message('Limite de 12 imagens por modelo.');
     if(doc.items.length>=120)return message('Limite de 120 elementos por modelo.');
-    const [w,h]={text:[36,7],field:[58,8],icon:[9,9],circle:[14,14],box:[32,14],line:[38,.5]}[type];
+    const [w,h]={text:[36,7],field:[58,8],icon:[9,9],circle:[14,14],box:[32,14],line:[38,.5],barcode:[54,12],qr:[21,21],matrix:[21,21],image:[28,18]}[type];
     const el=copy?{...copy}:E.item(type,0,0,Math.min(w,doc.w-2),Math.min(h,height()-2));
+    if(!copy&&M.isCode(el))Object.assign(el,{fixed:false,field:'bag',text:'000123456'});
+    if(!copy&&type==='image')el.image=image;
     if(!copy&&type==='field')el.field=$('dsField').options[0].value;
     position(el,copy?el.x+2:(doc.w-el.w)/2,copy?el.y+2:(height()-el.h)/2);
     preview=false;
@@ -130,7 +148,57 @@ window.mountDesigner = function mountDesigner(app) {
     if(type==='text')$('dsText').select();
     else if(type==='field')$('dsField').focus();
   }
-  all('[data-insert]').forEach(btn=>btn.onclick=()=>insert(btn.dataset.insert));
+  all('[data-insert]').forEach(btn=>btn.onclick=()=>btn.dataset.insert==='image'?$('dsImage').click():insert(btn.dataset.insert));
+  $('dsImage').onchange=async e=>{
+    const file=e.target.files[0],target=doc;e.target.value='';if(!file)return;
+    try{
+      const image=await M.loadImage(file);
+      if(doc===target&&doc)insert('image',null,image);
+    }catch(e){message(e.name==='Error'?e.message:'Imagem ilegível. Tente um arquivo PNG.')}
+  };
+  function fieldType(){
+    $('exOptions').parentElement.hidden=$('exKind').value!=='list';
+    $('exDefault').parentElement.hidden=$('exKind').value==='date';
+  }
+  function editField(){
+    const f=doc.fields.find(f=>f.id===$('exPick').value);
+    $('exName').value=f?.title||'';$('exKind').value=f?.type||'text';
+    $('exDefault').value=f?.initial||'';$('exReq').checked=!!f?.required;
+    $('exOptions').value=f?.options.join(' | ')||'';
+    $('exRemove').hidden=!f;fieldType();
+  }
+  $('dsExtras').onclick=()=>{
+    $('exPick').replaceChildren(new Option('+ Novo campo',''),...doc.fields.map(f=>new Option(f.title,f.id)));
+    editField();$('dsManage').showModal();$('exName').focus();
+  };
+  $('exPick').onchange=editField;$('exKind').onchange=fieldType;
+  $('exRemove').onclick=()=>{
+    const id=$('exPick').value;
+    if(doc.items.some(el=>M.binding(el)&&el.field===id))return alert('Primeiro remova os vínculos deste campo nas camadas.');
+    if(!confirm('Excluir este campo do modelo?'))return;
+    change(()=>{
+      doc.fields=doc.fields.filter(f=>f.id!==id);
+      for(const el of doc.items)if(el.field===id)el.field='bag';
+    });
+    $('dsManage').close();
+  };
+  $('exApply').onclick=()=>{
+    const id=$('exPick').value||'extra_'+Date.now().toString(36);
+    const type=$('exKind').value,title=$('exName').value.trim();
+    const initial=type==='date'?'':$('exDefault').value.trim();
+    const options=type==='list'?[...new Set($('exOptions').value.split('|').map(s=>s.trim()).filter(Boolean))]:[];
+    if(!title)return alert('Informe o nome do campo.');
+    if(Object.values(app.fields()).some(t=>t.toLowerCase()===title.toLowerCase()))return alert('Já existe um campo com esse nome no formulário.');
+    if(type==='list'&&(!options.length||initial&&!options.includes(initial)))return alert('Informe as opções. O valor inicial deve estar na lista ou ficar em branco.');
+    try{
+      const items=doc.fields.slice(),idx=items.findIndex(f=>f.id===id);
+      items[idx<0?items.length:idx]={id,title,type,required:$('exReq').checked,initial,options};
+      const fields=M.sanitizeFields(items);
+      change(()=>doc.fields=fields);
+      $('dsManage').close();
+      message('Campo salvo. Clique em Campo ou em um código e vincule a “'+title+'”.');
+    }catch(e){alert(e.message)}
+  };
   $('dsEdit').onclick=()=>{preview=false;paint()};
   $('dsView').onclick=()=>{preview=true;paint()};
   $('dsSource').onchange=draw;
@@ -234,13 +302,13 @@ window.mountDesigner = function mountDesigner(app) {
   };
   // Biblioteca local separada das configurações e do cadastro de profissionais.
   function read(){
-    const raw=localStorage.getItem(key);
+    const raw=draftRaw();
     const list=JSON.parse(raw||'[]');
     if(!Array.isArray(list))throw Error('Biblioteca inválida.');
     return {raw,list:list.map(item=>E.parse(JSON.stringify(item)))};
   }
   function write(list,raw){
-    if(localStorage.getItem(key)!==raw)throw Error('Modelos alterados em outra aba. Reabra a lista antes de salvar.');
+    if(draftRaw()!==raw)throw Error('Modelos alterados em outra aba. Reabra a lista antes de salvar.');
     const next=JSON.stringify(list);
     localStorage.setItem(key,next);
     if(localStorage.getItem(key)!==next)throw Error('Gravação não confirmada.');
@@ -256,6 +324,7 @@ window.mountDesigner = function mountDesigner(app) {
   }
   const mayDiscard=()=>!dirty()||confirm('Descartar as alterações não salvas e abrir outro modelo?');
   function load(model,example=false,imported=false){
+    clearTimeout(timer);$('dsNote').hidden=true;
     doc=model;pick=doc.items.findIndex(el=>el.type==='field');
     interrupted=example;undo=[];redo=[];preview=false;zoom=100;
     lastSaved=imported?'':serialize();
@@ -274,13 +343,13 @@ window.mountDesigner = function mountDesigner(app) {
         list[idx]=model;
       }else list.push(model);
       write(list,raw);lastSaved=serialize();interrupted=false;updateStatus();
-      message('Modelo salvo. Abra em Modelos para editar novamente.');
+      message('Modelo salvo na biblioteca. Para disponibilizar essa versão, clique em Publicar.');
     }catch(e){message(storageError(e))}
   };
   function showLibrary(){
     const area=$('dsList');area.replaceChildren();
     try{
-      const {raw,list}=read();storedRaw=raw;
+      const {raw,list}=read(),publications=app.pub.list();storedRaw=raw;
       if(!list.length)area.textContent='Nenhum modelo salvo ainda.';
       list.forEach((m,i)=>{
         const row=document.createElement('div');row.className='ds-row';
@@ -289,6 +358,7 @@ window.mountDesigner = function mountDesigner(app) {
         open.onclick=()=>{if(mayDiscard())load(m)};
         del.textContent='Excluir';
         del.onclick=()=>{
+          try{if(live(m.name))return alert('Retire a publicação antes de excluir este modelo.')}catch(e){return alert(storageError(e))}
           if(!confirm('Excluir “'+m.name+'” da biblioteca deste navegador?'))return;
           try{
             write(list.filter((_,n)=>i!==n),raw);
@@ -296,7 +366,19 @@ window.mountDesigner = function mountDesigner(app) {
             showLibrary();
           }catch(e){alert(storageError(e))}
         };
-        row.append(open,del);area.append(row);
+        row.append(open);
+        const active=publications.find(p=>p.name.toLowerCase()===m.name.toLowerCase());
+        if(active){
+          const remove=document.createElement('button');
+          open.textContent+=JSON.stringify(active)===JSON.stringify(m)?' · Publicado':' · Rascunho alterado';
+          remove.textContent='Retirar';
+          remove.onclick=()=>{
+            if(!confirm('Retirar “'+m.name+'” do formulário dos operadores deste navegador? O rascunho continuará salvo.'))return;
+            try{app.pub.update(null,active);showLibrary()}catch(e){alert(storageError(e))}
+          };
+          row.append(remove);
+        }
+        row.append(del);area.append(row);
       });
     }catch(e){area.textContent=storageError(e)}
     if(!$('dsShelf').open)$('dsShelf').showModal();
@@ -304,6 +386,46 @@ window.mountDesigner = function mountDesigner(app) {
   $('dsLibrary').onclick=showLibrary;
   $('dsNew').onclick=()=>{if(mayDiscard())load({...E.empty(),dpi:app.dpi()},false,true)};
   $('dsDemo').onclick=()=>{if(mayDiscard())load({...E.example(),dpi:app.dpi()},true)};
+  $('dsCodes').onclick=()=>{
+    if(!mayDiscard())return;
+    const a=E.item;
+    load({...E.empty(),name:'Rastreio • Exemplo',w:90,h:55,dpi:app.dpi(),items:[
+      a('box',3,3,84,9,{fill:true}),a('icon',5,4,6.5,6.5,{white:true}),
+      a('text',14,4,48,7,{text:'IDENTIFICAÇÃO',white:true,size:4.5}),
+      a('text',62,4,22,7,{text:'HEMOSE',white:true,size:3.5,align:'right'}),
+      a('text',5,14,52,5,{text:'NÚMERO DA BOLSA',size:3}),
+      a('field',5,19,53,9,{field:'bag',size:6}),
+      a('barcode',3,30,54,14,{field:'bag',fixed:false,text:'000123456'}),
+      a('line',59,15,.3,30),a('qr',61,16,26,26,{field:'bag',fixed:false,text:'000123456'})
+    ]},true);
+  };
+  $('dsPublish').onclick=()=>{
+    try{
+      if(dirty()||interrupted)throw Error('Salve o modelo antes de publicar.');
+      const m=E.parse(serialize());
+      const checkDraft=()=>{
+        const draft=read().list.find(d=>d.name===m.name);
+        if(JSON.stringify(draft)!==JSON.stringify(m))throw Error('Reabra ou salve o desenho antes de publicar.');
+        app.pub.check(m);
+      };
+      checkDraft();
+      const issues=E.render($('dsFinal'),m,M.demoData(m),false);
+      if(issues.length)throw Error('Corrija o desenho antes de publicar. '+issues[0].msg+'.');
+      if(E.blank($('dsFinal')))throw Error('O desenho ficou totalmente branco. Confira cores e imagens.');
+      const old=live(m.name);
+      $('dsSummary').textContent=m.name+' · '+m.w+' × '+m.h+' mm · '+m.dpi+' DPI.'+(old?' A versão publicada anteriormente será substituída.':'');
+      $('dsApproved').checked=false;$('dsRelease').disabled=true;
+      $('dsApproved').onchange=()=>$('dsRelease').disabled=!$('dsApproved').checked;
+      $('dsRelease').onclick=()=>{
+        if(!$('dsApproved').checked)return;
+        try{
+          checkDraft();app.pub.update(m,old);$('dsReview').close();
+          message('Publicado. No formulário, escolha a etiqueta em Meus modelos.');
+        }catch(e){alert(storageError(e))}
+      };
+      $('dsReview').showModal();
+    }catch(e){message(storageError(e))}
+  };
   $('dsGuide').onclick=()=>$('dsHelp').showModal();
   $('dsExport').onclick=()=>{
     try{download('HemoLabel-modelo.json','application/json',JSON.stringify(E.parse(serialize()),null,2))}
@@ -313,7 +435,7 @@ window.mountDesigner = function mountDesigner(app) {
   $('dsFile').onchange=async e=>{
     const file=e.target.files[0];e.target.value='';if(!file)return;
     try{
-      if(file.size>250000)throw Error('Arquivo muito grande.');
+      if(file.size>1800000)throw Error('Arquivo muito grande.');
       const model=E.parse(await file.text());
       if($('dsShelf').open&&mayDiscard()){load(model,false,true);message('Importado. Revise o desenho e clique em Salvar.')}
     }catch(e){alert(e instanceof SyntaxError?'O arquivo não contém um modelo JSON válido.':e.message)}
@@ -322,12 +444,12 @@ window.mountDesigner = function mountDesigner(app) {
   $('dsTest').onclick=()=>{
     if(!doc.items.length)return message('Adicione ao menos um elemento.');
     const source=$('dsSource').value==='form';
-    const issues=E.render($('dsProof'),doc,source?app.values():E.demo);
+    const issues=E.render($('dsProof'),doc,dataFor(!source));
     const spec=doc.w+' × '+doc.h+' mm · '+doc.dpi+' DPI · '+(source?'Dados do formulário':'Dados fictícios');
     const printer=app.printer();
-    const warn=issues.some(it=>it.msg==='texto cortado');
+    const warn=issues.find(it=>it.msg!=='vazio'||doc.items[it.i].type==='text');
     $('dsSpec').textContent=spec+' · '+(printer||'Sem impressora padrão');
-    $('dsMsg').textContent=warn?'Há texto cortado. Aumente a área ou reduza a fonte antes do teste.':
+    $('dsMsg').textContent=warn?'Corrija o desenho antes do teste. '+warn.msg+'.':
       (issues.length?'Existem campos vazios. ':'')+'Confira a resolução e as sobreposições. Use somente dados fictícios. O ZPL contém o conteúdo da etiqueta.';
     $('dsPrint').disabled=warn||!printer;
     $('dsDownload').disabled=warn;
