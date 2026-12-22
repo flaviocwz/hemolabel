@@ -1,0 +1,26 @@
+# Histórico do HemoLabel
+
+## 4.0 · Estabilidade, acesso e recuperação
+
+- O Designer cria uma cópia local após uma pausa na edição. Ao reabrir, o administrador recupera o desenho como um novo rascunho.
+- A galeria guarda as últimas 15 substituições e exclusões no conjunto dos modelos. Favoritos e categorias podem mudar sem gastar entradas do histórico.
+- A Administração exporta um único arquivo e aceita os arquivos separados da 3.9. A tela de conferência mostra o efeito da importação. Uma operação interrompida registra os dados anteriores para recuperação ao iniciar.
+- A aba Acesso oferece senha opcional e modo simplificado. A senha e o preenchimento do operador ficam fora da cópia.
+- A aba Impressora verifica a conexão e o nome da fila sem enviar uma etiqueta. O envio direto verifica se houve troca de fila durante a conexão.
+- O cadastro de responsáveis verifica os dados existentes antes de gravar. A galeria mantém a versão publicada independente dos rascunhos.
+- Novo guia ilustrado de cinco páginas e testes de recuperação, falta de espaço e migração.
+
+## Versões anteriores
+
+| Versão | Principais mudanças |
+| --- | --- |
+| 3.9 | Posição de impressão salva separadamente do desenho, com quatro orientações |
+| 3.8 | Abas, campos e padrões por setor |
+| 3.7 | Atalhos do teclado e edição de objetos |
+| 3.6 | Réguas, guias, seleção múltipla, alinhamento e distribuição |
+| 3.5 | Galeria com favoritos, categorias e cópia de vários modelos |
+| 3.4 | Códigos de barras, QR Code, Data Matrix e imagens |
+| 3.1 | Designer visual, rascunhos e publicação local |
+| 2.x | Configurações do formulário, prévia, impressora padrão e modo escuro |
+
+Para trocar de versão, siga o [guia de migração](docs/VALIDACAO.md). Os modelos importados exigem revisão e publicação no destino.

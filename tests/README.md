@@ -1,0 +1,28 @@
+# Conferência do HemoLabel
+
+Execute a partir da raiz do código-fonte, com Python 3, Chromium disponível como `chromium` no PATH e os pacotes Playwright, Pillow e zxing-cpp. Cada teste inicia um servidor restrito a 127.0.0.1 em uma porta temporária e um perfil isolado. Os exemplos usam dados fictícios. Os comandos de impressão usam uma simulação.
+
+```sh
+python -m pip install playwright pillow zxing-cpp
+python tests/designer.py
+python tests/publication.py
+python tests/gallery.py
+python tests/layout.py
+python tests/shortcuts.py
+python tests/sectors.py
+python tests/orientation.py
+python tests/workspace.py
+```
+
+| Arquivo | O que verifica |
+| --- | --- |
+| designer.py | Edição, importação, saída e interação |
+| publication.py | Separação da versão publicada e códigos em ZPL |
+| gallery.py | Exemplos, favoritos, filtros e restauração |
+| layout.py | Réguas, guias, alinhamento e distribuição |
+| shortcuts.py | Atalhos, foco e camadas bloqueadas |
+| sectors.py | Formulários, abas, campos, padrões e publicação por setor |
+| orientation.py | Rotação, dimensões, pixels, leitura dos códigos e fila simulada |
+| workspace.py | Cópia automática, recuperação, senha, modo simplificado, troca de aba, diagnóstico, migração, falha de escrita e limite de histórico |
+
+Para validar o PC e a impressora, use o [roteiro do setor](../docs/VALIDACAO.md).

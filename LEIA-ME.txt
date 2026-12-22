@@ -1,9 +1,35 @@
-﻿HemoLabel 3.9 | Designer de etiquetas
+﻿HemoLabel 4.0 | Guia de instalação e uso local
 
-Já usa a 3.8? Antes de trocar de pasta, salve as alterações e faça uma cópia
-em Designer de etiquetas > Modelos > Backup da galeria. Exporte separadamente
-as configurações e os responsáveis. Mantenha a pasta antiga. Na 3.9, use
-Modelos > Restaurar galeria. Os desenhos voltam como rascunhos.
+Abra Guia-HemoLabel-4.0.pdf para ver os botões passo a passo.
+
+1. Guarde a pasta antiga. Salve os desenhos antes de mudar.
+2. Na 3.9, exporte a galeria em Designer > Modelos > Backup da galeria.
+   Exporte os padrões em Administração > Backup > Exportar JSON e os
+   responsáveis em Arquivos > Cadastro e backup de responsáveis > Exportar.
+3. Extraia o ZIP inteiro em outra pasta e abra INICIAR_HEMOSE.bat.
+4. Na 4.0, use Administração > Backup > Restaurar ou migrar. Selecione
+   os arquivos juntos, confira o resumo e clique em Restaurar e reabrir.
+   Confira fila, resolução e setor inicial. Teste os desenhos e publique
+   os modelos aprovados. Veja docs/VALIDACAO.md para a lista completa.
+
+Recursos da versão 4.0
+• Administração > Backup > Baixar backup completo reúne configurações,
+  impressora, responsáveis, modelos, histórico, tema e modo do operador.
+  Guarde o JSON em local seguro. Ele contém nomes e textos sem criptografia.
+  Senhas e dados do preenchimento da etiqueta ficam fora da cópia.
+• A edição no Designer gera cópia automática após uma pausa. Clique em
+  Salvar para guardar na galeria. Para retomar uma edição interrompida ou
+  recuperar versões substituídas e excluídas, abra Administração > Backup >
+  Histórico e recuperação. A cópia aparece em Designer > Modelos.
+  São 15 versões no histórico da galeria inteira. Edições interrompidas
+  ficam à parte. A última mudança pode se perder se faltar energia.
+• Em Administração > Acesso, marque Modo simplificado para esconder
+  Arquivos, o controle de fonte e Baixar ZPL. Desmarque para voltar.
+  A senha opcional vale neste navegador. Guarde-a com a equipe responsável.
+• Em Administração > Impressora, use Verificar conexão para testar a fila
+  sem gastar etiquetas. Confira sempre uma amostra física com dados fictícios.
+
+As páginas mencionadas a seguir são do Guia-Designer-3.9.pdf.
 
 Desenhar em pé e imprimir de lado (página 10 do guia)
 1. Abra Administração > Padrões > Designer de etiquetas.
@@ -36,7 +62,7 @@ Criar o formulário de outro setor (páginas 8 e 9 do guia)
    ajuste os títulos no Designer. Um campo sem vínculo só aparece na tela.
    Campos usados em códigos exigem preenchimento.
 7. O backup da galeria inclui abas e campos. Exporte as configurações à parte.
-   Os setores não separam permissões. Use a versão 3.9 para abrir esses arquivos.
+   Os setores não separam permissões. Use a versão 4.0 para abrir esses arquivos.
 
 Abra Guia-Designer-3.9.pdf. A primeira página mostra como usar as etiquetas
 publicadas. As outras nove páginas explicam como criar modelos e fazer cópias.
@@ -112,7 +138,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 3.9, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.0, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.
@@ -124,7 +150,7 @@ A página 2 é um resumo que pode ficar junto ao computador.
 
 Para mudar as cores da tela, clique em Modo escuro (lua) ou Modo claro (sol).
 O navegador guarda a preferência neste perfil e caminho, separada das
-configurações administrativas e do backup. O tema inicial é claro.
+configurações. A cópia completa inclui o tema. O tema inicial é claro.
 A etiqueta permanece branca. A troca de tema não altera dados ou impressão.
 
 Atualização a partir da versão 2.2, 2.3, 3.1 ou 3.4
@@ -151,17 +177,17 @@ Administração
 • Clique em Salvar configurações para gravar Padrões e Campos. Se houver uma
   etiqueta em andamento, os valores iniciais passam a valer na próxima.
   Limpar inicia nova etiqueta com os padrões salvos. Confira os valores.
-• Backup exporta configurações salvas e a preferência de fila para JSON.
+• Exportar JSON exporta configurações salvas e a preferência de fila para JSON.
   Para restaurar em outro computador, importe e confira impressora e DPI.
-  O cadastro de responsáveis é exportado à parte. Guarde os arquivos com cuidado.
+  O backup completo inclui os responsáveis. Guarde os arquivos com cuidado.
   Restaurar configurações repõe os padrões de fábrica e remove a fila preferida.
 • As preferências usam o armazenamento do navegador, sem banco ou servidor.
   Use o mesmo perfil, navegador e caminho. Modo privado, limpeza de dados ou
   falha de energia durante a escrita podem causar perda. Mantenha backup.
-  O painel não tem senha. Quem acessa o sistema pode alterar as configurações.
+  A senha é opcional. Proteja também o acesso ao computador.
 
 Como testar
-1. Extraia a pasta HemoLabel-3.9 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-4.0 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
@@ -199,8 +225,8 @@ Use apenas armazenamento autorizado e protegido.
 Verificação da versão
 Em Chromium, com servidor local de teste, 24 combinações com dados fictícios
 produziram ZPL idêntico ao gerado pelo app.js fornecido. O envio ao QZ Tray
-foi simulado nos três modelos. Os quatro exemplos anteriores produziram ZPL
-idêntico ao da versão 3.8 em 16 comparações a 203 e 300 DPI.
+foi simulado nos três modelos. Os cinco exemplos produziram ZPL
+idêntico ao da versão 3.9 em 20 comparações a 203 e 300 DPI.
 O teste das quatro posições conferiu os pontos da imagem e a leitura dos
 códigos nas duas resoluções. A abertura direta no Windows e a impressão
 em hardware real ainda precisam de teste. O botão de impressão agora confirma

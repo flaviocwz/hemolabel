@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 3.9 · HEMOSE</title>
+<title>HemoLabel 4.0 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/sectors.css">
 <link rel="stylesheet" href="css/orientation.css">
+<link rel="stylesheet" href="css/workspace.css">
 </head>
 <body>
 <header><nav>
@@ -189,6 +190,27 @@
 <button id="queueSummary" data-open="printer"></button><div class="actions"><button id="zpl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Baixar ZPL</button><button id="print" class="primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir na Zebra</button></div>
 </aside>
 </main>
+<dialog id="unlock" class="ds-modal" aria-labelledby="unlockTitle">
+<h2 id="unlockTitle">Acesso à administração</h2>
+<form id="unlockForm"><label>Senha de administração<input type="password" id="unlockPass" autocomplete="current-password" autofocus required></label>
+<div class="ws-msg" id="unlockMsg" role="alert"></div>
+<div class="row"><button id="unlockCancel" type="button">Cancelar</button><button class="navy" type="submit" id="unlockGo">Entrar</button></div></form>
+</dialog>
+<dialog id="recoveries" class="ds-modal" aria-labelledby="recoverTitle">
+<h2 id="recoverTitle">Histórico e recuperação</h2>
+<p>Recuperar cria um rascunho em Designer → Modelos. Mantemos as últimas 15 substituições ou exclusões da galeria e as edições interrompidas deste navegador.</p>
+<div id="recoveryList"></div>
+<div class="ws-msg" id="recoveryMsg" role="status"></div>
+<div class="row"><button id="recoverDone" class="navy">Fechar</button></div>
+</dialog>
+<dialog id="restoreReview" class="ds-modal" aria-labelledby="restoreTitle">
+<h2 id="restoreTitle">Conferir restauração</h2>
+<ul id="restoreLines"></ul>
+<p>As publicações atuais e a senha ficam como estão. Modelos recebidos entram como rascunhos para teste e aprovação.</p>
+<p><b>A página será recarregada.</b> O preenchimento aberto e ajustes ainda não salvos serão perdidos. Antes de continuar, guarde um backup do destino e feche as outras abas do HemoLabel.</p>
+<div class="ws-msg" role="alert" id="restoreMsg"></div>
+<div class="row"><button id="cancelRestore">Cancelar</button><button class="navy" id="applyRestore">Restaurar e reabrir</button></div>
+</dialog>
 <dialog id="names">
 <h2>Responsáveis pela compatibilidade</h2>
 <label for="newCompat">Novo responsável</label>
@@ -198,13 +220,14 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 3.9</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.0</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
-<button data-pane="sectors">Setores</button><button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button>
+<button data-pane="sectors">Setores</button><button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button><button data-pane="access">Acesso</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>3.9</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.0</span></button>
+<button hidden id="recoverNotice"></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -237,8 +260,21 @@
 <label>Fila para impressão<select id="printerName"><option value="">Selecione uma impressora</option></select></label>
 <div class="row"><button id="saveQueue" class="navy">Definir como padrão</button><button id="forgetQueue">Remover padrão</button></div>
 <p id="queueHint" role="status"></p>
+<hr><h3>Diagnóstico sem impressão</h3>
+<p>Confira o QZ Tray e a fila selecionada. O teste não gasta etiquetas.</p>
+<button id="checkPrinter">Verificar conexão</button><div role="status" id="diagnosis" class="ws-msg"></div>
 </div>
 <div id="backup" class="pane" hidden>
+<h3>Backup completo do sistema</h3>
+<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos e o histórico em um arquivo JSON.</p>
+<div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
+<input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
+<div role="status" id="backupMsg" class="ws-msg"></div>
+<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora.</p>
+<hr><h3>Resgatar um desenho</h3>
+<p>Abra cópias de edições interrompidas, versões anteriores ou modelos excluídos. A etiqueta em uso fica preservada.</p>
+<button id="showRecovery">Histórico e recuperação</button>
+<hr>
 <h3>Backup das configurações</h3>
 <p>Para copiar todos os desenhos, use Designer → Modelos → Backup da galeria. Para um só, use Exportar modelo.</p>
 <p>O arquivo JSON inclui os padrões salvos, as opções dos campos e a impressora. Não contém o preenchimento da etiqueta. Para copiar os responsáveis, use Arquivos → Cadastro e backup.</p>
@@ -248,6 +284,20 @@
 <p>Remove os ajustes e a impressora padrão. Preserva os responsáveis e o preenchimento criptografado.</p>
 <button id="defaults">Restaurar configurações</button>
 </div>
+<div id="access" class="pane" hidden>
+<h3>Tela do operador</h3>
+<label class="prefCard ws-check"><input id="simpleMode" type="checkbox"><span>Modo simplificado<small>Oculta Arquivos, tamanho da fonte e download de ZPL. Mantém a conferência antes de imprimir.</small></span></label>
+<div id="modeMsg" role="status" class="ws-msg"></div>
+<hr><h3 id="accessTitle">Criar senha de administração</h3>
+<p>Restrinja a Administração e o cadastro de responsáveis neste navegador. A senha é opcional. Guarde-a com a equipe autorizada. Não há recuperação por e-mail.</p>
+<form id="passwordForm" autocomplete="off">
+<label id="currentLabel" hidden>Senha atual<input type="password" id="currentPass" autocomplete="current-password"></label>
+<div class="grid"><label>Nova senha<input type="password" id="nextPass" placeholder="Mínimo de 8 caracteres" autocomplete="new-password"></label>
+<label>Repita a nova senha<input type="password" id="repeatPass" autocomplete="new-password"></label></div>
+<div class="row"><button type="submit" class="navy" id="savePass">Salvar senha</button><button type="button" id="clearPass" hidden>Remover senha</button></div>
+</form><div id="accessMsg" role="status" class="ws-msg"></div>
+<p>A proteção é local. Use também uma conta protegida no Windows. O backup não transfere a senha.</p>
+</div>
 <div id="adminMsg" role="status"></div>
 <div class="adminFoot"><button id="leavePanel">Fechar</button><button class="navy" id="savePrefs">Salvar configurações</button></div>
 </dialog>
@@ -256,7 +306,9 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 3.9</h2><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
+<dialog id="help"><h2>HemoLabel 4.0</h2>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.0.pdf">Guia ilustrado · HemoLabel 4.0</a>
+<p>Em <b>Administração → Backup</b>, recupere desenhos e migre de outro computador. Para a versão 3.9, selecione os arquivos de configurações, responsáveis e galeria juntos em <b>Restaurar ou migrar</b>.</p><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
 <a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.9.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.9</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
 <a class="guide fast" target="_blank" rel="noopener" href="Consulta-rapida-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>Consulta rápida (1 página)</a>
@@ -542,6 +594,7 @@
 <script src="js/layout.js"></script>
 <script src="js/clipboard.js"></script>
 <script src="js/sectors.js"></script>
+<script src="js/workspace.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
 <script src="js/preview.js"></script>

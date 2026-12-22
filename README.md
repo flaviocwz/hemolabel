@@ -1,15 +1,32 @@
-# HemoLabel 3.9
+# HemoLabel 4.0
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
+
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia rápido 4.0](Guia-HemoLabel-4.0.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+
+## Guias
 
 - [Guia ilustrado do Designer 3.9](Guia-Designer-3.9.pdf) · 10 páginas
 - [Manual do formulário original 2.3](Manual-HemoLabel-2.3.pdf) · 12 páginas
 - [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
 - [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
+## Novidades da 4.0
+
+| Quero | Onde encontrar |
+| --- | --- |
+| Retomar uma edição ou recuperar um desenho apagado | **Administração → Backup → Histórico e recuperação** |
+| Levar configurações, responsáveis e modelos para outro PC | **Administração → Backup → Baixar backup completo** |
+| Simplificar a tela ou configurar a senha local | **Administração → Acesso** |
+| Escolher a impressora padrão e testar a conexão sem imprimir | **Administração → Impressora** |
+
+A cópia automática guarda o trabalho do Designer após uma pausa na edição. Use **Salvar** para guardar o modelo na galeria. O histórico mantém as últimas 15 substituições e exclusões da galeria inteira. Recuperar cria um rascunho separado. Os dados preenchidos para impressão ficam fora da cópia automática e do backup.
+
 ## Antes de trocar de pasta
 
-Nas versões 3.5 a 3.8, salve os desenhos e abra **Administração → Padrões → Designer de etiquetas → Modelos → Backup da galeria**. Exporte também as configurações e o cadastro de responsáveis, cada um em seu próprio arquivo. Mantenha a pasta antiga. Na 3.9, use **Modelos → Restaurar galeria** e confirme em **Adicionar à galeria**. As cópias entram como rascunhos. Confira a fila da impressora, teste e publique os modelos aprovados.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.0, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+
+O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
 ## Desenhar em pé e imprimir de lado
 
@@ -91,7 +108,7 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 - Em **Organizar**, escolha ou digite uma categoria, crie uma cópia com outro nome ou retire a publicação. Para excluir um desenho publicado, retire-o do formulário primeiro.
 - O selo **Rascunho alterado** indica que o desenho salvo difere do modelo em uso. A galeria do operador mostra apenas a versão publicada. Alterar a categoria ou marcar um favorito não muda a etiqueta impressa.
 - Use **Backup da galeria** depois de salvar as alterações. O arquivo JSON contém todos os rascunhos, categorias e favoritos e inclui uma cópia da versão publicada quando ela difere do rascunho. As configurações, a fila, o cadastro de responsáveis e o preenchimento do formulário ficam fora desse arquivo.
-- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6, 3.7 ou 3.8. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
+- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9 ou 4.0. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
 - A seleção de arquivos aceita até 24 MB no total. O espaço disponível no navegador pode ser menor. Se a gravação falhar, guarde os arquivos exportados e confira o espaço disponível.
 
 ## Ferramentas e limites
@@ -106,9 +123,9 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 
 Use apenas dados fictícios em testes. O uso assistencial depende de validação e aprovação institucional. A ausência de avisos não garante que todos os elementos estão legíveis ou completos. A conexão ao QZ Tray não comprova que a impressora está pronta.
 
-A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. O painel é local e não tem controle de acesso. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
+A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 3.9, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup administrativo e o cadastro de responsáveis são separados.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.0, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
@@ -124,7 +141,7 @@ O [NIIMBlue](https://github.com/MultiMote/niimblue/blob/main/src/components/dial
 
 ## Desenvolvimento
 
-Para testar, use Python 3, Playwright, Pillow, zxing-cpp e o executável Chromium no PATH. Execute `python tests/designer.py`, `python tests/publication.py`, `python tests/gallery.py`, `python tests/layout.py`, `python tests/shortcuts.py`, `python tests/sectors.py` e `python tests/orientation.py`. As rotinas usam servidor local temporário, dados fictícios e uma fila simulada. O segundo teste também decodifica códigos da imagem reconstruída do ZPL. O terceiro verifica os cinco exemplos, os filtros, a restauração sem substituição e o bloqueio de gravação se os dados mudarem em outra aba. O quarto verifica seleção, alinhamento, distribuição, histórico, guias em vários níveis de zoom e igualdade do ZPL com e sem as réguas. O quinto cobre os atalhos, o foco nos campos de texto, as camadas bloqueadas, os limites de colagem e a troca entre modelos. O sexto testa a criação, o setor inicial, as abas, a validação de campos, a restauração e a separação de rascunhos e publicações. O sétimo reconstrói as imagens do ZPL, compara os pixels nas quatro posições em 203 e 300 DPI, decodifica os códigos e verifica a impressão simulada pelo QZ Tray.
+Use a linha `main` para a versão distribuída e `develop` para desenvolvimento. O pacote de uso diário inclui os recursos locais. O repositório também traz ferramentas e oito suítes de teste. Consulte [testes e dependências](tests/README.md).
 
 Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 

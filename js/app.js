@@ -35,6 +35,7 @@
   // --------------------------------------------------------------------------
   // 2. CADASTRO E BACKUP DE RESPONSÁVEIS (localStorage)
   // --------------------------------------------------------------------------
+  const workspace=window.HemoWorkspace;
   const COMPAT_STORAGE_KEY = 'hemose_compat_responsaveis_v1';
 
   function getCompatNames() {
@@ -46,7 +47,8 @@
   }
 
   function saveCompatNames(names) {
-    localStorage.setItem(COMPAT_STORAGE_KEY, JSON.stringify(names));
+    workspace.people(JSON.parse(localStorage.getItem(COMPAT_STORAGE_KEY)??'[]'));
+    localStorage.setItem(COMPAT_STORAGE_KEY, JSON.stringify(workspace.people(names)));
   }
 
   function renderCompatNames(selected = '') {
@@ -336,7 +338,7 @@
     if(savedRaw!==null) prefs=checkedPrefs(JSON.parse(savedRaw));
   } catch {loadError=true}
   function inSync(){
-    try {return localStorage.getItem(keyPrefs)===savedRaw} catch {return false}
+    try {return workspace.ready()&&localStorage.getItem(keyPrefs)===savedRaw} catch {return false}
   }
   function saveConfig(next){
     if(!inSync()) throw Error('Configuração alterada em outra aba ou armazenamento indisponível. Verifique o navegador e reabra o sistema.');
@@ -488,6 +490,7 @@
 
   // A escolha manual vale para esta sessão. A preferência só muda por ação explícita.
   function showQueue(){
+    $('diagnosis').textContent='';
     $('savedQueue').textContent=prefs.printer||'Nenhuma impressora padrão';
     $('forgetQueue').disabled=!prefs.printer;
     const current=selected||prefs.printer;
@@ -534,6 +537,25 @@
     return selected||prefs.printer;
   }
 
+  $('checkPrinter').onclick=async()=>{
+    const button=$('checkPrinter'),line=$('diagnosis');
+    const target=selected||prefs.printer;
+    let timeout;
+    button.disabled=true;line.textContent='Conferindo o QZ Tray e as filas do Windows…';
+    try{
+      const queues=await Promise.race([
+        connectQZ().then(()=>qz.printers.find()),
+        new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Tempo esgotado. Abra o QZ Tray e confira a permissão de conexão.')),15000)})
+      ]);
+      if(!inSync()||target!==(selected||prefs.printer))throw Error('A configuração mudou. Verifique novamente.');
+      found=[...new Set(queues)].filter(q=>typeof q==='string'&&q.trim());
+      showQueue();
+      if(!target)throw Error('QZ Tray conectado. Use Localizar impressoras e selecione a fila correta.');
+      if(!queues.includes(target))throw Error('QZ Tray conectado. A fila “'+target+'” não foi encontrada. Confira o Windows.');
+      line.textContent='QZ Tray conectado. Fila “'+target+'” localizada. Resolução escolhida: '+$('dpi').value+' DPI. Confira o papel e a impressão física com uma amostra.';
+    }catch(e){line.textContent='Verifique a conexão. '+e.message}
+    finally{clearTimeout(timeout);button.disabled=false}
+  };
   $('qzConnect')?.addEventListener('click', async () => {
     try { await connectQZ(); setStatus('QZ Tray conectado neste computador.'); }
     catch (e) { setStatus('Não foi possível conectar ao QZ Tray: ' + e.message, true); }
@@ -800,8 +822,8 @@ ${paiBorderExtra}${crossBorderExtra}
 
   // Impressão direta na Zebra (RAW)
   async function printDirectZebra() {
-    if (!validateForm()) return;
-    const expectedModel=pub.active, expectedMode=$('model').value;
+    if ($('print').disabled||!validateForm()) return;
+    const expectedModel=pub.active, expectedMode=$('model').value,expectedPrinter=selected||prefs.printer;
     $('print').disabled=true;
     try {
       if (!inSync() || loadError) throw Error('Confira as configurações locais. Reabra o sistema ou restaure os padrões antes de imprimir.');
@@ -811,7 +833,7 @@ ${paiBorderExtra}${crossBorderExtra}
         setStatus('Selecione uma fila e depois clique novamente em Imprimir.',true);
         return;
       }
-      if(!inSync() || printer!==$('printerName').value) throw Error('A fila ou a configuração mudou. Confira os ajustes.');
+      if(!inSync() || (expectedPrinter&&expectedPrinter!==printer) || printer!==$('printerName').value) throw Error('A fila ou a configuração mudou. Confira os ajustes.');
       if(pub.active!==expectedModel||$('model').value!==expectedMode)throw Error('O modelo mudou. Confira a prévia.');
       if (!confirmPrint()) { setStatus('Impressão cancelada.'); return; }
       const dpi = Number($('dpi')?.value ?? 203);
@@ -884,6 +906,7 @@ ${paiBorderExtra}${crossBorderExtra}
     renderCompatNames();
     applySettings();
     newDefaults();
+    workspace.startup(setStatus);
     if(loadError)setStatus('Não foi possível ler as configurações locais. Confira o armazenamento ou restaure o backup.',true);
     updateQZBanner();
     if (typeof qz === 'undefined') {
@@ -908,19 +931,24 @@ ${paiBorderExtra}${crossBorderExtra}
       if(dialog.id==='files')$('savepass').value='';
     });
   });
-  $$('[data-open]').forEach(btn=>btn.onclick=()=>{
+  function openPanel(btn){
     document.querySelector('dialog[open]')?.close();
     const dialog=$(btn.dataset.open);
     $('status').textContent='';
     dialog.append($('status'));
-    if(dialog.id==='printer'){prepare();pane(btn.id==='adminBtn'?'prefs':'queues')}
+    if(dialog.id==='printer'){workspace.prepare();prepare();pane(btn.id==='adminBtn'?'prefs':'queues')}
     dialog.showModal();
+  }
+  $$('[data-open]').forEach(btn=>btn.onclick=()=>{
+    if(['printer','names'].includes(btn.dataset.open))workspace.authorize(()=>openPanel(btn));
+    else openPanel(btn);
   });
 
   const pub=window.setupPublished({
     ids:IDS,prefs:()=>prefs,collect:collectValues,dateBR,date:localDate,inSync:()=>inSync()&&!loadError,
     change:changeModel,refresh,error:msg=>setStatus(msg,true)
   });
+  workspace.mount({date:localDate,prefs:()=>prefs,checked:checkedPrefs,live:pub.list,inSync:()=>inSync()&&!loadError});
   if (window.mountDesigner) window.mountDesigner({
     pub,date:localDate,required:id=>prefs.fields[id].mode==='required',
     fields:()=>Object.fromEntries(IDS.map(id=>[id,prefs.fields[id].title])),

@@ -1,0 +1,34 @@
+# Troca de versão e conferência no setor
+
+Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
+
+## Antes de atualizar
+
+1. Salve os desenhos em edição. Registre os nomes da impressora, do setor inicial e dos modelos publicados. Mantenha a pasta original e o mesmo perfil do navegador.
+2. Na 3.9, exporte a galeria em **Designer → Modelos → Backup da galeria**, os padrões em **Administração → Backup → Exportar JSON** e os nomes em **Arquivos → Cadastro e backup de responsáveis → Exportar**. Se não houver desenhos ou nomes, pule a respectiva exportação.
+3. A partir da 4.0, escolha **Administração → Backup → Baixar backup completo**. Guarde o JSON fora da pasta do sistema, em local autorizado. Ele contém nomes, imagens e textos fixos sem criptografia. Um preenchimento salvo com senha permanece no navegador de origem.
+4. Antes de restaurar em um destino que já está em uso, faça também um backup desse destino. Termine a etiqueta em andamento, salve os ajustes e feche as demais abas do HemoLabel.
+
+## Na nova pasta
+
+1. Extraia todo o ZIP. Abra **INICIAR_HEMOSE.bat** ou **index.html** no Chrome ou Edge com o perfil de uso regular.
+2. Entre em **Administração → Backup → Restaurar ou migrar**. Abra o backup completo ou selecione juntos os arquivos da 3.9 segurando Ctrl. Confira a lista e escolha **Restaurar e reabrir**. Para desistir, clique em **Cancelar**.
+3. Os padrões da origem substituem os do destino quando incluídos. Os nomes são combinados. Modelos de mesmo nome e conteúdo são ignorados. Arquivos diferentes de mesmo nome recebem numeração. Uma publicação da origem diferente do rascunho aparece com “em uso na origem”. Publicações do destino ficam preservadas.
+4. Em **Administração → Impressora**, localize a fila exata e defina o padrão. Confira o DPI na própria impressora. Clique em **Verificar conexão**. Em **Acesso**, configure a senha local se o setor desejar.
+
+## Conferência antes de publicar
+
+- [ ] Nome do setor, títulos, ordem das abas, texto livre para hospital, campos obrigatórios e padrões corretos.
+- [ ] Etiqueta de teste com nomes longos, acentos, horários, valores vazios e números com zeros iniciais. Testar os avisos de PAI e prova cruzada nos modelos originais.
+- [ ] Saída de teste em **Designer → Testar** com uma cópia. Conferir posição do topo, dimensões no rolo, corte, margens, textos e todos os códigos com o leitor real.
+- [ ] Após aprovação, publicar e configurar o setor inicial. Fechar e reabrir o programa. Conferir modelo, padrão de fila, resolução, senha, tema e quantidade.
+- [ ] Em uma etiqueta fictícia, verificar o preenchimento, a confirmação e a limpeza dos dados para a próxima etiqueta.
+
+Se a fila aceitar o comando sem soltar a etiqueta, confira o Windows e a impressora antes de repetir. Pode haver trabalhos aguardando impressão.
+
+## Se algo der errado
+
+- **Edição interrompida**. Abra **Administração → Backup → Histórico e recuperação**, clique em **Recuperar** e procure a cópia em **Designer → Modelos**. A publicação precisa de aprovação separada.
+- **Falha na cópia ou pouco espaço**. Exporte o desenho individual. Guarde os backups em local seguro. Remova apenas cópias antigas que a equipe já conferiu. Evite limpar os dados do navegador.
+- **Senha esquecida**. A senha fica no perfil local. Consulte a TI e use um backup guardado anteriormente para configurar outra instalação. Preserve os arquivos de origem.
+- **Voltar à versão anterior**. Reabra a pasta original no mesmo perfil e confira a fila. Use os arquivos da versão correspondente. Alterações posteriores precisam ser conferidas separadamente. Evite importar um backup completo 4.0 em versões antigas.

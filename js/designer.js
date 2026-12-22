@@ -6,6 +6,7 @@ window.mountDesigner = function mountDesigner(app) {
   const root=$('studio'), sheet=$('dsSheet'), stage=$('dsStage'), frame=$('dsFrame');
   const G=window.LabelLayout,rulers=window.mountRulers(sheet,stage);
   const key='hemolabel.designer.v2';
+  const auto=window.HemoWorkspace.checkpoint();
   const draftRaw=()=>localStorage.getItem(key)??localStorage.getItem('hemolabel.designer.v1');
   const live=name=>app.pub.list().find(m=>m.name.toLowerCase()===name.toLowerCase());
   function dataFor(sample){
@@ -63,7 +64,15 @@ window.mountDesigner = function mountDesigner(app) {
   function updateStatus(){
     $('dsUndo').disabled=!undo.length;
     $('dsRedo').disabled=!redo.length;
-    $('dsState').textContent=dirty()?'Não salvo':interrupted?'Exemplo':'Salvo';
+    if(drag)return;
+    const current=serialize();
+    if(current!==lastSaved){
+      $('dsState').title='Cópia para recuperação local. Clique em Salvar para incluir na galeria.';
+      auto.schedule(current);
+    }else{
+      auto.discard();$('dsState').title='';
+      $('dsState').textContent=interrupted?'Exemplo':'Salvo';
+    }
   }
   function fit(){
     if(!root.open||!doc)return;
@@ -602,11 +611,7 @@ window.mountDesigner = function mountDesigner(app) {
     return {raw,list:list.map(L.parse)};
   }
   function write(list,raw){
-    if(draftRaw()!==raw)throw Error('Modelos alterados em outra aba. Reabra a lista antes de salvar.');
-    const next=JSON.stringify(list);
-    localStorage.setItem(key,next);
-    if(localStorage.getItem(key)!==next)throw Error('Gravação não confirmada.');
-    storedRaw=next;
+    storedRaw=window.HemoWorkspace.saveDrafts(list,raw);
   }
   function storageError(e){
     return e.name==='Error'?e.message:'Não foi possível acessar os modelos locais. Exporte o desenho para manter uma cópia.';
@@ -618,7 +623,7 @@ window.mountDesigner = function mountDesigner(app) {
   }
   const mayDiscard=()=>!dirty()||confirm('Descartar as alterações não salvas e abrir outro modelo?');
   function load(model,example=false,imported=false){
-    clearTimeout(timer);$('dsNote').hidden=true;
+    auto.discard();clearTimeout(timer);$('dsNote').hidden=true;
     pastes=0;doc=model;choose([doc.items.findIndex(el=>el.type==='field')]);multi=false;
     $('dsRef').value='selection';$('dsArrange').open=false;clearLines();rulers.cursor(null);
     interrupted=example;undo=[];redo=[];preview=false;zoom=100;
@@ -746,14 +751,18 @@ window.mountDesigner = function mountDesigner(app) {
   };
   function exit(){
     if(dirty()&&!confirm('Voltar sem salvar as alterações do modelo?'))return;
-    root.close();clip=null;pastes=0;doc=null;drag=null;undo=[];redo=[];selected=[];
+    auto.discard();root.close();clip=null;pastes=0;doc=null;drag=null;undo=[];redo=[];selected=[];
     rulers.update(null,false);$('dsMarks').replaceChildren();
     $('dsCanvas').width=1;$('dsMini').width=1;
     $('dsNote').hidden=true;
   }
+  root.addEventListener('lock-admin',()=>{
+    if(!root.open)return;
+    auto.detach();doc=null;drag=null;clip=null;undo=[];redo=[];selected=[];
+  });
   $('dsExit').onclick=exit;
   root.oncancel=e=>{e.preventDefault();if(drag)finish(false);else if(!preview&&(multi||selected.length))$('dsClear').click();else exit()};
-  window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{if(dirty()){auto.flush();e.preventDefault();e.returnValue=''}});
   const openForm=SectorForms.mount(app);
   function configure(draft,example=false){
     try{
