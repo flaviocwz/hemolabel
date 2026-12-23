@@ -12,6 +12,8 @@ python tests/shortcuts.py
 python tests/sectors.py
 python tests/orientation.py
 python tests/workspace.py
+python tests/advanced.py
+python tests/rules.py
 ```
 
 | Arquivo | O que verifica |
@@ -24,5 +26,7 @@ python tests/workspace.py
 | sectors.py | Formulários, abas, campos, padrões e publicação por setor |
 | orientation.py | Rotação, dimensões, pixels, leitura dos códigos e fila simulada |
 | workspace.py | Cópia automática, recuperação, senha, modo simplificado, troca de aba, diagnóstico, migração, falha de escrita e limite de histórico |
+| advanced.py | Grupos, tabelas, edição proporcional, margens, guias, ZPL filtrado e formato 5 nas quatro posições |
+| rules.py | Regras, máscaras, cálculos, datas, impressão simulada, reimpressão, falha, concorrência e restauração de séries |
 
 Para validar o PC e a impressora, use o [roteiro do setor](../docs/VALIDACAO.md).

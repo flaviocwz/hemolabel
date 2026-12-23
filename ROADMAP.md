@@ -11,19 +11,16 @@ Implementada e testada em Chromium. A validação da Zebra real depende do equip
 - Senha local opcional, modo simplificado e diagnóstico do QZ Tray e da fila.
 - Verificação da compatibilidade com os modelos anteriores. Documentação e testes reproduzíveis no repositório.
 
-## 4.1 · Próxima etapa do Designer
+## 4.1 e 4.2 · Entrega conjunta na versão 4.2
 
-1. Agrupar, desagrupar e redimensionar proporcionalmente. Mover e alinhar com guias arrastáveis, margens e centralização na área útil.
-2. Estilos de texto, quebra de linha, ajuste automático de tamanho, mais símbolos, menu de contexto, tabelas e formatos comerciais.
-3. Investigar importação visual de um subconjunto documentado de ZPL. Identificar comandos sem suporte antes de editar. Trabalhar com exemplos fictícios.
+Implementadas em um único pacote. O [guia de recursos](docs/DESIGNER-E-REGRAS.md) documenta as restrições da importação ZPL e o comportamento dos contadores locais.
 
-Para liberar a etapa, testar desfazer, atalhos, edição de grupos e saída em 0°, 90°, 180° e 270° nas duas resoluções. Conferir legibilidade antes de reduzir fontes automaticamente.
+- Designer com grupos, escala proporcional, menu de contexto, guias, margens, centralização, formatos comerciais, ajuste de texto e tabelas.
+- Mais símbolos e importação visual de ZPL simples com verificação antes de abrir o desenho.
+- Visibilidade, obrigatoriedade e formatação condicionais, máscaras opcionais, cálculos, junção de campos, data, hora, validade em dias, cópia de listas e número sequencial local.
+- Exemplo de setor, nova documentação ilustrada, testes de compatibilidade e migração da 4.0.
 
-## 4.2 · Campos e formulários por setor
-
-Planejar condições de visibilidade e obrigatoriedade, máscaras opcionais, campos calculados, concatenação, data e hora, validade, listas reutilizáveis e formatação condicional. Definir regras de numeração sequencial com o setor e tratar reimpressão, reinício e cancelamento. Manter texto livre quando escolhido.
-
-## 4.3 · Impressoras e lotes
+## 4.3 · Próxima etapa de impressoras e lotes
 
 Perfis por impressora, deslocamento, calibração, velocidade e intensidade conforme suporte. Prévia de várias etiquetas, leitura de CSV ou Excel, impressão por lote, controle de sequência, compatibilidade entre resoluções e saídas PDF e PNG. Antes de enviar um lote, conferir contagem, fila e amostras. Planejar como evitar repetição após falha.
 

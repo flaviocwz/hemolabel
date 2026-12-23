@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 4.0 · HEMOSE</title>
+<title>HemoLabel 4.2 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="css/sectors.css">
 <link rel="stylesheet" href="css/orientation.css">
 <link rel="stylesheet" href="css/workspace.css">
+<link rel="stylesheet" href="css/advanced.css">
 </head>
 <body>
 <header><nav>
@@ -151,7 +152,7 @@
         </fieldset>
 
 <fieldset class="form-group" id="customInputs" hidden>
-<legend class="group-label" id="extraLegend"></legend><div id="opTabs" hidden></div><div class="fields" id="extraFields"></div><div id="opSteps" hidden></div></fieldset>
+<legend class="group-label" id="extraLegend"></legend><div id="sequenceNote" hidden></div><div id="opTabs" hidden></div><div class="fields" id="extraFields"></div><div id="opSteps" hidden></div></fieldset>
 <p hidden id="noFields">Este modelo tem conteúdo fixo. Confira a prévia e a quantidade antes de imprimir.</p>
         </form>
 <footer><span><b>*</b> Campos obrigatórios</span><button id="generate"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg> Conferir campos</button></footer>
@@ -220,13 +221,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 4.0</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.2</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="sectors">Setores</button><button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button><button data-pane="access">Acesso</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.0</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.2</span></button>
 <button hidden id="recoverNotice"></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
@@ -248,6 +249,7 @@
 <h3>Formulários por setor</h3>
 <p>Cada modelo tem suas próprias abas, campos e regras. Crie o formulário, confira o desenho no Designer e publique depois do teste.</p>
 <div class="row"><button id="scNew" class="navy">＋ Novo setor</button><button id="scExample">Exemplo de estoque</button><button id="scOriginal">Copiar campos HEMOSE</button></div>
+<button id="scSmart"><b>Exemplo com regras</b><span>Experimente campos condicionais, datas e numeração</span></button>
 <div id="scList"></div>
 <label>Ao iniciar o HemoLabel<select id="pStartup"></select></label>
 <p>Somente setores publicados podem abrir automaticamente. Use <b>Salvar configurações</b> para guardar essa escolha.</p>
@@ -266,11 +268,11 @@
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup completo do sistema</h3>
-<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos e o histórico em um arquivo JSON.</p>
+<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos, os contadores e o histórico em um arquivo JSON.</p>
 <div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
 <input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
 <div role="status" id="backupMsg" class="ws-msg"></div>
-<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora.</p>
+<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da versão 4.0, selecione o backup completo em Restaurar ou migrar.</p>
 <hr><h3>Resgatar um desenho</h3>
 <p>Abra cópias de edições interrompidas, versões anteriores ou modelos excluídos. A etiqueta em uso fica preservada.</p>
 <button id="showRecovery">Histórico e recuperação</button>
@@ -306,8 +308,9 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 4.0</h2>
-<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.0.pdf">Guia ilustrado · HemoLabel 4.0</a>
+<dialog id="help"><h2>HemoLabel 4.2</h2>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.2.pdf">Guia ilustrado · Designer e campos 4.2</a>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.0.pdf">Backup e recuperação · 4.0</a>
 <p>Em <b>Administração → Backup</b>, recupere desenhos e migre de outro computador. Para a versão 3.9, selecione os arquivos de configurações, responsáveis e galeria juntos em <b>Restaurar ou migrar</b>.</p><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
 <a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.9.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg>Guia ilustrado do Designer · 3.9</a>
 <a class="guide" target="_blank" rel="noopener" href="Manual-HemoLabel-2.3.pdf"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>Abrir manual ilustrado (PDF)</a>
@@ -319,6 +322,11 @@
 <p>Use dados fictícios e confira a impressão física. Esta versão requer validação institucional antes do uso assistencial. O arquivo ZPL contém os dados preenchidos sem criptografia.</p></dialog>
 <div id="status" role="status" aria-live="polite"></div>
 <dialog id="studio" aria-label="Designer de etiquetas">
+<div hidden id="contextTools" aria-label="Opções da seleção">
+<button data-command="group">Agrupar <small>Ctrl G</small></button><button data-command="ungroup">Desagrupar <small>Ctrl Shift G</small></button>
+<button data-command="center">Centralizar na área útil</button>
+<button data-command="copy">Copiar <small>Ctrl C</small></button><button data-command="paste">Colar <small>Ctrl V</small></button>
+<button data-command="duplicate">Duplicar <small>Ctrl D</small></button><button data-command="remove">Excluir <small>Del</small></button></div>
 <div class="ds-layout">
 <div class="ds-head"><button id="dsExit" title="Voltar ao formulário">←</button><div class="ds-brand"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer</div>
 <input id="dsName" maxlength="60" aria-label="Nome do modelo" placeholder="Nome do modelo"><span id="dsState"></span>
@@ -334,6 +342,8 @@
 <button data-insert="matrix"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M7 3h2m4 0h2m4 0h2M7 8h4v4H7v4m9-8h1m4 0v2m0 4v2m-9 0h4v-4"/></svg> Data Matrix</button>
 <button data-insert="image"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 8h.1"/></svg> Imagem</button>
 <input id="dsImage" hidden type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+<button data-insert="table"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M2 4h20v16H2z M2 9h20 M2 14h20 M9 4v16"/></svg>Tabela</button>
+<button id="zplOpen"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 13v7h16v-7 M12 3v12 M7 10l5 5 5-5"/></svg>Importar ZPL</button>
 <button id="dsExtras">+ Campos extras</button></div>
 <div class="ds-sub"><h3>Camadas</h3><span id="dsCount"></span></div><div class="ds-selection-tools"><button id="dsMulti" aria-pressed="false" title="Clique para escolher vários itens, ou use Shift e clique"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM14 18l3 3 5-7"/></svg> Vários</button><button id="dsAll" title="Selecionar todas as camadas desbloqueadas (Ctrl+A)">Todas</button></div>
 <div id="dsLayers"></div></div>
@@ -347,7 +357,7 @@
 <div id="dsViewport"><canvas id="dsRulerX" aria-hidden="true"></canvas><canvas id="dsRulerY" aria-hidden="true"></canvas><span id="dsUnit">mm</span>
 <div id="dsStage"><div id="dsSheet">
 <canvas id="dsCanvas" aria-label="Área de desenho da etiqueta"></canvas>
-<div id="dsGuides"></div><div id="dsFrame" hidden></div>
+<div id="customGuides"></div><div id="dsGuides"></div><div id="dsFrame" hidden></div>
 <div id="dsMarks" aria-hidden="true"></div><div id="dsMarquee" hidden></div>
 <div id="dsGuideX" class="ds-line" hidden></div><div id="dsGuideY" class="ds-line" hidden></div>
 <div id="dsSize"></div></div></div></div>
@@ -362,7 +372,7 @@
 <div class="ds-row"><button id="dsMinus" aria-label="Diminuir zoom">−</button><button id="dsZoom" title="Ajustar à janela">100%</button><button id="dsPlus" aria-label="Ampliar zoom">+</button></div></div>
 </div>
 <div class="ds-right ds-pane">
-<div class="ds-sub"><h3>Desenho</h3><span>mm</span></div>
+<div class="ds-sub"><h3>Desenho</h3><button id="pageOpen">Formatos e guias</button></div>
 <div class="ds-two">
 <label>Largura<input type="number" id="dsW" min="20" max="110" step=".1"></label>
 <label>Altura<input type="number" id="dsH" min="20" max="200" step=".1"></label>
@@ -395,9 +405,19 @@
 <div class="ds-two" data-for="text field">
 <label>Fonte (mm)<input type="number" data-prop="size" min="1" max="40" step=".1"></label>
 <label>Alinhar<select data-prop="align"><option value="left">Esquerda</option><option value="center">Centro</option><option value="right">Direita</option></select></label></div>
+<div data-for="table" class="ds-two">
+<label>Linhas<input data-prop="rows" type="number" min="1" max="20"></label><label>Colunas<input data-prop="cols" type="number" min="1" max="20"></label>
+<label>Borda (mm)<input id="tableStroke" type="number" min=".2" max="5" step=".1"></label>
+<button id="cellOpen">Preencher célula</button></div>
 <div class="ds-two" data-for="circle box">
 <label>Borda (mm)<input type="number" data-prop="stroke" min=".2" max="5" step=".1"></label>
 <label class="ds-check"><input type="checkbox" data-prop="fill">Preencher</label></div>
+<div data-for="text field" class="ds-two">
+<label>Família<select id="typeface"><option value="">Arial</option><option value="serif">Serifada</option><option value="mono">Monoespaçada</option></select></label>
+<label class="ds-check"><input type="checkbox" data-prop="italic">Itálico</label>
+<label class="ds-check"><input type="checkbox" data-prop="underline">Sublinhar</label>
+<label class="ds-check"><input type="checkbox" data-prop="wrap">Quebrar linha</label>
+<label class="ds-check" style="grid-column:1/-1"><input type="checkbox" data-prop="fit">Ajustar fonte até 2 mm</label></div>
 <div class="ds-row"><label class="ds-check" data-for="text field"><input type="checkbox" data-prop="bold">Negrito</label>
 <label class="ds-check" data-for="text field icon box circle line"><input type="checkbox" data-prop="white">Branco</label></div>
 <div class="ds-two">
@@ -405,6 +425,7 @@
 <label>Y (mm)<input type="number" data-prop="y" min="0" step=".1"></label>
 <label>Largura<input type="number" data-prop="w" min=".3" step=".1"></label>
 <label>Altura<input type="number" data-prop="h" min=".3" step=".1"></label></div>
+<label class="ds-check"><input type="checkbox" id="ratioLock">Manter proporção</label>
 <div class="ds-row ds-commands">
 <button id="dsRotate" title="Girar 90°">↻</button><button id="dsFront" title="Subir camada">↑</button>
 <button id="dsBack" title="Descer camada">↓</button><button id="dsCenter" title="Centralizar na largura da etiqueta"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v5M12 17v5M3 8h18v8H3z"/></svg></button></div>
@@ -412,6 +433,8 @@
 <p id="dsLocked" hidden>Camada bloqueada. Clique em Desbloquear para editar.</p>
 </div>
 <div id="dsMany" hidden>
+<div class="ds-two"><button id="doGroup" aria-keyshortcuts="Control+G">Agrupar</button><button id="unGroup" aria-keyshortcuts="Control+Shift+G">Desagrupar</button></div>
+<div class="ds-two"><label>Escala (%)<input type="number" id="groupScale" min="1" max="2000" value="100"></label><button id="scaleApply">Redimensionar</button></div>
 <div class="ds-sub"><h3 id="dsN" aria-live="polite"></h3><button id="dsClear" title="Desmarcar tudo (Esc)">Desmarcar</button></div>
 <div class="ds-two">
 <label>X do conjunto (mm)<input type="number" min="0" step=".1" id="dsGX"></label>
@@ -436,6 +459,33 @@
 </div>
 <div id="dsNote" role="status" hidden></div>
 </div></dialog>
+<dialog id="pageEditor" class="ds-modal ax" aria-label="Formatos e guias">
+<h2>Formatos e guias</h2><p>As medidas são do desenho em milímetros. A posição de impressão continua independente.</p>
+<label>Formato<select id="pagePreset"><option value="">Manter tamanho atual</option>
+<option>40 × 25</option><option>50 × 30</option><option>60 × 40</option><option>60 × 100</option><option>80 × 50</option><option>100 × 50</option><option>100 × 60</option><option>100 × 100</option><option>100 × 150</option><option>102 × 85</option><option>102 × 152</option></select></label>
+<label>Margem de alinhamento (mm)<input id="pageMargin" type="number" min="0" step=".1"></label>
+<p>Arraste da régua até a etiqueta para colocar uma guia. Para remover, arraste a guia para fora. As guias e margens não são impressas. Os 5 mm do rodapé ficam reservados ao teste.</p>
+<label class="ds-check"><input type="checkbox" id="guidesReset">Remover todas as guias</label>
+<div id="pageMsg" role="alert"></div><div class="row"><button data-dismiss>Cancelar</button><button class="navy" id="pageApply">Aplicar</button></div></dialog>
+<dialog id="cellEditor" class="ds-modal ax" aria-label="Preencher célula"><h2>Preencher célula</h2>
+<div class="ds-two"><label>Linha<input id="cellRow" type="number" min="1" value="1"></label>
+<label>Coluna<input id="cellCol" type="number" min="1" value="1"></label></div>
+<label>Conteúdo<select id="cellField"></select></label><label>Texto fixo<input id="cellText" maxlength="160"></label>
+<p>O conteúdo será uma nova camada. Agrupe a tabela e os textos para mover tudo junto.</p>
+<div id="cellMsg" role="alert"></div><div class="row"><button data-dismiss>Cancelar</button><button class="navy" id="cellApply">Inserir camada</button></div></dialog>
+<dialog id="zplEditor" class="ds-modal ax" aria-label="Importar ZPL"><h2>Importar ZPL</h2>
+<p>Crie um rascunho editável a partir de uma etiqueta simples. Fontes e códigos são aproximados. Use apenas dados fictícios.</p>
+<div class="row"><button id="zplBrowse">Escolher arquivo</button><button id="zplExample">Usar exemplo</button></div>
+<input type="file" id="zplFile" accept=".txt,.zpl,.prn" hidden>
+<div class="ax-zpl"><div><label>Código ZPL<textarea spellcheck="false" rows="9" id="zplInput" placeholder="^XA … ^XZ"></textarea></label>
+<div class="ax-three"><label>Resolução<select id="zplDpi"><option value="203">203 DPI</option><option value="300">300 DPI</option></select></label>
+<label>Largura (mm)<input id="zplWidth" type="number" value="102" min="20" max="110"></label>
+<label>Altura (mm)<input id="zplHeight" type="number" value="85" min="20" max="200"></label></div></div>
+<div class="ax-proof"><canvas hidden id="zplCanvas"></canvas></div></div>
+<p>^PW e ^LL prevalecem sobre as medidas acima. Aceita ^FO, ^A0N, ^FD, ^GB, ^GC e ^BCN sem legenda. Gráficos ^GFA não contêm camadas editáveis.</p>
+<div id="zplReport" role="status"></div>
+<div class="row"><button data-dismiss>Cancelar</button><button id="zplReview">Ver prévia</button><button id="zplAccept" class="navy" disabled>Abrir no Designer</button></div>
+</dialog>
 <dialog id="dsShelf" class="ds-modal" aria-labelledby="libTitle">
 <div class="lib-head">
 <div><h2 id="libTitle">Galeria de modelos</h2><div id="libCaption"></div></div>
@@ -488,6 +538,43 @@
 <p id="dsMsg" role="status"></p>
 <div class="ds-row"><button id="dsDownload"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zm3 0v6h9V3M7 21v-8h10v8"/></svg> Baixar ZPL</button><button class="ds-main" id="dsPrint"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir teste</button></div>
 </dialog>
+<dialog id="ruleEditor" class="ds-modal ax" aria-labelledby="ruleTitle">
+<h2 id="ruleTitle">Regras e cálculos</h2>
+<div class="ax-panel">
+<label>Como preencher<select id="calcType"></select></label>
+<div class="ds-two">
+<label id="calcALabel">Primeiro campo<select id="calcA"></select></label>
+<label id="calcBLabel">Segundo campo<select id="calcB"></select></label>
+</div>
+<label id="sepLabel">Separador<input id="joinSep" maxlength="12" placeholder="Ex. - "></label>
+<label id="daysLabel">Dias a somar<input type="number" min="0" max="36500" id="addDays"></label>
+<div class="ax-three" id="seriesOpts">
+<label>Prefixo<input id="prefixSeq" maxlength="16"></label>
+<label>Início<input id="startSeq" type="number" min="1" max="999999999"></label>
+<label>Dígitos mínimos<input type="number" id="sizeSeq" min="1" max="10"></label>
+</div>
+<div id="seriesInfo"><p>Uma sequência local por modelo. Cópias da mesma série compartilham o contador. Para continuar em outro PC, use o backup completo e interrompa a emissão na origem.</p>
+<label class="ds-check"><input type="checkbox" id="restartSeq">Iniciar outra série com novo prefixo</label></div>
+<label id="maskLabel">Máscara opcional<input id="ruleMask" maxlength="48" placeholder="Ex. AA-####"><small>Use # para número, A para letra e * para letra ou número. Deixe vazio para texto livre.</small></label>
+<p id="calcTip"></p>
+</div>
+<div class="ax-panel">
+<label>Aplicar condição<select id="ruleIf"><option value="">Sempre visível, sem condição</option></select></label>
+<div id="ruleWhen">
+<div class="ds-two"><label>Quando o valor<select id="ruleOp"><option value="eq">É igual a</option><option value="ne">É diferente de</option><option value="filled">Está preenchido</option><option value="empty">Está vazio</option><option value="gt">É maior que</option><option value="lt">É menor que</option></select></label>
+<label id="condLabel">Valor para comparar<input id="ruleValue" maxlength="100" list="ruleChoices"><datalist id="ruleChoices"></datalist></label></div>
+<label class="ds-check"><input id="onlyWhen" type="checkbox">Mostrar somente nessa condição</label>
+<label class="ds-check"><input id="mustWhen" type="checkbox">Exigir preenchimento nessa condição</label>
+<label class="ds-check"><input id="markWhen" type="checkbox">Destacar no formulário e inverter o texto na etiqueta</label>
+<p>Obrigatórios fixos e campos usados em códigos continuam exigidos quando visíveis. Para exigir só nesta condição, escolha Opcional no formulário.</p>
+</div></div>
+<div role="alert" id="ruleMsg"></div><div class="row"><button id="dropRule">Limpar regras</button><button data-dismiss>Cancelar</button><button class="navy" id="applyRule">Aplicar ao campo</button></div>
+</dialog>
+<dialog id="listsEditor" class="ds-modal ax" aria-label="Usar lista salva"><h2>Usar lista salva</h2>
+<p>Copie as opções de outro campo deste formulário ou dos modelos salvos. Cada lista poderá ser editada separadamente.</p>
+<label>Lista de origem<select id="listSource"></select></label><p id="listValues"></p>
+<div class="row"><button data-dismiss>Cancelar</button><button class="navy" id="useList">Copiar opções</button></div></dialog>
+
 <dialog id="scEditor" class="ds-modal" aria-labelledby="scHeading">
 <div class="ds-sub"><h2 id="scHeading">Abas e campos</h2><button id="scClose" aria-label="Fechar editor">×</button></div>
 <div class="sc-top"><label>Nome do setor ou modelo<input id="scName" maxlength="60" placeholder="Ex. Almoxarifado"></label>
@@ -511,7 +598,8 @@
 <label id="scOptsBox">Opções separadas por |<input id="scOpts" placeholder="Caixa | Pacote | Unidade"></label>
 <label>Valor inicial<span id="scInit"></span></label>
 <label>Mostrar na aba<select id="scMove"></select></label>
-<p id="scTip"></p>
+<div class="sc-line" id="ruleTools"><button id="openRule">Regras e cálculos</button><button id="copyOptions" hidden>Usar lista salva</button></div>
+<div id="ruleCaption"></div><p id="scTip"></p>
 <div class="sc-line"><button id="scUp" title="Subir campo">↑</button><button id="scDown" title="Descer campo">↓</button><button id="scDrop">Excluir campo</button></div>
 </div></section>
 </div>
@@ -549,6 +637,8 @@
 <div><dt>Duplicar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>D</kbd></dd></div>
 <div><dt>Excluir</dt><dd><kbd>Delete</kbd></dd></div>
 <div><dt>Selecionar itens livres</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>A</kbd></dd></div>
+<div><dt>Agrupar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>G</kbd></dd></div>
+<div><dt>Desagrupar</dt><dd><kbd>Ctrl</kbd><span>+</span><kbd>Shift</kbd><span>+</span><kbd>G</kbd></dd></div>
 <div><dt>Desmarcar ou cancelar arraste</dt><dd><kbd>Esc</kbd></dd></div>
 </dl></section>
 <section><h3>Ajustar e salvar</h3><dl>
@@ -566,6 +656,7 @@
 </dialog>
 <dialog id="dsHelp" class="ds-modal">
 <div class="ds-sub"><h2>Seu primeiro modelo</h2><button data-dismiss aria-label="Fechar">×</button></div>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.2.pdf">Designer e campos · 4.2</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-Designer-3.9.pdf">Abrir guia ilustrado do Designer</a>
 <ol>
 <li>Em <b>Modelos</b>, clique na estrela para marcar favoritos. Em <b>Organizar</b>, escolha uma categoria ou faça uma cópia. Em <b>Exemplos</b>, abra um modelo pronto para adaptar.</li>
@@ -588,6 +679,9 @@
 </dialog>
 <script src="js/bwip.min.js"></script>
 <script src="js/media.js"></script>
+<script src="js/design-tools.js"></script>
+<script src="js/field-rules.js"></script>
+<script src="js/zpl-import.js"></script>
 <script src="js/label-engine.js"></script>
 <script src="js/library.js"></script>
 <script src="js/gallery.js"></script>

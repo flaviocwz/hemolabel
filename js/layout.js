@@ -63,6 +63,10 @@ window.LabelLayout=(()=>{
         for(const f of [0,.5,1])result[axis].push({value:el[axis]+el[size]*f,f});
       }
     }
+    for(const {axis,pos} of doc.guides||[])result[axis].push({value:pos,f:0});
+    if(doc.safe)for(const a of ['x','y']){
+      result[a].push({value:doc.safe,f:0},{value:area(doc)[axes[a]]-doc.safe,f:1});
+    }
     return result;
   }
   // Compare os pontos em pixels da tela, mantendo as medidas salvas em mm.

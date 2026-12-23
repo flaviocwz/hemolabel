@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.2 · Entrega conjunta do Designer 4.1 e dos formulários 4.2
+
+- Agrupamento, escala proporcional, menu de contexto, guias arrastáveis, margens, formatos comerciais, tabelas, nove símbolos adicionais e estilos de texto.
+- Leitura local de um subconjunto de ZPL com prévia antes de criar um rascunho. Arquivos com comandos incompatíveis são recusados.
+- Condições de visibilidade, preenchimento e destaque, máscaras, cálculos, datas, horários, validade em dias, concatenação, cópia de listas e séries locais.
+- O backup completo inclui os contadores. A restauração conserva o maior número reservado de cada série. Os desenhos importados continuam como rascunhos.
+- Formato de modelo 5 para os recursos novos. Leitura dos modelos anteriores preservada. Guia ilustrado com nove páginas, exemplo interativo e duas suítes adicionais.
+
 ## 4.0 · Estabilidade, acesso e recuperação
 
 - O Designer cria uma cópia local após uma pausa na edição. Ao reabrir, o administrador recupera o desenho como um novo rascunho.

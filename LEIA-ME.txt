@@ -1,13 +1,36 @@
-﻿HemoLabel 4.0 | Guia de instalação e uso local
+﻿HemoLabel 4.2 | Guia de instalação e uso local
 
-Abra Guia-HemoLabel-4.0.pdf para ver os botões passo a passo.
+Abra Guia-HemoLabel-4.2.pdf para conhecer o Designer e os campos do setor.
+Guia-HemoLabel-4.0.pdf explica o backup, o acesso e a impressora.
+
+Já usa a versão 4.0?
+Salve os desenhos. Em Administração > Backup, clique em Baixar backup completo.
+Guarde a pasta antiga. Extraia a 4.2 em uma nova pasta e abra INICIAR_HEMOSE.bat.
+Em Administração > Backup, use Restaurar ou migrar. Confira os padrões e a fila.
+Os modelos chegam como rascunhos. Teste na impressora antes de publicar.
+
+Novidades reunidas na 4.2
+• Administração > Setores > Exemplo com regras > Ver formulário.
+  Escolha Externo e digite um hospital. O texto continua livre. Para experimentar
+  a máscara de Lote, digite AB0123. Use dados de treinamento.
+• Designer > Formatos e guias. Use Ctrl+G para agrupar e Ctrl+Shift+G para
+  desagrupar. Use o botão direito sobre a etiqueta para abrir o menu de edição.
+  Também há tabelas, mais símbolos, estilos e ajuste de texto.
+• Importar ZPL abre formatos simples. Use o JSON para retomar um desenho.
+  Consulte docs/DESIGNER-E-REGRAS.md para a relação de comandos.
+• Numeração opcional. A confirmação de envio ou exportação ZPL reserva o número.
+  Todas as cópias usam esse número. Se a fila falhar, confira antes de repetir.
+  Limpar prepara outra etiqueta. Use uma série por instalação. Antes de migrar,
+  pare a emissão, faça o backup completo e confira o próximo número no destino.
+
+Atualização com arquivos antigos
 
 1. Guarde a pasta antiga. Salve os desenhos antes de mudar.
 2. Na 3.9, exporte a galeria em Designer > Modelos > Backup da galeria.
    Exporte os padrões em Administração > Backup > Exportar JSON e os
    responsáveis em Arquivos > Cadastro e backup de responsáveis > Exportar.
 3. Extraia o ZIP inteiro em outra pasta e abra INICIAR_HEMOSE.bat.
-4. Na 4.0, use Administração > Backup > Restaurar ou migrar. Selecione
+4. Na 4.2, use Administração > Backup > Restaurar ou migrar. Selecione
    os arquivos juntos, confira o resumo e clique em Restaurar e reabrir.
    Confira fila, resolução e setor inicial. Teste os desenhos e publique
    os modelos aprovados. Veja docs/VALIDACAO.md para a lista completa.
@@ -138,7 +161,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.0, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.2, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.
@@ -187,7 +210,7 @@ Administração
   A senha é opcional. Proteja também o acesso ao computador.
 
 Como testar
-1. Extraia a pasta HemoLabel-4.0 inteira. Mantenha a versão anterior separada.
+1. Extraia a pasta HemoLabel-4.2 inteira. Mantenha a versão anterior separada.
 2. No Windows, abra INICIAR_HEMOSE.bat ou index.html no Chrome ou Edge.
    O sistema funciona sem servidor e sem internet. A biblioteca JavaScript
    do QZ Tray 2.3.0 acompanha o pacote. O aplicativo QZ Tray precisa estar
@@ -226,7 +249,7 @@ Verificação da versão
 Em Chromium, com servidor local de teste, 24 combinações com dados fictícios
 produziram ZPL idêntico ao gerado pelo app.js fornecido. O envio ao QZ Tray
 foi simulado nos três modelos. Os cinco exemplos produziram ZPL
-idêntico ao da versão 3.9 em 20 comparações a 203 e 300 DPI.
+idêntico ao da versão 4.0 em 20 comparações a 203 e 300 DPI.
 O teste das quatro posições conferiu os pontos da imagem e a leitura dos
 códigos nas duas resoluções. A abertura direta no Windows e a impressão
 em hardware real ainda precisam de teste. O botão de impressão agora confirma

@@ -802,10 +802,14 @@ ${paiBorderExtra}${crossBorderExtra}
   }
 
   // Baixar ZPL
-  $('zpl')?.addEventListener('click', () => {
+  $('zpl')?.addEventListener('click', async () => {
     if (!validateForm()) return;
     const d = Number($('dpi')?.value ?? 203);
     const q = Number($('qty')?.value ?? 1);
+    if(pub.serial){
+      if(!confirmPrint())return;
+      try{await pub.reserve()}catch(e){setStatus(e.message,true);return}
+    }
     const zplContent = generateZPL(collectValues(), d, q);
     const blob = new Blob([zplContent], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -840,6 +844,7 @@ ${paiBorderExtra}${crossBorderExtra}
       const zpl = generateZPL(collectValues(), dpi, Number($('qty')?.value ?? 1));
       if(pub.active&&!pub.validate())return;
       const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: pub.active?.tabs?'HemoLabel - Etiqueta de setor':'HEMOSE - Etiqueta transfusional' });
+      if(pub.serial)await pub.reserve();
       setStatus('Enviando ZPL à ' + printer + '…');
       await qz.print(config, [zpl]);
       const modelLabel = pub.active ? pub.active.name : $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');

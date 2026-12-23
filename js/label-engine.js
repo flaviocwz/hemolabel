@@ -3,7 +3,7 @@
 window.LabelEngine = (() => {
   'use strict';
   const M=window.LabelMedia, margin=5;
-  const icons = {
+  const icons = {...DesignTools.symbols,
     Gota: 'M12 2 C10 6 5 10 5 15 A7 7 0 0 0 19 15 C19 10 14 6 12 2 Z M9 14 Q9 17 12 18',
     Pessoa: 'M4 21 V19 Q4 14 12 14 T20 19 V21 M16 7 A4 4 0 1 1 8 7 A4 4 0 1 1 16 7',
     Relógio: 'M22 12 A10 10 0 1 1 2 12 A10 10 0 1 1 22 12 M12 6 V12 L16 14',
@@ -12,7 +12,7 @@ window.LabelEngine = (() => {
     Telefone: 'M4 3 H8 L10 8 L8 10 Q10 14 14 16 L16 14 L21 16 V20 Q20 23 14 20 Q5 16 3 7 Q2 4 4 3Z',
     Calendário: 'M3 5 H21 V21 H3 Z M3 10 H21 M8 3 V7 M16 3 V7 M8 15 H9 M14 15 H15'
   };
-  const names={text:'Texto',field:'Campo',box:'Retângulo',circle:'Elipse',line:'Linha',icon:'Símbolo',barcode:'Code 128',qr:'QR Code',matrix:'Data Matrix',image:'Imagem'};
+  const names={table:'Tabela',text:'Texto',field:'Campo',box:'Retângulo',circle:'Elipse',line:'Linha',icon:'Símbolo',barcode:'Code 128',qr:'QR Code',matrix:'Data Matrix',image:'Imagem'};
   const demo={patient:'EXEMPLO FICTÍCIO',institution:'HOSPITAL DE TESTE',bed:'A-02',recabo:'O+',record:'000048',bag:'000123456',bagabo:'O+',pai:'Negativa',cross:'Compatível',sent:'03/03/2026',compat:'EQUIPE DE TESTE',release:'TESTE LOCAL',start:'09:00',end:'10:00'};
   const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   const round=n=>Math.round(n*10)/10;
@@ -50,7 +50,7 @@ window.LabelEngine = (() => {
     const range=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
     const str=(v,max)=>typeof v==='string' && v.length<=max && !/[\x00-\x1f]/.test(v);
     const has=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key);
-    require(doc?.format==='HemoLabel-layout'&&[1,2,3,4].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
+    require(doc?.format==='HemoLabel-layout'&&[1,2,3,4,5].includes(doc.version)&&str(doc.name,60)&&doc.name.trim());
     require(range(doc.w,20,110)&&range(doc.h,20,200)&&[203,300].includes(doc.dpi));
     require(Array.isArray(doc.items)&&doc.items.length<=120);
     const fields=M.sanitizeFields(doc.version===1?[]:doc.fields);
@@ -64,13 +64,13 @@ window.LabelEngine = (() => {
       const clean=Object.fromEntries(Object.keys(item('text',0,0,1,1)).map(k=>[k,el[k]]));
       if(M.isCode(el)){require(typeof el.fixed==='boolean');clean.fixed=el.fixed}
       if(el.type==='image'){require(++images<=12);clean.image=M.validateBitmap(el.image)}
-      return clean;
+      DesignTools.item(el,clean);return clean;
     });
     const model={...empty(),fields,name:doc.name,w:doc.w,h:doc.h,dpi:doc.dpi,items:list};
     // A versão 4 impede que editores antigos importem uma etiqueta e ignorem o giro.
-    if(doc.version===4)require([90,180,270].includes(doc.printRotation));
+    if(doc.version===4||doc.version===5&&has(doc,"printRotation"))require([90,180,270].includes(doc.printRotation));
     else require(!has(doc,'printRotation'));
-    if(doc.version===3||(doc.version===4&&has(doc,'tabs'))){
+    if(doc.version===3||(doc.version>=4&&has(doc,'tabs'))){
       require(Array.isArray(doc.tabs)&&doc.tabs.length>0&&doc.tabs.length<=30);
       const remaining=new Set(fields.map(f=>f.id)),titles=new Set();
       model.version=3;
@@ -83,7 +83,8 @@ window.LabelEngine = (() => {
       });
       require(!remaining.size&&list.every(el=>!M.binding(el)||fields.some(f=>f.id===el.field)));
     }else require(!Object.hasOwn(doc,'tabs')&&fields.every(f=>!['number','time'].includes(f.type)&&!(f.type==='date'&&f.initial)));
-    if(doc.version===4)setRotation(model,doc.printRotation);
+    if(doc.printRotation)setRotation(model,doc.printRotation);
+    DesignTools.parse(doc,model);
     return model;
   }
   function setRotation(doc,angle){
@@ -95,6 +96,7 @@ window.LabelEngine = (() => {
       doc.version=doc.tabs?3:2;
       delete doc.printRotation;
     }
+    DesignTools.upgrade(doc);
   }
   function output(doc){
     const angle=doc.printRotation??0;
@@ -123,6 +125,7 @@ window.LabelEngine = (() => {
         c.translate((w-a)/2-Math.round((w-a)/2),(h-b)/2-Math.round((h-b)/2));
         warning=M.drawCode(c,el.type,content,a,b);break;
       case 'image':M.drawImage(c,el.image,a,b);break;
+      case 'table':warning=DesignTools.table(c,el,a,b,t);break;
       case 'box':
         if(el.fill||2*t>=Math.min(a,b))c.fillRect(0,0,a,b);
         else c.strokeRect(t/2,t/2,a-t,b-t);
@@ -140,6 +143,9 @@ window.LabelEngine = (() => {
         break;
       }
       default:{
+        if(el.fit||el.font||el.wrap||el.italic||el.underline){
+          warning=DesignTools.text(c,el,content,a,b,px,dpi);break;
+        }
         const size=px(el.size,dpi);
         c.font=(el.bold?'bold ':'')+size+'px Arial, sans-serif';
         c.textAlign=el.align;c.textBaseline='alphabetic';
@@ -160,9 +166,16 @@ window.LabelEngine = (() => {
     c.fillStyle='white';c.fillRect(0,0,canvas.width,canvas.height);
     const issues=[];
     doc.items.forEach((el,i)=>{
-      const msg=draw(c,el,dpi,value(el,data));
+      const state=data[FieldRules.meta]?.[el.caption||(M.binding(el)?el.field:'')];
+      if(state?.hidden)return;
+      const content=value(el,data);
+      if(state?.highlight&&content&&el.type==='field'){
+        const [x,y,w,h]=dims(el,dpi);c.fillStyle='black';c.fillRect(x,y,w,h);
+      }
+      const msg=draw(c,state?.highlight&&el.type==='field'?{...el,white:true,bold:true}:el,dpi,content);
       if(msg)issues.push({i,msg});
       if(M.isCode(el)&&doc.items.some((o,j)=>{
+        if(data[FieldRules.meta]?.[o.caption||(M.binding(o)?o.field:'')]?.hidden)return false;
         if(i===j||o.x>=el.x+el.w||el.x>=o.x+o.w||o.y>=el.y+el.h||el.y>=o.y+o.h)return false;
         if(o.type==='box'&&!o.fill&&el.x>=o.x+o.stroke&&el.y>=o.y+o.stroke&&
           el.x+el.w<=o.x+o.w-o.stroke&&el.y+el.h<=o.y+o.h-o.stroke)return false;

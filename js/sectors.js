@@ -31,7 +31,7 @@ window.SectorForms=(()=>{
     const items=[a('box',3,3,96,9,{fill:true}),a('text',5,4,92,7,{text:model.name,white:true,size:size(model.name,92,3.8)})];
     rows.forEach((f,i)=>{
       const y=14+i*gap;
-      items.push(a('text',4,y,39,gap-1,{text:f.title,size:size(f.title,39,2.7)}),
+      items.push(a('text',4,y,39,gap-1,{text:f.title,size:size(f.title,39,2.7),...(model.rules?.[f.id]?.when?.show?{caption:f.id}:{})}),
         a('field',44,y,54,gap-1,{field:f.id,size:3.4,bold:false}));
     });
     return {items,w:102,h:Math.max(40,20+gap*rows.length)};
@@ -68,6 +68,20 @@ window.SectorForms=(()=>{
           }
           return {title:section.querySelector('legend').textContent.trim().slice(0,36),ids};
         });
+      }else if(!doc&&example==='smart'){
+        model.name='Controle de materiais';
+        const all=[newField('Destino','list',true,'Interno',['Interno','Externo']),
+          newField('Hospital'),newField('Lote','text',true),newField('Entrada','date'),
+          newField('Revisar em','date'),newField('Horário','time'),newField('Série'),newField('Referência')];
+        const [target,hospital,lot,date,review,time,serial,summary]=all.map(f=>f.id);
+        model.fields=all;
+        model.tabs=[{title:'Destino e lote',ids:[target,hospital,lot]},{title:'Conferência',ids:[date,review,time,serial,summary]}];
+        model.rules={
+          [hospital]:{when:{source:target,op:'eq',value:'Externo',show:true,must:true,mark:true}},
+          [lot]:{mask:'AA-####'},[date]:{calc:'today'},[review]:{calc:'expiry',a:date,days:7},
+          [time]:{calc:'now'},[serial]:{calc:'serial',series:DesignTools.id(),start:1,prefix:'MAT-',width:4},
+          [summary]:{calc:'join',a:lot,b:serial,sep:' / '}
+        };
       }else if(!doc&&example){
         model.name='Almoxarifado';
         model.fields=[newField('Produto','text',true),newField('Lote','text',true),newField('Quantidade','number',true,'1'),
@@ -80,7 +94,9 @@ window.SectorForms=(()=>{
       $('scAuto').checked=auto;$('scAutoBox').hidden=!doc;
       $('scApply').textContent=inside?'Aplicar no desenho':'Salvar e abrir Designer';
       $('scInfo').hidden=false;
-      $('scInfo').textContent=example==='original'?
+      $('scInfo').textContent=example==='smart'?
+        'Exemplo fictício. Em Ver formulário, escolha Externo e digite AB0123 em Lote. Revise o prazo de exemplo e o prefixo da série antes de usar.':
+        example==='original'?
         'Cópia independente dos 14 campos, sem dados preenchidos nem regras clínicas. Responsável será texto livre. Confira os nomes e os tipos.':
         !doc?'O Designer criará uma etiqueta inicial com todos os campos. Você poderá ajustar o desenho antes de publicar.':
         (inside?'As alterações entram no desenho. Salve o modelo para guardá-las.':'Mudar o nome cria outro rascunho.')+
@@ -93,7 +109,7 @@ window.SectorForms=(()=>{
     }
     ui.oncancel=e=>{e.preventDefault();close()};
     $('scClose').onclick=close;
-    const caption=f=>types[f.type]+' · '+(f.required||coded(f.id)&&!$('scAuto').checked?'Obrigatório':'Opcional');
+    const caption=f=>types[f.type]+' · '+(model.rules?.[f.id]?.calc?'Automático':model.rules?.[f.id]?.when?'Condicional':f.required||coded(f.id)&&!$('scAuto').checked?'Obrigatório':'Opcional');
     function lists(){
       $('scTabs').replaceChildren(...model.tabs.map((g,i)=>{
         const b=button((i+1)+'   '+(g.title||'Sem nome'),()=>{tab=i;sel=g.ids[0];draw()});
@@ -124,6 +140,8 @@ window.SectorForms=(()=>{
       el.oninput=el.onchange=()=>{f.initial=el.value};
       $('scInit').replaceChildren(el);
     }
+    $('openRule').onclick=()=>FieldRules.configure(model,current(),draw);
+    $('copyOptions').onclick=()=>{try{FieldRules.copyList(model,current(),draw)}catch{warn('Confira os modelos salvos.')}};
     function draw(){
       warn('');lists();
       $('scTabName').value=group().title;
@@ -132,10 +150,13 @@ window.SectorForms=(()=>{
       const f=current();
       $('scEmpty').hidden=!!f;$('scProps').hidden=!f;
       if(!f)return;
+      const rule=model.rules?.[f.id];
+      $('copyOptions').hidden=f.type!=='list';$('ruleCaption').textContent=FieldRules.caption(rule);
+      $('scInit').parentElement.hidden=!!rule?.calc;
       $('scTitle').value=f.title;$('scType').value=f.type;
       const code=coded(sel)&&!$('scAuto').checked;
       $('scMode').value=f.required||code?'required':'optional';$('scMode').disabled=code;
-      $('scTip').textContent=code?'Este campo alimenta um código e exige um valor.':
+      $('scTip').textContent=rule?.calc?'Calculado pelo sistema ao preencher a etiqueta.':code?'Este campo alimenta um código e exige um valor.':
         f.type==='text'?'Aceita digitação livre e mantém zeros à esquerda.':'O operador pode alterar o valor inicial.';
       $('scOptsBox').hidden=f.type!=='list';$('scOpts').value=f.options.join(' | ');initial(f);
       $('scUp').disabled=group().ids[0]===sel;$('scDown').disabled=group().ids.at(-1)===sel;
@@ -144,7 +165,18 @@ window.SectorForms=(()=>{
     $('scTabName').oninput=e=>{group().title=e.target.value;lists()};
     $('scTitle').oninput=e=>{current().title=e.target.value;lists()};
     $('scAuto').onchange=draw;
-    $('scType').onchange=e=>{Object.assign(current(),{type:e.target.value,initial:'',options:[]});draw()};
+    function removeRule(){
+      if(!model.rules)return;
+      delete model.rules[sel];
+      if(!Object.keys(model.rules).length)delete model.rules;
+    }
+    function referenced(){
+      return Object.values(model.rules||{}).some(r=>r.a===sel||r.b===sel||r.when?.source===sel);
+    }
+    $('scType').onchange=e=>{
+      if(referenced()){e.target.value=current().type;return warn('Este campo é usado em outra regra. Ajuste a regra antes de mudar o tipo.')}
+      if(model.rules?.[sel]&&!confirm('A troca de tipo remove as regras deste campo. Continuar?')){e.target.value=current().type;return}
+      removeRule();Object.assign(current(),{type:e.target.value,initial:'',options:[]});draw()};
     $('scMode').onchange=e=>{current().required=e.target.value==='required';lists()};
     $('scOpts').oninput=e=>{
       const f=current();f.options=[...new Set(e.target.value.split('|').map(s=>s.trim()).filter(Boolean))];initial(f);
@@ -160,7 +192,9 @@ window.SectorForms=(()=>{
       const f=newField();model.fields.push(f);group().ids.push(sel=f.id);draw();$('scTitle').focus();
     };
     $('scDrop').onclick=()=>{
+      if(referenced())return warn('Este campo está em outra regra. Altere a origem antes de excluir.');
       if(!confirm('Excluir este campo do formulário?'))return;
+      removeRule();
       model.fields=model.fields.filter(f=>f.id!==sel);
       group().ids=group().ids.filter(id=>id!==sel);sel=group().ids[0];draw();
     };
@@ -192,14 +226,19 @@ window.SectorForms=(()=>{
         if(f.type==='list'&&!f.options.length)throw Error('Defina as opções de “'+f.title+'”.');
       }
       next.fields=M.sanitizeFields(next.fields);
-      if($('scAuto').checked)Object.assign(next,autoLayout(next));
+      if($('scAuto').checked){
+        Object.assign(next,autoLayout(next));
+        if(next.guides?.some(g=>g.pos>=(g.axis==='x'?next.w:next.h-E.margin)))delete next.guides;
+        if(next.safe*2>=Math.min(next.w,next.h-E.margin))delete next.safe;
+      }
       else for(const el of next.items){
         if(el.field.startsWith('extra_')&&!next.fields.some(f=>f.id===el.field)){
           if(M.binding(el))throw Error('Um campo excluído ainda está no desenho. Remova o vínculo no Designer ou gere um novo desenho.');
           el.field='patient';
         }
       }
-      return E.parse(JSON.stringify(next));
+      for(const el of next.items)if(el.caption&&!next.rules?.[el.caption]?.when?.show)delete el.caption;
+      return E.parse(JSON.stringify(DesignTools.upgrade(next)));
     }
     $('scSee').onclick=()=>{
       warn('');
@@ -208,9 +247,15 @@ window.SectorForms=(()=>{
         const m=checked();
         const inputs=m.fields.map(f=>{
           const box=document.createElement('div');box.className='field';
-          const label=document.createElement('label');label.textContent=f.title+(f.required||!$('scAuto').checked&&coded(f.id)?' *':'');
+          const label=document.createElement('label');label.textContent=f.title+(!m.rules&&(f.required||!$('scAuto').checked&&coded(f.id))?' *':'');
           label.append(input(f,app.date));box.append(label);return box;
         });
+        if(m.rules){
+          const controls=Object.fromEntries(m.fields.map((f,i)=>[f.id,inputs[i].querySelector('input,select')]));
+          const clock=new Date();
+          const update=()=>FieldRules.refresh(m,controls,clock,'');
+          Object.values(controls).forEach(el=>el.oninput=el.onchange=update);update();
+        }
         const tabs=m.tabs.map((g,i)=>button(g.title,()=>{
           tabs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
           $('scPreviewFields').replaceChildren(...g.ids.map(id=>inputs[m.fields.findIndex(f=>f.id===id)]));

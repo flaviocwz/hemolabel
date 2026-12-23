@@ -7,7 +7,7 @@ window.HemoWorkspace=(()=>{
   const preferences=prefix+'preferences.v1', theme=prefix+'theme.v1', simple=prefix+'operator.v1';
   const archive=prefix+'interrupted.v1';
   const names='hemose_compat_responsaveis_v1', journal=prefix+'restore.v1', limit=15;
-  const allowed=[historyKey,archive,drafts,preferences,theme,simple,names];
+  const allowed=[FieldRules.storage,historyKey,archive,drafts,preferences,theme,simple,names];
   const get=k=>localStorage.getItem(k);
   const put=(k,v)=>{
     if(v===null)localStorage.removeItem(k);
@@ -177,7 +177,7 @@ window.HemoWorkspace=(()=>{
   const format='HemoLabel-workspace';
   function backup(app){
     ensure(ready()&&app.inSync(),'Reabra o sistema e confira os padrões antes do backup.');
-    const data={format,version:1,exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
+    const data={format,version:1,counters:FieldRules.counters(),exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
       names:people(array(get(names))),drafts:library(),published:app.live(),history:recent(),
       interrupted:[...archived(),...autos().map(record)],theme:document.documentElement.dataset.theme,operator:get(simple)==='1'};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -224,6 +224,14 @@ window.HemoWorkspace=(()=>{
       lines.push('Adicionar '+result.added.length+' rascunho(s). '+result.renamed+' renomeado(s) e '+result.skipped+' repetido(s) ignorado(s).');
     }
     if(full){
+      if(full.counters!==undefined){
+        const here=FieldRules.counters(),incoming=FieldRules.counters(full.counters);
+        for(const [id,n] of Object.entries(incoming))here[id]=Math.max(here[id]||0,n);
+        if(Object.keys(incoming).length){
+          changes[FieldRules.storage]=JSON.stringify(here);
+          lines.push('Manter o maior número reservado de cada série. Continue a emissão em apenas um PC.');
+        }
+      }
       changes[theme]=full.theme;changes[simple]=full.operator?'1':'0';
       const current=recent(),imports=archived(),incoming=[];
       const seen=new Set([...current,...imports,...autos().map(record)].map(r=>JSON.stringify(r)));

@@ -1,8 +1,18 @@
-# HemoLabel 4.0
+# HemoLabel 4.2
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
 [Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia rápido 4.0](Guia-HemoLabel-4.0.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+
+## Comece pela versão 4.2
+
+Esta entrega reúne as atualizações 4.1 e 4.2 no mesmo pacote. Para atualizar a partir da 4.0, faça **Administração → Backup → Baixar backup completo**. Guarde a pasta antiga, extraia o ZIP em outra pasta e escolha **Restaurar ou migrar** na nova versão. Confira impressora, DPI e modelos antes de publicar.
+
+1. Para conhecer as regras, abra **Administração → Setores → Exemplo com regras → Ver formulário**. Escolha **Externo** e teste o campo Hospital com texto livre. Digite AB0123 em Lote e confira os resultados em Conferência.
+2. Para desenhar, abra **Administração → Padrões → Designer de etiquetas**. Experimente **Formatos e guias**, a ferramenta **Tabela** e **Importar ZPL → Usar exemplo**.
+3. Para emitir números sequenciais, use uma série por instalação. A confirmação de envio ou exportação ZPL reserva o número mesmo se o envio falhar. Use **Limpar** para avançar. Ao mudar de PC, use o backup completo e verifique o próximo número antes de liberar a emissão.
+
+[Guia ilustrado da 4.2](Guia-HemoLabel-4.2.pdf) · [Recursos, numeração e comandos ZPL compatíveis](docs/DESIGNER-E-REGRAS.md)
 
 ## Guias
 
@@ -11,7 +21,7 @@ Editor e visualizador local de etiquetas em português, com geração de ZPL e i
 - [Consulta rápida do formulário](Consulta-rapida-HemoLabel-2.3.pdf) · 1 página
 - [Instalação, impressora, atualização e backup](LEIA-ME.txt)
 
-## Novidades da 4.0
+## Administração e recuperação
 
 | Quero | Onde encontrar |
 | --- | --- |
@@ -24,7 +34,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.0, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.2, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -91,6 +101,8 @@ Para levar itens a outro modelo, copie a seleção, salve o desenho atual e abra
 
 As cópias de elementos ficam na memória da aba até fechar o Designer. Elas contêm o desenho e as definições dos campos usados, inclusive textos fixos e valores iniciais. Os preenchimentos do operador ficam de fora. A cópia de elementos não usa a área de transferência do Windows. Para trazer texto de outro programa, cole em uma caixa de texto. Para trazer uma figura, use **Imagem**.
 
+**Ctrl+G** agrupa e **Ctrl+Shift+G** desagrupa. Clique com o botão direito no desenho para abrir o menu de edição. Use a escala percentual para redimensionar vários objetos ou marque **Manter proporção** em um item.
+
 ## Alinhar e distribuir
 
 Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha os três. Abra **Alinhar e distribuir** à direita. Clique em **Esquerda** e depois em **Vertical** em **Espaços iguais**. Os campos das pontas mantêm a altura e o do meio passa a ter o mesmo espaço acima e abaixo.
@@ -108,12 +120,12 @@ Para pôr três campos em coluna, clique em **Vários** em **Camadas** e escolha
 - Em **Organizar**, escolha ou digite uma categoria, crie uma cópia com outro nome ou retire a publicação. Para excluir um desenho publicado, retire-o do formulário primeiro.
 - O selo **Rascunho alterado** indica que o desenho salvo difere do modelo em uso. A galeria do operador mostra apenas a versão publicada. Alterar a categoria ou marcar um favorito não muda a etiqueta impressa.
 - Use **Backup da galeria** depois de salvar as alterações. O arquivo JSON contém todos os rascunhos, categorias e favoritos e inclui uma cópia da versão publicada quando ela difere do rascunho. As configurações, a fila, o cadastro de responsáveis e o preenchimento do formulário ficam fora desse arquivo.
-- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9 ou 4.0. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
+- Em **Restaurar galeria**, escolha um backup ou vários arquivos individuais 3.1, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0 ou 4.2. Revise a lista e clique em **Adicionar à galeria**. Desenhos com o mesmo nome e conteúdo são ignorados, mantendo as categorias e favoritos locais. Se o conteúdo for diferente, a cópia recebe um número no nome. Versões publicadas diferentes do rascunho recebem a indicação **em uso na origem**. A restauração adiciona rascunhos e preserva as publicações locais.
 - A seleção de arquivos aceita até 24 MB no total. O espaço disponível no navegador pode ser menor. Se a gravação falhar, guarde os arquivos exportados e confira o espaço disponível.
 
 ## Ferramentas e limites
 
-- Textos, retângulos, elipses, linhas e sete símbolos, com rotação em passos de 90°, ordem, bloqueio, duplicação e histórico. O desenho e a amostra reservam uma faixa de teste nos 5 mm inferiores do desenho. A faixa gira junto com a etiqueta e fica em branco na versão publicada.
+- Textos, retângulos, elipses, linhas, tabelas e 16 símbolos, com rotação em passos de 90°, ordem, bloqueio, duplicação e histórico. O desenho e a amostra reservam uma faixa de teste nos 5 mm inferiores do desenho. A faixa gira junto com a etiqueta e fica em branco na versão publicada.
 - Além dos 14 campos originais, cada modelo pode ter até 30 campos de texto livre, data ou lista, com preenchimento obrigatório ou opcional. Texto e lista aceitam valores iniciais. Os campos usados em códigos sempre exigem valor.
 - Code 128 usa caracteres ASCII imprimíveis. QR Code e Data Matrix aceitam acentos em UTF-8. Cada código suporta até 160 caracteres, conforme o tamanho disponível. Deixe espaço livre. Teste no leitor correto, inclusive entradas longas e zeros à esquerda. Os códigos são genéricos. O sistema não verifica conformidade com regras de identificação como ISBT 128 ou GS1.
 - PNG, JPEG, WebP e SVG simples de até 4 MB. O editor converte as imagens para preto e branco e as incorpora ao modelo. No máximo 12 imagens e 120 elementos por desenho. Use o botão de códigos para valores variáveis.
@@ -125,7 +137,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.0, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.2, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 
@@ -141,7 +153,7 @@ O [NIIMBlue](https://github.com/MultiMote/niimblue/blob/main/src/components/dial
 
 ## Desenvolvimento
 
-Use a linha `main` para a versão distribuída e `develop` para desenvolvimento. O pacote de uso diário inclui os recursos locais. O repositório também traz ferramentas e oito suítes de teste. Consulte [testes e dependências](tests/README.md).
+Use a linha `main` para a versão distribuída e `develop` para desenvolvimento. O pacote de uso diário inclui os recursos locais. O repositório também traz ferramentas e dez suítes de teste. Consulte [testes e dependências](tests/README.md).
 
 Para regerar a biblioteca de códigos com Node.js, entre na pasta `tools`, execute `npm install` e depois `npm run build`. O pacote do aplicativo já inclui a biblioteca pronta.
 

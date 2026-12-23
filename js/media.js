@@ -103,7 +103,7 @@ window.LabelMedia = (() => {
   }
   const sample=f=>f.type==='date'?'03/03/2026':f.initial||(f.type==='list'?f.options[0]:f.type==='number'?'12':f.type==='time'?'09:30':'TESTE');
   function demoData(doc){
-    return {...LabelEngine.demo,...Object.fromEntries(doc.fields.map(f=>[f.id,sample(f)]))};
+    return FieldRules.sample(doc,{...LabelEngine.demo,...Object.fromEntries(doc.fields.map(f=>[f.id,sample(f)]))});
   }
   return {isCode,binding,drawCode,loadImage,validateBitmap,drawImage,sanitizeFields,demoData};
 })();

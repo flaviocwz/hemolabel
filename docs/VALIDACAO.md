@@ -26,6 +26,13 @@ Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de tes
 
 Se a fila aceitar o comando sem soltar a etiqueta, confira o Windows e a impressora antes de repetir. Pode haver trabalhos aguardando impressão.
 
+## Modelos 4.2
+
+- [ ] Testar campos visíveis e ocultos nos dois estados de cada condição, máscaras, cálculos, data, hora e prazos aprovados.
+- [ ] Conferir os textos longos, as quebras, células, guias, dimensões e a leitura dos códigos após mudança de escala.
+- [ ] Para numeração, conferir o prefixo e o próximo número. Uma série deve ter um único PC de emissão. Usar o backup completo para migrar, com a emissão parada na origem.
+- [ ] Testar reimpressão e mudança de etiqueta em uma série exclusiva de treinamento. Consultar [regras e numeração](DESIGNER-E-REGRAS.md).
+
 ## Se algo der errado
 
 - **Edição interrompida**. Abra **Administração → Backup → Histórico e recuperação**, clique em **Recuperar** e procure a cópia em **Designer → Modelos**. A publicação precisa de aprovação separada.

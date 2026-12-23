@@ -78,7 +78,27 @@ window.setupPublished = function setupPublished(app){
     $('dpi').disabled=!!active;
     if(active)$('dpi').value=active.dpi;
   }
-  let tabIndex=0;
+  let tabIndex=0,clock,numbering,seriesError='',computed;
+  function updateRules(){
+    if(!active?.rules)return;
+    const controls=Object.fromEntries(extras.map(f=>[f.id,$(f.id)]));
+    computed=FieldRules.refresh(active,controls,clock,numbering?.value);
+    showTab(tabIndex);
+  }
+  function serialNote(){
+    const note=$('sequenceNote');
+    note.hidden=!numbering&&!seriesError;
+    note.textContent=seriesError||(!numbering?'':(numbering.reserved?'Número reservado · ':'Próximo número · ')+numbering.value+
+      (numbering.reserved?' · Repetir envia a mesma etiqueta. Use Limpar para avançar.':' · As cópias usam o mesmo número.'));
+  }
+  async function reserve(){
+    if(!numbering)return;
+    const model=active,session=numbering,content=JSON.stringify(extraValues());
+    const payload=JSON.stringify([model.name,content]);
+    await session.reserve(payload,()=>model===active&&session===numbering&&JSON.stringify(extraValues())===content&&
+      app.inSync()&&same(active,find(list(),active.name)));
+    serialNote();
+  }
   function showTab(i){
     if(!active?.tabs)return;
     tabIndex=i;
@@ -86,7 +106,7 @@ window.setupPublished = function setupPublished(app){
     Array.from($('opTabs').children).forEach((btn,j)=>btn.setAttribute('aria-pressed',j===i));
     $('opBack').disabled=i===0;$('opNext').disabled=i===active.tabs.length-1;
     $('opProgress').textContent='Aba '+(i+1)+' de '+active.tabs.length;
-    for(const f of extras)$(f.id).closest('.field').hidden=!tab.ids.includes(f.id);
+    for(const f of extras)$(f.id).closest('.field').hidden=$(f.id).disabled||!tab.ids.includes(f.id);
   }
   function tabControls(){
     const tabs=active?.tabs||[],steps=$('opSteps'),bar=$('opTabs');
@@ -101,10 +121,12 @@ window.setupPublished = function setupPublished(app){
     showTab(0);
   }
   function validateTabs(){
+    updateRules();
     for(const [i,g] of active.tabs.entries()){
       for(const id of g.ids){
         const el=$(id);
-        if(!el.validity.valid||el.required&&!el.value.trim()){
+        if(el.disabled)continue;
+        if(computed?.[FieldRules.meta][id]?.error||!el.validity.valid||el.required&&!el.value.trim()){
           showTab(i);el.focus();el.reportValidity();
           app.error('Confira “'+extras.find(f=>f.id===id).title+'” na aba “'+g.title+'”.');return false;
         }
@@ -115,7 +137,9 @@ window.setupPublished = function setupPublished(app){
   function select(model){
     if(!active&&model)previousDpi=$('dpi').value;
     if(active&&!model)$('dpi').value=previousDpi;
-    active=model;
+    active=model;computed=null;clock=new Date();seriesError='';numbering=null;
+    try{numbering=FieldRules.serialFor(active)}catch(e){seriesError=e.message||'Confira a série local.'}
+    serialNote();
     used=active?bindings(active):new Set();
     extras=active?active.fields.filter(f=>used.has(f.id)):[];
     if(active?.tabs)extras=active.tabs.flatMap(tab=>tab.ids.map(id=>model.fields.find(f=>f.id===id)));
@@ -138,7 +162,9 @@ window.setupPublished = function setupPublished(app){
       ctrl.oninput=ctrl.onchange=app.refresh;
       box.append(label,ctrl);$('extraFields').append(box);
     }
-    tabControls();visible();sync(false);
+    tabControls();updateRules();
+    for(const f of extras)$(f.id).dataset.initial=$(f.id).value;
+    visible();sync(false);
   }
   function extraValues(formatted=true){
     return Object.fromEntries(extras.map(f=>{
@@ -149,13 +175,17 @@ window.setupPublished = function setupPublished(app){
   function values(){
     const data=app.collect();
     data.sent=app.dateBR(data.sent);
-    return {...data,...extraValues()};
+    return {...data,...(computed||extraValues())};
   }
   function render(){
+    updateRules();
     let warning='';
     const issues=E.render(canvas,active,values(),false);
     try{
       check(active);
+      if(seriesError)throw Error(seriesError);
+      const failure=computed&&Object.values(computed[FieldRules.meta]).find(s=>s.error);
+      if(failure)throw Error(failure.error);
       if(!same(active,find(list(),active.name)))throw Error(stale);
       const hard=issues.find(issue=>issue.msg!=='vazio');
       if(hard){
@@ -171,7 +201,7 @@ window.setupPublished = function setupPublished(app){
     return warning;
   }
   function validate(){
-    const missing=extras.find(f=>f.required&&!$(f.id).value.trim());
+    const missing=extras.find(f=>!$(f.id).disabled&&$(f.id).required&&!$(f.id).value.trim());
     if(missing){$(missing.id).focus();app.error('Preencha “'+missing.title+'”.');return false}
     const problem=render();
     if(problem){app.error(problem);return false}
@@ -179,9 +209,10 @@ window.setupPublished = function setupPublished(app){
   }
   function confirmPrint(){
     const data=values(),fields=app.prefs().fields;
-    const lines=Array.from(active.tabs?extras.map(f=>f.id):used,id=>(fields[id]||extras.find(f=>f.id===id)).title+' · '+(data[id]||'—'));
+    const lines=Array.from(active.tabs?extras.filter(f=>!$(f.id).disabled).map(f=>f.id):used,id=>(fields[id]||extras.find(f=>f.id===id)).title+' · '+(data[id]||'—'));
     const out=E.output(active);
     return confirm(['Conferir impressão de “'+active.name+'”',...lines,
+      ...(numbering?[numbering.reserved?'REIMPRESSÃO do número '+numbering.value+'. Confira a fila antes de repetir.':'Reservar '+numbering.value+' para todas as cópias, inclusive em caso de falha no envio.']:[]),
       'Saída · '+out.mm+' · '+out.turn,...(out.warning?[out.warning]:[]),
       'Fila · '+$('printerName').value+' · '+active.dpi+' DPI','Cópias · '+$('qty').value,
       'Conferiu os campos, os códigos e a etiqueta selecionada?'].join('\n'));
@@ -200,7 +231,7 @@ window.setupPublished = function setupPublished(app){
       if(!same(active,model))app.change(model);
       return same(active,model);
     },
-    extraValues,validateTabs,confirmPrint,zpl:q=>E.zpl(canvas,q),
+    extraValues,validateTabs,confirmPrint,reserve,get serial(){return !!numbering},zpl:q=>E.zpl(canvas,q),
     filled:()=>extras.some(f=>$(f.id).value!==$(f.id).dataset.initial),
     restore:data=>extras.forEach(f=>$(f.id).value=data[f.id]||'')};
 };
