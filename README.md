@@ -1,13 +1,14 @@
 # HemoLabel · Pacotes de distribuição
 
-[HemoLabel 4.2 para Windows](https://github.com/flaviocwz/hemolabel/raw/refs/heads/releases/HemoLabel-4.2.zip) · [Guia ilustrado](Guia-HemoLabel-4.2.pdf) · [Código da versão](https://github.com/flaviocwz/hemolabel/tree/b4e40e7f37244543feeb05d59e61390d00bdf146)
+[HemoLabel 4.3 para Windows](https://github.com/flaviocwz/hemolabel/raw/refs/heads/releases/HemoLabel-4.3.zip) · [Guia ilustrado](Guia-HemoLabel-4.3.pdf) · [Código da versão](https://github.com/flaviocwz/hemolabel/tree/d946f08c8354558b07d5dc28f658098becd95443)
 
-A 4.2 reúne as atualizações do Designer 4.1 e os formulários inteligentes 4.2. Faça o backup completo na instalação anterior. Extraia o ZIP em uma nova pasta. Confira os modelos e a impressora antes de publicar.
+A versão 4.3 inclui perfis de impressora, testes de posição, planilhas locais e retomada de lotes com contagem física. Faça um backup completo antes de atualizar. Extraia o ZIP em uma nova pasta e abra **INICIAR_HEMOSE.bat**. Confira as medidas e a leitura dos códigos com dados de teste antes de usar no setor.
 
-SHA-256 de HemoLabel-4.2.zip
+SHA-256 de HemoLabel-4.3.zip
 
-`c22d7ac5bd09f96db86bfffe79800ebc0a1c3260f73e5d7f3fbd8ca43749e069`
+`0f6d0230ef59f8b7960688897eae7cbe15bc3497277ea22f07ac467640fc5e51`
 
-## Versão anterior
+## Versões anteriores
 
+[HemoLabel 4.2](https://github.com/flaviocwz/hemolabel/releases/tag/v4.2) · [Guia 4.2](Guia-HemoLabel-4.2.pdf)  
 [HemoLabel 4.0](https://github.com/flaviocwz/hemolabel/releases/tag/v4.0) · [Guia 4.0](Guia-HemoLabel-4.0.pdf)
