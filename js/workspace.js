@@ -7,7 +7,7 @@ window.HemoWorkspace=(()=>{
   const preferences=prefix+'preferences.v1', theme=prefix+'theme.v1', simple=prefix+'operator.v1';
   const archive=prefix+'interrupted.v1';
   const names='hemose_compat_responsaveis_v1', journal=prefix+'restore.v1', limit=15;
-  const allowed=[FieldRules.storage,historyKey,archive,drafts,preferences,theme,simple,names];
+  const allowed=[Press.key,Press.links,FieldRules.storage,historyKey,archive,drafts,preferences,theme,simple,names];
   const get=k=>localStorage.getItem(k);
   const put=(k,v)=>{
     if(v===null)localStorage.removeItem(k);
@@ -177,7 +177,7 @@ window.HemoWorkspace=(()=>{
   const format='HemoLabel-workspace';
   function backup(app){
     ensure(ready()&&app.inSync(),'Reabra o sistema e confira os padrões antes do backup.');
-    const data={format,version:1,counters:FieldRules.counters(),exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
+    const data={format,version:1,profiles:Press.read(),links:Press.getLinks(),counters:FieldRules.counters(),exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
       names:people(array(get(names))),drafts:library(),published:app.live(),history:recent(),
       interrupted:[...archived(),...autos().map(record)],theme:document.documentElement.dataset.theme,operator:get(simple)==='1'};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -224,6 +224,14 @@ window.HemoWorkspace=(()=>{
       lines.push('Adicionar '+result.added.length+' rascunho(s). '+result.renamed+' renomeado(s) e '+result.skipped+' repetido(s) ignorado(s).');
     }
     if(full){
+      if(full.profiles!==undefined){
+        const profiles=Press.sanitize(full.profiles);
+        changes[Press.key]=JSON.stringify({...profiles,active:'',list:profiles.list.map(p=>({...p,approved:false}))});
+        lines.push('Substituir perfis por '+profiles.list.length+' perfil(is). Confira a impressora e reative após testar.');
+      }
+      if(full.links!==undefined){
+        changes[Press.links]=JSON.stringify(Press.validLinks(full.links));lines.push('Substituir vínculos de planilhas.');
+      }
       if(full.counters!==undefined){
         const here=FieldRules.counters(),incoming=FieldRules.counters(full.counters);
         for(const [id,n] of Object.entries(incoming))here[id]=Math.max(here[id]||0,n);
@@ -251,6 +259,7 @@ window.HemoWorkspace=(()=>{
       lines.push('Usar tema '+(full.theme==='dark'?'escuro':'claro')+' e modo '+(full.operator?'simplificado':'completo')+'.');
       lines.push('Manter as '+merged.length+' cópias mais recentes no histórico combinado. '+(current.length+incoming.length-merged.length)+' fora do limite.');
     }
+    ensure(!localStorage.getItem('hemolabel.batch.v1'),'Conclua ou encerre o lote pendente antes de restaurar.');
     ensure(snapshot()===original,'Os dados locais mudaram. Selecione os arquivos novamente.');
     return {original,changes,lines};
   }
@@ -275,6 +284,7 @@ window.HemoWorkspace=(()=>{
         $('restoreMsg').textContent='';
         confirm.onclick=()=>{
           try{
+            ensure(!localStorage.getItem('hemolabel.batch.v1'),'Conclua ou encerre o lote pendente antes de restaurar.');
             ensure(snapshot()===original,'Os dados mudaram. Cancele e abra o backup novamente.');
             transaction(changes);
             try{sessionStorage.setItem('hemolabel.restored','1')}catch{}

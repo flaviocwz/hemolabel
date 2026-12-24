@@ -191,7 +191,12 @@
     applyConditionalHighlights();
     if(pub.active)return pub.render();
     const dpi = Number($('dpi').value);
-    labelPreview.render(generateZPL(collectValues(), dpi, 1), $('model').value, dpi);
+    const mode=$('model').value,zpl=generateZPL(collectValues(),dpi,1);
+    try{
+      const p=Press.current();
+      Press.checkProfile(p,Press.geometry(null,mode,dpi),dpi);
+      labelPreview.render(Press.native(zpl,p),mode,dpi);
+    }catch(e){labelPreview.render(zpl,mode,dpi);$('warning').textContent=e.message}
   }
   function changeModel(model,original=prefs.model){
     if(model||pub.active){
@@ -801,16 +806,24 @@ ${paiBorderExtra}${crossBorderExtra}
     return makeZPL(values, dpi, qty);
   }
 
+  function outputZpl(d,q,printer){
+    const model=pub.active,p=Press.current();
+    Press.checkProfile(p,Press.geometry(model,$('model').value,d),d,printer);
+    const z=generateZPL(collectValues(),d,q);
+    return Press.tune(model?z:Press.native(z,p),p);
+  }
   // Baixar ZPL
   $('zpl')?.addEventListener('click', async () => {
     if (!validateForm()) return;
     const d = Number($('dpi')?.value ?? 203);
     const q = Number($('qty')?.value ?? 1);
+    let zplContent;
+    try{zplContent=outputZpl(d,q)}catch(e){setStatus(e.message,true);return}
     if(pub.serial){
       if(!confirmPrint())return;
       try{await pub.reserve()}catch(e){setStatus(e.message,true);return}
     }
-    const zplContent = generateZPL(collectValues(), d, q);
+
     const blob = new Blob([zplContent], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -827,6 +840,7 @@ ${paiBorderExtra}${crossBorderExtra}
   // Impressão direta na Zebra (RAW)
   async function printDirectZebra() {
     if ($('print').disabled||!validateForm()) return;
+    const profileSnapshot=localStorage.getItem(Press.key);
     const expectedModel=pub.active, expectedMode=$('model').value,expectedPrinter=selected||prefs.printer;
     $('print').disabled=true;
     try {
@@ -839,10 +853,11 @@ ${paiBorderExtra}${crossBorderExtra}
       }
       if(!inSync() || (expectedPrinter&&expectedPrinter!==printer) || printer!==$('printerName').value) throw Error('A fila ou a configuração mudou. Confira os ajustes.');
       if(pub.active!==expectedModel||$('model').value!==expectedMode)throw Error('O modelo mudou. Confira a prévia.');
+      if(profileSnapshot!==localStorage.getItem(Press.key))throw Error('O perfil mudou. Confira a prévia.');
       if (!confirmPrint()) { setStatus('Impressão cancelada.'); return; }
       const dpi = Number($('dpi')?.value ?? 203);
-      const zpl = generateZPL(collectValues(), dpi, Number($('qty')?.value ?? 1));
       if(pub.active&&!pub.validate())return;
+      const zpl=outputZpl(dpi,Number($('qty').value),printer);
       const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: pub.active?.tabs?'HemoLabel - Etiqueta de setor':'HEMOSE - Etiqueta transfusional' });
       if(pub.serial)await pub.reserve();
       setStatus('Enviando ZPL à ' + printer + '…');
@@ -912,6 +927,10 @@ ${paiBorderExtra}${crossBorderExtra}
     applySettings();
     newDefaults();
     workspace.startup(setStatus);
+    const station={queue:()=>selected||prefs.printer,find:()=>findZebraPrinters(true),ready:()=>inSync()&&!loadError,
+      pub,refresh,validate:validateForm,ids:IDS,prefs:()=>prefs,collect:collectValues,legacy:(v,d,q)=>$('model').value==='dual'?makeZPLDual(v,d,q):makeZPL(v,d,q),
+      status:setStatus,preview:labelPreview.build};
+    Press.setup(station);Batch.mount(station);
     if(loadError)setStatus('Não foi possível ler as configurações locais. Confira o armazenamento ou restaure o backup.',true);
     updateQZBanner();
     if (typeof qz === 'undefined') {
@@ -960,11 +979,11 @@ ${paiBorderExtra}${crossBorderExtra}
     values:pub.values,
     printer:()=>selected||prefs.printer,
     dpi:()=>Number($('dpi').value),
-    async printTest(zpl, expected, description){
+    async printTest(zpl, expected, description,profile){
       if (!inSync()||loadError)throw Error('Revise as configurações da impressora no formulário.');
       if (!expected)throw Error('Defina a impressora em Administração → Impressora antes de testar.');
       const target=await findZebraPrinters(true);
-      if(!inSync()||target!==expected||target!==$('printerName').value)throw Error('Fila alterada. Confira a impressora.');
+      if(!inSync()||target!==expected||target!==$('printerName').value||JSON.stringify(profile)!==JSON.stringify(Press.current()))throw Error('Fila alterada. Confira a impressora.');
       if(!confirm('Imprimir UMA amostra de teste?\n'+description+'\nFila: '+target+'\nUse apenas dados fictícios.'))return false;
       const config=qz.configs.create(target,{encoding:'UTF-8',forceRaw:true,jobName:'HemoLabel - TESTE'});
       await qz.print(config,[zpl]);

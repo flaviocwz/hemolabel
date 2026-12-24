@@ -56,7 +56,7 @@ const labelPreview = (() => {
     return raw.replace(/(?:_[a-f0-9]{2})+/gi,seq=>decoder.decode(Uint8Array.from(seq.match(/[a-f0-9]{2}/gi),v=>parseInt(v,16))));
   }
   function render(zpl, mode, dpi) {
-    printAngle=0;
+    printAngle=mode==='dual'?90:0;
     const dual=mode==='dual';
     if (mode!==model) {angle=dual?270:0; model=mode;zoom=100;resetCenter=true}
     w=Number(zpl.match(/\^PW(\d+)/)[1]);
@@ -64,11 +64,18 @@ const labelPreview = (() => {
     const mm = d => Math.round(d*25.4/dpi);
     $('mediaSpec').title='';
     $('mediaSpec').textContent=(dual?mm(h)+' × '+mm(w):mm(w)+' × '+mm(h))+' mm';
-    const warnings=new Set(), boxes=[];
+    const {fragment,svg,group,warnings}=build(zpl,mode,dpi,w,h);
+    root=svg;drawing=group;
+    paper.replaceChildren(fragment);
+    $('warning').textContent=[...warnings].join(' ');
+    fit();
+  }
+  function build(zpl,mode,dpi,w=+zpl.match(/\^PW(\d+)/)[1],h=+zpl.match(/\^LL(\d+)/)[1]){
+    const dual=mode==='dual',warnings=new Set(), boxes=[];
     if(dual && dpi!==203) warnings.add('Modelo fixo de 960 × 640 pontos. A 300 DPI, a área fica menor. Confira a mídia.');
     const fragment=document.createDocumentFragment();
-    root=node(fragment,'svg',{role:'img','aria-label':'Prévia ZPL do modelo '+$('model').selectedOptions[0].textContent});
-    drawing=node(root,'g',{fill:'#090909'});
+    const root=node(fragment,'svg',{role:'img','aria-label':'Prévia ZPL do modelo '+$('model').selectedOptions[0].textContent});
+    const drawing=node(root,'g',{fill:'#090909'});
     for(const [,xs,ys,body] of zpl.matchAll(/\^FO(\d+),(\d+)([\s\S]*?)\^FS/g)){
       const x=+xs,y=+ys;
       const box=body.match(/\^GB(\d+),(\d+),(\d+)(?:,B,(\d+))?/);
@@ -116,9 +123,8 @@ const labelPreview = (() => {
         text.textContent=s;
       });
     }
-    paper.replaceChildren(fragment);
-    $('warning').textContent=[...warnings].join(' ');
-    fit();
+    root.setAttribute('width',w);root.setAttribute('height',h);
+    return {fragment,svg:root,group:drawing,warnings};
   }
   function bitmap(canvas,doc,message){
     w=canvas.width;h=canvas.height;
@@ -137,5 +143,5 @@ const labelPreview = (() => {
     $('warning').textContent=message;
     fit();
   }
-  return {render,bitmap};
+  return {render,bitmap,build};
 })();

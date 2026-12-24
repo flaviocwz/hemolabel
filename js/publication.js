@@ -183,6 +183,9 @@ window.setupPublished = function setupPublished(app){
     const issues=E.render(canvas,active,values(),false);
     try{
       check(active);
+      const profile=Press.current();
+      Press.checkProfile(profile,E.output(active),active.dpi);
+      Press.shift(canvas,profile);
       if(seriesError)throw Error(seriesError);
       const failure=computed&&Object.values(computed[FieldRules.meta]).find(s=>s.error);
       if(failure)throw Error(failure.error);
@@ -225,7 +228,7 @@ window.setupPublished = function setupPublished(app){
     }catch(e){sync();app.error(e.message)}
   };
   window.addEventListener('storage',e=>{if(e.key===key||!e.key)sync()});
-  return {get active(){return active},list,check,update,visible,select,sync,render,validate,values,
+  return {get active(){return active},canvas,list,check,update,visible,select,sync,render,validate,values,
     choose:model=>{
       if(!same(find(list(),model.name),model))throw Error(stale);
       if(!same(active,model))app.change(model);

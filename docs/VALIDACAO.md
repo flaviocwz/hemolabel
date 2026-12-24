@@ -2,6 +2,15 @@
 
 Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
 
+## Piloto da 4.3
+
+Siga o [guia de perfis e lotes](LOTES-4.3.md). O teste automático usa Chromium com fila simulada. Valide o atalho do Windows e o acesso a arquivos locais no computador do setor. Não inicie o piloto com dados reais.
+
+1. Teste as duas resoluções se houver equipamento disponível. Meça as marcas do padrão de calibração e leia o código TESTE. Registre tolerâncias e resultados locais. Confira rotação, deslocamentos, legibilidade e margens em cada modelo.
+2. Importe três linhas com duas, uma e uma vias. Confirme quatro etiquetas. Teste uma quantidade zero e um identificador com zeros no início. Confira os avisos e as provas sem consumir números.
+3. Faça um lote pequeno. Simule em ambiente de teste uma falha de fila. Aguarde a estabilização do equipamento, confira cada via e retome com a mesma planilha. Garanta que um arquivo divergente seja recusado e que a reimpressão parcial mantenha o número.
+4. Antes de migrar, encerre o lote e faça o backup completo. Confira a reativação do perfil após nova amostra. Registre a autorização do responsável pelo setor antes do uso real.
+
 ## Antes de atualizar
 
 1. Salve os desenhos em edição. Registre os nomes da impressora, do setor inicial e dos modelos publicados. Mantenha a pasta original e o mesmo perfil do navegador.

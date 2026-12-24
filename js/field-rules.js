@@ -193,6 +193,7 @@ window.FieldRules=(()=>{
       async reserve(payload,verify){
         check(navigator.locks,'A numeração exige um navegador com bloqueio entre abas.');
         await navigator.locks.request('hemolabel-serial',()=>{
+          check(!localStorage.getItem('hemolabel.batch.v1'),'Conclua ou encerre o lote pendente antes de emitir outra etiqueta numerada.');
           check(verify()&&HemoWorkspace.ready(),'O formulário mudou. Confira os dados e a prévia antes de enviar.');
           if(reserved){check(signature===payload,'Os dados foram alterados. Use Limpar para iniciar uma nova etiqueta.');return}
           check(next()===n,'A série avançou em outra aba. Use Limpar para atualizar o número.');

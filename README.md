@@ -1,12 +1,21 @@
-# HemoLabel 4.2
+# HemoLabel 4.3
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia rápido 4.0](Guia-HemoLabel-4.0.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.3](Guia-HemoLabel-4.3.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
 
-## Comece pela versão 4.2
+## Comece pela versão 4.3
 
-Esta entrega reúne as atualizações 4.1 e 4.2 no mesmo pacote. Para atualizar a partir da 4.0, faça **Administração → Backup → Baixar backup completo**. Guarde a pasta antiga, extraia o ZIP em outra pasta e escolha **Restaurar ou migrar** na nova versão. Confira impressora, DPI e modelos antes de publicar.
+Na versão antiga, baixe o backup completo em **Administração → Backup** e guarde a pasta. Extraia o ZIP em uma nova pasta e abra **INICIAR_HEMOSE.bat**. Use **Restaurar ou migrar**, revise os rascunhos e publique os modelos validados. Verifique a numeração antes de emitir.
+
+1. Em **Administração → Impressora**, localize a fila ZPL, defina como padrão e abra **Perfis e calibração**. Confira impressora, rolo e resolução. Imprima uma amostra, meça e só depois ative o perfil.
+2. Selecione o modelo na tela principal. Em **Impressão em lote**, use **Baixar planilha modelo** ou abra um CSV ou XLSX. Confira a aba, ligue as colunas e revise as miniaturas e a contagem. Comece com um registro por envio.
+3. Se houver falha, verifique a fila e as etiquetas antes de repetir. Use **Retomar lote** no mesmo navegador e a mesma planilha original. Uma confirmação do QZ Tray indica envio à fila. A impressora pode repetir uma via ao corrigir a falta de papel.
+4. A opção **Prova PDF / PNG** usa a orientação de saída e não reserva a série. Use dados fictícios para os testes. Os modelos anteriores continuam disponíveis individualmente sem perfil ativo.
+
+[Guia ilustrado da 4.3](Guia-HemoLabel-4.3.pdf) · [Limites e recuperação do lote](docs/LOTES-4.3.md) · [Validação no setor](docs/VALIDACAO.md)
+
+## Designer e formulários da 4.2
 
 1. Para conhecer as regras, abra **Administração → Setores → Exemplo com regras → Ver formulário**. Escolha **Externo** e teste o campo Hospital com texto livre. Digite AB0123 em Lote e confira os resultados em Conferência.
 2. Para desenhar, abra **Administração → Padrões → Designer de etiquetas**. Experimente **Formatos e guias**, a ferramenta **Tabela** e **Importar ZPL → Usar exemplo**.
@@ -34,7 +43,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.2, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.3, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -137,7 +146,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.2, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.3, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 

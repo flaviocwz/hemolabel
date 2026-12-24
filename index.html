@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 4.2 · HEMOSE</title>
+<title>HemoLabel 4.3 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/orientation.css">
 <link rel="stylesheet" href="css/workspace.css">
 <link rel="stylesheet" href="css/advanced.css">
+<link rel="stylesheet" href="css/press.css">
 </head>
 <body>
 <header><nav>
@@ -188,9 +189,66 @@
 <label>Resolução<select id="dpi"><option value="203">203 DPI</option><option value="300">300 DPI</option></select></label>
 <label>Cópias<input id="qty" type="number" value="1" min="1" max="100"></label>
 </div>
-<button id="queueSummary" data-open="printer"></button><div class="actions"><button id="zpl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Baixar ZPL</button><button id="print" class="primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir na Zebra</button></div>
+<div class="batchTools"><button id="batchOpen"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M10 9v12"/></svg><span>Impressão em lote</span></button><button id="singleProof">Prova PDF / PNG</button></div>
+<button id="pressSummary"></button><button id="queueSummary" data-open="printer"></button><div class="actions"><button id="zpl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Baixar ZPL</button><button id="print" class="primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir na Zebra</button></div>
 </aside>
 </main>
+<dialog id="pressProfiles" class="press" aria-labelledby="prTitle">
+<div class="eyebrow">ADMINISTRAÇÃO &nbsp; / &nbsp; IMPRESSORA</div><h2 id="prTitle">Perfis e calibração</h2>
+<div class="pg cols2"><label>Perfil salvo<select id="prPick"></select></label><label>Nome do perfil<input id="pr_name" maxlength="60" placeholder="Ex. Bancada 1 · 102 × 85" required></label></div>
+<label>Fila do Windows<input id="pr_queue" required readonly placeholder="Selecione a impressora em Administração"></label>
+<div class="pg cols2"><label>Equipamento<select id="pr_device"><option>ZT230</option><option>ZT231</option><option value="ZPL">Outro ZPL</option></select></label>
+<label>Resolução da impressora<select id="pr_dpi"><option value="203">203 DPI</option><option value="300">300 DPI</option></select></label>
+<label>Largura útil (mm)<input type="number" min="20" max="200" step=".1" required id="pr_w"></label>
+<label>Avanço (mm)<input type="number" min="15" max="300" step=".1" required id="pr_h"></label>
+<label>Sensor<select id="pr_media"><option value="gap">Espaço entre etiquetas</option><option value="mark">Marca preta</option><option value="continuous">Rolo contínuo</option></select></label>
+<label>Método<select id="pr_method"><option value="direct">Térmica direta</option><option value="ribbon">Com fita de transferência</option></select></label>
+<label>X · positivo à direita (mm)<input id="pr_x" type="number" min="-10" max="10" step=".1" required></label>
+<label>Y · positivo para baixo (mm)<input id="pr_y" type="number" min="-10" max="10" step=".1" required></label></div>
+<details><summary>Ajustes avançados da Zebra</summary>
+<div class="pg cols2"><label>Velocidade (pol/s)<select id="pr_speed"><option value="0">Manter na impressora</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label>Intensidade relativa (0 mantém)<input type="number" min="-10" max="10" step="1" required id="pr_dark"></label></div>
+<p>Use apenas ajustes aceitos pela Zebra. Anote os anteriores. Eles podem afetar os próximos trabalhos. Para voltar, restaure no painel da impressora.</p></details>
+<p>O giro vem do modelo. Sensor e método são referências para conferir no equipamento. Se o papel pular, calibre os sensores na Zebra. Para desvio constante, ajuste X e Y e teste de novo.</p>
+<div class="acts"><button id="prShow">Ver teste</button><button id="prTest">Imprimir teste</button><button id="prDrop">Excluir perfil</button></div>
+<div id="prChart"></div><label class="tick"><input type="checkbox" id="prApproved"> Conferi a amostra no papel com estes ajustes.</label>
+<div id="pressMsg" class="msg" role="status"></div>
+<div class="acts"><button id="prOff">Desativar</button><button id="prSave">Salvar sem ativar</button><button id="prUse" class="navy">Salvar e ativar</button></div>
+</dialog>
+<dialog id="proofDlg" class="press" aria-labelledby="proofTitle">
+<div class="eyebrow">CONFERÊNCIA &nbsp; / &nbsp; SEM VALIDADE</div><h2 id="proofTitle">Prova de impressão</h2>
+<div id="proofView" class="proofView"></div><p id="proofSize"></p><p>Saída no rolo ↓ &nbsp; • &nbsp; A prova não reserva números. Imprima o PDF a 100%. Proteja os arquivos com dados pessoais.</p>
+<div class="acts"><button id="prPng">Salvar PNG</button><button class="navy" id="prPdf">Salvar PDF</button></div><div class="msg" role="status" id="proofMsg"></div></dialog>
+<dialog id="batch" class="press" aria-labelledby="btTitle">
+<div class="eyebrow">HEMOLABEL &nbsp; / &nbsp; CENTRAL DE IMPRESSÃO</div>
+<h2 id="btTitle">Impressão em lote</h2>
+<div id="btInfo"></div>
+<div id="btSteps"><span>1 &nbsp; Planilha</span><span>2 &nbsp; Conferência</span><span>3 &nbsp; Impressão</span></div>
+<div id="btResume" hidden></div>
+<section id="btSource">
+<div class="btLoad"><h3>Escolha uma planilha do computador</h3>
+<p>Use a primeira linha para os títulos. Para preservar os zeros, salve os códigos como texto. Os dados ficam neste PC.</p>
+<div class="acts"><button id="btChoose" class="navy">Abrir CSV ou Excel</button><button id="btTemplate">Baixar planilha modelo</button><input type="file" hidden id="btFile" accept=".csv,.xlsx"></div>
+<strong id="btFileName"></strong></div>
+<div id="btOrigin" hidden><div class="pg cols2"><label>Aba<select id="btSheet"></select></label><label id="btCsv">Codificação do CSV<select id="btEncoding"><option value="utf-8">UTF-8</option><option value="windows-1252">Windows • ANSI</option></select></label></div>
+<h3>Ligue os campos às colunas</h3><p id="btMeta"></p><div id="btCols" class="pg cols2"></div>
+<div class="acts"><button id="btRemember">Memorizar vínculos</button><button id="btValidate" class="navy">Conferir planilha →</button></div></div>
+</section>
+<section id="btReview" hidden>
+<div id="btTotals"></div><div id="btMini"></div>
+<div class="btGrid">
+<div><div class="acts" id="btFilters"><button id="btAll">Todas</button><button id="btIssues">Com alertas</button><button id="btLongest">Maior texto</button><button id="btLast">Última</button></div>
+<div id="btRows"></div></div>
+<div><div id="btCaption"></div><div id="btImage" class="proofView"></div><div class="acts"><button id="btPng">PNG</button><button id="btPdf">PDF da linha</button><button id="btSample">PDF de amostras</button></div></div>
+</div>
+<label class="tick" id="btAck"><input type="checkbox" id="btChecked"> Conferi o papel, a fila, os campos e as repetições indicadas.</label>
+<div id="btCurrent" hidden></div><div class="acts" id="btMonitorBar" hidden><button id="btMonitor">Verificar fila</button><span id="btStatus" role="status"></span></div>
+<div class="acts" id="btLaunch"><button id="btBack">Voltar à planilha</button><button class="navy" id="btStart">Iniciar lote</button></div>
+</section>
+<div id="btMsg" role="status" class="msg"></div>
+<div class="acts" id="btArchive"><button id="btCheckpoint">Salvar conferência</button><button id="btImport">Abrir conferência</button><input type="file" hidden id="btJson" accept=".json"><button id="btCloseLost">Perdi o arquivo original</button><button id="btEnd">Encerrar lote</button></div>
+</dialog>
+
 <dialog id="unlock" class="ds-modal" aria-labelledby="unlockTitle">
 <h2 id="unlockTitle">Acesso à administração</h2>
 <form id="unlockForm"><label>Senha de administração<input type="password" id="unlockPass" autocomplete="current-password" autofocus required></label>
@@ -221,13 +279,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 4.2</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.3</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
 <button data-pane="sectors">Setores</button><button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button><button data-pane="access">Acesso</button>
 </div>
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.2</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.3</span></button>
 <button hidden id="recoverNotice"></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
@@ -262,13 +320,13 @@
 <label>Fila para impressão<select id="printerName"><option value="">Selecione uma impressora</option></select></label>
 <div class="row"><button id="saveQueue" class="navy">Definir como padrão</button><button id="forgetQueue">Remover padrão</button></div>
 <p id="queueHint" role="status"></p>
-<hr><h3>Diagnóstico sem impressão</h3>
+<button id="editProfiles" class="navy">Perfis e calibração</button><hr><h3>Diagnóstico sem impressão</h3>
 <p>Confira o QZ Tray e a fila selecionada. O teste não gasta etiquetas.</p>
 <button id="checkPrinter">Verificar conexão</button><div role="status" id="diagnosis" class="ws-msg"></div>
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup completo do sistema</h3>
-<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos, os contadores e o histórico em um arquivo JSON.</p>
+<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
 <div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
 <input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
 <div role="status" id="backupMsg" class="ws-msg"></div>
@@ -308,7 +366,8 @@
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 4.2</h2>
+<dialog id="help"><h2>HemoLabel 4.3</h2>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.3.pdf">Guia 4.3 · Perfis, planilhas e lotes</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.2.pdf">Guia ilustrado · Designer e campos 4.2</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.0.pdf">Backup e recuperação · 4.0</a>
 <p>Em <b>Administração → Backup</b>, recupere desenhos e migre de outro computador. Para a versão 3.9, selecione os arquivos de configurações, responsáveis e galeria juntos em <b>Restaurar ou migrar</b>.</p><p>Abra <b>Administração → Padrões → Designer de etiquetas</b> para criar, testar e publicar modelos neste navegador. Na tela principal, escolha a etiqueta em <b>Meus modelos</b> ou em <b>Galeria</b>. Os guias da versão 2.3 cobrem a operação original.</p>
@@ -688,6 +747,12 @@
 <script src="js/layout.js"></script>
 <script src="js/clipboard.js"></script>
 <script src="js/sectors.js"></script>
+<script src="js/vendor/papaparse.min.js"></script>
+<script src="js/vendor/xlsx.js"></script>
+<script src="js/vendor/pdf-lib.min.js"></script>
+<script src="js/press.js"></script>
+<script src="js/sheets.js"></script>
+<script src="js/batch.js"></script>
 <script src="js/workspace.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>

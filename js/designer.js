@@ -757,6 +757,12 @@ window.mountDesigner = function mountDesigner(app) {
     const source=$('dsSource').value==='form';
     const issues=E.render($('dsProof'),doc,dataFor(!source));
     const out=E.output(doc);
+    let profile=null,conflict='';
+    try{
+      profile=Press.current();
+      Press.checkProfile(profile,out,doc.dpi,app.printer());
+      Press.shift($('dsProof'),profile);
+    }catch(e){conflict=e.message}
     const spec='Saída '+out.spec+' · '+(source?'Dados do formulário':'Dados fictícios');
     const printer=app.printer();
     const warn=issues.find(it=>it.msg!=='vazio'||doc.items[it.i].type==='text');
@@ -767,7 +773,11 @@ window.mountDesigner = function mountDesigner(app) {
     $('dsPrint').disabled=warn||!printer;
     $('dsDownload').disabled=warn;
     if(!printer&&!warn)$('dsMsg').textContent+=' Para imprimir, selecione a fila em Administração → Impressora.';
-    const zpl=E.zpl($('dsProof'));
+    if(conflict){
+      $('dsMsg').textContent=conflict+' Confira o perfil em Administração.';
+      $('dsDownload').disabled=$('dsPrint').disabled=true;
+    }
+    const zpl=Press.tune(E.zpl($('dsProof')),profile);
     $('dsDownload').onclick=()=>{
       if(!source||confirm('O ZPL terá os dados do formulário sem senha. Confirma que são fictícios?'))
         download('HemoLabel-teste-'+doc.dpi+'dpi.zpl','text/plain',zpl);
@@ -776,7 +786,7 @@ window.mountDesigner = function mountDesigner(app) {
       $('dsPrint').disabled=true;
       $('dsMsg').textContent='Conferindo fila no QZ Tray…';
       try{
-        const ok=await app.printTest(zpl,printer,spec);
+        const ok=await app.printTest(zpl,printer,spec,profile);
         $('dsMsg').textContent=ok?'Uma amostra foi enviada. Confira a etiqueta física.':'Teste cancelado.';
       }catch(e){$('dsMsg').textContent='Envio não confirmado. '+e.message}
     };

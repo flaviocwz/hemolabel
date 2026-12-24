@@ -20,9 +20,9 @@ Implementadas em um único pacote. O [guia de recursos](docs/DESIGNER-E-REGRAS.m
 - Visibilidade, obrigatoriedade e formatação condicionais, máscaras opcionais, cálculos, junção de campos, data, hora, validade em dias, cópia de listas e número sequencial local.
 - Exemplo de setor, nova documentação ilustrada, testes de compatibilidade e migração da 4.0.
 
-## 4.3 · Próxima etapa de impressoras e lotes
+## 4.3 · Impressoras e lotes
 
-Perfis por impressora, deslocamento, calibração, velocidade e intensidade conforme suporte. Prévia de várias etiquetas, leitura de CSV ou Excel, impressão por lote, controle de sequência, compatibilidade entre resoluções e saídas PDF e PNG. Antes de enviar um lote, conferir contagem, fila e amostras. Planejar como evitar repetição após falha.
+Implementada com [perfis, ajustes de posição, calibração assistida, provas PDF/PNG e lotes locais](docs/LOTES-4.3.md). Leitura de CSV e XLSX, validação dos campos e da saída, vínculos, numeração, conferência física e retomada após interrupção. Até cinco registros por envio. O piloto no equipamento real continua pendente.
 
 ## 4.4 · Experiência de uso
 

@@ -1,0 +1,57 @@
+.batchTools,.press .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.batchTools>button{flex:1 1 auto;color:var(--blue);min-height:35px}
+#batchOpen{background:var(--raised,#e9f3ff);border-color:var(--line)}
+#batchOpen.waiting{background:#ffe6cd;color:#823b05}
+#pressSummary{min-height:28px;border:0;color:var(--blue);background:transparent;margin:3px 0 8px;overflow-wrap:anywhere;font-size:12px}
+.expanded :is(.batchTools,#pressSummary){display:none}
+.press{width:min(650px,96vw);padding:26px 30px;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;--tint:var(--raised,#f0f6fd);--fine:var(--control,#f7f9fc);font-variant-numeric:tabular-nums}
+#batch{width:min(1000px,96vw)}
+.press .eyebrow{color:var(--blue);font-size:11px;font-weight:750;letter-spacing:1.5px;margin-bottom:7px}
+.press h2{font-size:25px;margin-bottom:12px}.press h3{font-size:17px;margin:15px 0 5px}
+.press p{font-size:13px;margin:9px 0;overflow-wrap:anywhere}
+.press .pg,.btGrid{display:grid;gap:0 18px}.press .cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.press label{margin-top:12px;min-width:0;overflow-wrap:anywhere}
+.press .tick{display:flex;gap:9px;align-items:center;line-height:1.5}
+.press input[type=checkbox]{height:18px;width:18px;min-height:18px;margin:0;flex:none;accent-color:#175798}
+.press .acts{margin-top:16px}
+.press details{padding:13px;background:var(--fine);border-radius:10px;margin:15px 0}
+.press summary{cursor:pointer;font-weight:600;color:var(--blue)}
+.press .msg:not(:empty),#btResume,#btCurrent{border-radius:10px;background:var(--tint);line-height:1.5;color:var(--blue);padding:13px 16px;margin-top:14px;overflow-wrap:anywhere}
+.press .msg.bad,#btResume{background:#ffefdf;color:#893d0b}
+#btSteps,#btTotals{display:flex;align-items:stretch;gap:7px;margin:17px 0}
+#btSteps span,#btTotals span{text-align:center;padding:10px 4px;flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--muted);border-radius:8px;background:var(--fine)}
+#btSteps .on,#btRows .selected{color:var(--blue);background:var(--tint);box-shadow:inset 0 -2px var(--blue)}
+#btTotals b{display:block;font-size:21px;color:var(--navy);margin-bottom:3px}
+#btInfo,#btMeta,#btCaption{color:var(--muted);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#btCaption{font-weight:600;margin:4px 0 10px}
+.btLoad{padding:20px 16px;text-align:center;border:1px dashed var(--line);border-radius:14px;background:var(--fine)}
+.btLoad .acts{justify-content:center}.btLoad h3{margin-top:4px}
+#btFileName:not(:empty){display:block;margin-top:16px;color:var(--blue);overflow-wrap:anywhere}
+#btCols{background:var(--fine);padding:0 14px 15px;border-radius:10px}
+#btCols small{font-weight:400;color:var(--muted);display:block;margin-top:5px;overflow-wrap:anywhere}
+#prChart canvas,.proofView canvas{display:block;max-width:100%;max-height:34vh;object-fit:contain;background:white;box-shadow:0 3px 10px #1227401f}
+#prChart:not(:empty),.proofView{display:flex;align-items:center;justify-content:center;background:var(--fine);padding:16px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+.btGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#btFilters{margin:0 0 10px;gap:5px}
+#btRows{border:1px solid var(--line);border-radius:10px;max-height:38vh;overflow:auto}
+#btRows button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);padding:10px 13px;border-radius:0;overflow-wrap:anywhere;line-height:1.45}
+#btRows small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+#btRows .bad,#btRows .bad small,#btEnd{color:var(--red)}
+#btRows .attention small{color:var(--blue)}
+.btGrid button,#btArchive button{font-size:12px;padding:0 9px;min-height:32px}
+#btArchive{padding-top:12px;border-top:1px solid var(--line)}
+#btCurrent label{margin:0;display:flex;gap:9px;align-items:center}
+#btCurrent input{max-width:75px;margin:0}#btCurrent p{color:inherit}
+#btBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#btBar b{flex:1 1 100%}
+.press progress{width:100%;height:10px;accent-color:#167b74}
+#batch.busy :is(section,#btArchive,.close){pointer-events:none;opacity:.72}
+@media(max-width:720px){.press{padding:20px 14px}.btGrid,.press .cols2{grid-template-columns:minmax(0,1fr)}.btGrid{gap:14px}#btRows{max-height:23vh}#btSteps span,#btTotals span{font-size:11px}.press h2{font-size:21px}.batchTools button{font-size:12px;padding:0 7px}.press .acts{gap:6px}}
+
+
+#btMini{display:flex;gap:10px;margin:6px 0 16px}
+#btMini button{flex:1;min-width:0;padding:7px;background:var(--fine);font-size:12px;color:var(--blue)}
+#btMini canvas{height:54px;max-width:60%;object-fit:contain}
+#btBar select{margin:0;max-width:130px}
+#btStatus{font-size:13px;color:var(--blue)}
+@media(max-width:600px){#btMini button{flex-direction:column}#btMini canvas{width:95%;max-width:100%}}

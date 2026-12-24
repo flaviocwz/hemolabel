@@ -1,9 +1,9 @@
 # Conferência do HemoLabel
 
-Execute a partir da raiz do código-fonte, com Python 3, Chromium disponível como `chromium` no PATH e os pacotes Playwright, Pillow e zxing-cpp. Cada teste inicia um servidor restrito a 127.0.0.1 em uma porta temporária e um perfil isolado. Os exemplos usam dados fictícios. Os comandos de impressão usam uma simulação.
+Execute a partir da raiz do código-fonte, com Python 3, Chromium disponível como `chromium` no PATH e os pacotes Playwright, Pillow, zxing-cpp, openpyxl e PyMuPDF. Cada teste inicia um servidor restrito a 127.0.0.1 em uma porta temporária e um perfil isolado. Os exemplos usam dados fictícios. Os comandos de impressão usam uma simulação.
 
 ```sh
-python -m pip install playwright pillow zxing-cpp
+python -m pip install playwright pillow zxing-cpp openpyxl pymupdf
 python tests/designer.py
 python tests/publication.py
 python tests/gallery.py
@@ -14,6 +14,7 @@ python tests/orientation.py
 python tests/workspace.py
 python tests/advanced.py
 python tests/rules.py
+python tests/batch.py
 ```
 
 | Arquivo | O que verifica |
@@ -28,5 +29,6 @@ python tests/rules.py
 | workspace.py | Cópia automática, recuperação, senha, modo simplificado, troca de aba, diagnóstico, migração, falha de escrita e limite de histórico |
 | advanced.py | Grupos, tabelas, edição proporcional, margens, guias, ZPL filtrado e formato 5 nas quatro posições |
 | rules.py | Regras, máscaras, cálculos, datas, impressão simulada, reimpressão, falha, concorrência e restauração de séries |
+| batch.py | Perfis, calibração, CSV, Excel, provas, lote, concorrência, falha, retomada e backup |
 
 Para validar o PC e a impressora, use o [roteiro do setor](../docs/VALIDACAO.md).

@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.3 · Perfis, provas e impressão em lote
+
+- Perfis por fila e rolo, ajuste de posição, teste de calibração, velocidade e intensidade opcionais. A impressão individual continua disponível sem perfil.
+- Provas marcadas em PDF ou PNG, miniaturas e visualização na orientação de saída.
+- Leitura local de CSV e XLSX, planilha modelo, vínculos memorizados por cabeçalho e validação de todas as linhas.
+- Grupos de 1 a 5 registros por envio, aviso de fila via QZ Tray, reserva da série e conferência das vias. Retomada pelo mesmo arquivo, bloqueio de plano divergente e repetição explícita das vias faltantes.
+- Backup completo com perfis e vínculos. Guia de oito páginas e testes de recuperação com dados fictícios.
+
 ## 4.2 · Entrega conjunta do Designer 4.1 e dos formulários 4.2
 
 - Agrupamento, escala proporcional, menu de contexto, guias arrastáveis, margens, formatos comerciais, tabelas, nove símbolos adicionais e estilos de texto.
