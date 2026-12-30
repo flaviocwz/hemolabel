@@ -40,6 +40,7 @@ const Press=(()=>{
     }else check(Math.abs(g.w-p.w)<.05&&Math.abs(g.h-p.h)<.05,'A saída mede '+g.w+' × '+g.h+' mm. Confira o giro e o rolo do perfil.');
   }
   function tune(z,p){
+    if(HemoStore.practice)return Lab.mark(z);
     if(!p||(!p.speed&&!p.dark))return z;
     return z.replace('^XA','^XA\n'+(p.speed?'^PR'+p.speed+'\n':'')+(p.dark?'^MD'+p.dark+'\n':''));
   }
@@ -84,12 +85,12 @@ const Press=(()=>{
     const size=Math.min(px(6,dpi),c.height/5);
     ctx.fillStyle='#ffffffc9';ctx.fillRect(-c.width/2,-size*.73,c.width,size*1.46);
     ctx.fillStyle='#b31433';ctx.font='bold '+size+'px Arial';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText('TESTE • SEM VALIDADE',0,0,c.width*.94);
+    ctx.fillText(HemoStore.practice?'TREINAMENTO • SEM VALIDADE':'TESTE • SEM VALIDADE',0,0,c.width*.94);
     return c;
   }
   async function proof(type,images,g,dpi){
     const doc=type==='pdf'?await PDFLib.PDFDocument.create():null;
-    const name='Prova_'+(+g.w.toFixed(2))+'x'+(+g.h.toFixed(2))+'mm_'+dpi+'dpi.';
+    const name=(HemoStore.practice?'TREINAMENTO_':'')+'Prova_'+(+g.w.toFixed(2))+'x'+(+g.h.toFixed(2))+'mm_'+dpi+'dpi.';
     for(const get of images){
       const c=stamp(await get(),dpi);
       const png=await new Promise(resolve=>c.toBlob(resolve,'image/png'));
@@ -202,7 +203,7 @@ const Press=(()=>{
       const q=await app.find();
       check(q===p.queue&&app.queue()===q&&JSON.stringify(parse())===JSON.stringify(p),'Selecione a fila correta e confira os ajustes.');
       if(!confirm('Imprimir uma amostra de calibração em '+q+'?\n'+p.w+' × '+p.h+' mm · '+p.dpi+' DPI'+(p.speed||p.dark?'\nOs ajustes podem permanecer na Zebra.':'')))return;
-      await qz.print(qz.configs.create(q,{forceRaw:true,jobName:'HemoLabel - TESTE'}),[tune(LabelEngine.zpl(c,1),p)]);
+      await Lab.send(qz.configs.create(q,{forceRaw:true,jobName:'HemoLabel - TESTE'}),[tune(LabelEngine.zpl(c,1),p)]);
       status('Teste enviado. Confira a saída física antes de ativar.');
     });
     summary();

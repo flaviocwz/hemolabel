@@ -40,7 +40,7 @@ snap('pc')
 before=state()
 report=download('pcReport').decode('utf-8-sig')
 backup=download('pcDownload');doc=json.loads(backup)
-assert doc['format']=='HemoLabel-workspace' and doc['version']==2 and doc['release']=='4.6'
+assert doc['format']=='HemoLabel-workspace' and doc['version']==2 and doc['release']=='4.7'
 assert len(doc['integrity']['value'])==64
 assert all(n not in report for n in ['TESTE LOCAL','Almoxarifado','Entrada de materiais','IDENTIDADE DE TREINAMENTO','MAT-'])
 assert 'IDENTIDADE DE TREINAMENTO' not in backup.decode() and 'TESTE LOCAL' in doc['names']

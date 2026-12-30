@@ -3,7 +3,7 @@ window.HemoStore=(()=>{
   'use strict';
   const prefix='hemolabel.';
   const keys=Object.freeze({
-    units:prefix+'units.v1', identities:prefix+'identities.v1', profiles:prefix+'profiles.v1',
+    versions:prefix+'versions.v1',units:prefix+'units.v1', identities:prefix+'identities.v1', profiles:prefix+'profiles.v1',
     links:prefix+'links.v1', serial:prefix+'serial.v1', historyKey:prefix+'history.v1',
     archive:prefix+'interrupted.v1', drafts:prefix+'designer.v2', legacy:prefix+'designer.v1',
     preferences:prefix+'preferences.v1', theme:prefix+'theme.v1', simple:prefix+'operator.v1',
@@ -12,11 +12,48 @@ window.HemoStore=(()=>{
     encrypted:'hemose_label_encrypted_v1', tour:prefix+'tour.44'
   });
   // Nem um arquivo externo nem o diário podem substituir credenciais, publicações ou lotes.
-  const allowed=['units','identities','profiles','links','serial','historyKey','archive','drafts',
+  const allowed=['versions','units','identities','profiles','links','serial','historyKey','archive','drafts',
     'preferences','theme','simple','names'].map(k=>keys[k]);
   const {journal}=keys;
-  const get=k=>localStorage.getItem(k);
-  const automatic=()=>Object.keys(localStorage).filter(k=>k.startsWith(keys.auto)).sort();
+  // Treinamento por aba. A área compartilhada só fornece a autorização do administrador.
+  const sessionPrefix='hemolabel.practice.v1.',modeKey=sessionPrefix+'active';
+  let practice=false;
+  try{practice=sessionStorage.getItem(modeKey)==='1'}catch{}
+  const storage=()=>practice?sessionStorage:localStorage;
+  const physical=k=>practice?sessionPrefix+k:k;
+  const get=k=>practice&&k===keys.access?localStorage.getItem(k):storage().getItem(physical(k));
+  const restoredKey=physical('hemolabel.restored');
+  if(practice){
+    document.documentElement.classList.add('practicing');
+    addEventListener('storage',e=>{
+      if(e.storageArea===localStorage&&e.key!==keys.access&&e.key!==null)e.stopImmediatePropagation();
+    },true);
+  }
+  function switchMode(seed){
+    if(!ready()||get(keys.batch)!==null)throw Error('Confira a recuperação e encerre o lote desta aba antes de continuar.');
+    if(practice===!!seed)throw Error('Reabra a página para conferir o ambiente.');
+    if(seed){
+      // Preparar todos os dados antes de ativar. Nunca reconhecer uma cópia parcial.
+      for(const k of Object.keys(sessionStorage))if(k.startsWith(sessionPrefix))sessionStorage.removeItem(k);
+      try{
+        for(const [k,v] of Object.entries(seed)){
+          if(![keys.names,keys.units,keys.published,keys.drafts].includes(k))throw Error('Dados de treinamento inválidos.');
+          const raw=JSON.stringify(v);
+          sessionStorage.setItem(sessionPrefix+k,raw);
+          if(sessionStorage.getItem(sessionPrefix+k)!==raw)throw Error('Não foi possível preparar o treinamento.');
+        }
+        sessionStorage.setItem(modeKey,'1');
+      }catch(e){
+        for(const k of Object.keys(sessionStorage))if(k.startsWith(sessionPrefix))sessionStorage.removeItem(k);
+        throw e;
+      }
+    }else{
+      for(const k of Object.keys(sessionStorage))if(k.startsWith(sessionPrefix)&&k!==modeKey)sessionStorage.removeItem(k);
+      sessionStorage.removeItem(modeKey);
+    }
+    location.reload();
+  }
+  const automatic=()=>Object.keys(storage()).filter(k=>k.startsWith(physical(keys.auto))).map(k=>k.slice(physical('').length)).sort();
   const snapshot=()=>JSON.stringify([...allowed,keys.legacy,keys.published,keys.access,journal,
     keys.batch,...automatic()].map(k=>[k,get(k)]));
   function footprint(){
@@ -29,8 +66,9 @@ window.HemoStore=(()=>{
     return bytes;
   }
   function write(k,v){
-    if(v===null)localStorage.removeItem(k);
-    else localStorage.setItem(k,v);
+    if(practice&&k===keys.access)throw Error('O acesso administrativo é definido em produção.');
+    if(v===null)storage().removeItem(physical(k));
+    else storage().setItem(physical(k),v);
     if(get(k)!==v)throw Error('O navegador não confirmou a gravação.');
   }
   function validate(entries){
@@ -81,6 +119,6 @@ window.HemoStore=(()=>{
       throw e;
     }
   }
-  return Object.freeze({keys,get,put,automatic,ready,snapshot,footprint,transaction,recovered,
+  return Object.freeze({keys,practice,switchMode,restoredKey,get,put,automatic,ready,snapshot,footprint,transaction,recovered,
     get blocked(){return blocked}});
 })();

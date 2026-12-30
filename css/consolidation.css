@@ -1,0 +1,108 @@
+/* HemoLabel 4.7 */
+@media screen {
+  :root{--amber:#864305;--sun:#fff3d9;--leaf:#086048;--mint:#def7ed;--rose47:#ffe4ea}
+  [data-theme=dark]{--amber:#ffcf83;--sun:#49311e;--leaf:#78e9bf;--mint:#103d35;--rose47:#502331}
+  body button:focus-visible,.review47 summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  #printer .sections{gap:2px;padding-block:10px;overflow:auto}
+  #printer .sections button{min-height:40px}
+  #printer .sections .navGroup{margin-block:9px 6px}
+  #printer .sections [data-pane=training] .ico{color:var(--amber)}
+  .labHero,.rHead,.rFoot,.vSaveBox,#labBar,.depRow summary{display:flex;align-items:center;gap:12px}
+  .labHero{gap:16px;margin-bottom:15px}
+  .labHero>div:first-child{background:var(--tint);color:var(--accent);padding:13px;display:grid;place-items:center;border-radius:14px}
+  .labHero .ico{width:30px;height:30px}
+  .labHero span{font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--accent)}
+  #training .labHero h3{font-size:23px;margin:3px 0}
+  #training fieldset{margin:16px 0;padding:0;border:0;min-width:0}
+  #training legend{float:none;margin-bottom:0;font-size:15px;color:var(--ink);padding:0}
+  #training fieldset label{display:flex;align-items:flex-start;gap:12px;padding:14px;margin-top:10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)}
+  #training fieldset label:has(:checked){background:var(--tint);border-color:var(--accent)}
+  #training input{margin:0;flex:none;width:18px;height:18px;min-height:0;accent-color:var(--day)}
+  #training small,.review47 small,#printer .fine47,.review47 .fine47{font-size:13px;font-weight:400;line-height:1.5;color:var(--secondary)}
+  #training small,.review47 small{display:block;margin-top:5px}
+  .labCaution,#outState,.depHint{padding:13px 15px;border-radius:10px;line-height:1.5;font-size:14px;color:var(--amber);background:var(--sun);overflow-wrap:anywhere}
+  #labStart{min-width:220px;margin-top:18px}
+  #labBar{position:sticky;top:0;z-index:20;padding:6px 20px;background:#ffce70;color:#422c12;justify-content:center;flex-wrap:wrap;gap:6px 13px;font-size:13px}
+  #labBar strong{text-transform:uppercase;letter-spacing:1px}
+  #labBar button{background:#fff8e9;color:#55330b;min-height:30px;padding:4px 10px;border:0;font-size:12px}
+  #labBar #labReturn{background:#402e19;color:white}
+  .practicing dialog[open]::after,.practicing #viewer.expanded::after{content:"TREINAMENTO";position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:999999;background:#ffce70;color:#41280a;border-radius:0 0 6px 6px;font-size:10px;letter-spacing:1.5px;line-height:16px;padding-inline:12px;font-weight:bold;pointer-events:none}
+  .practicing dialog[open]{outline:2px solid #efa729}
+  .practicing #stage::before{content:"TREINAMENTO • SEM VALIDADE";position:absolute;z-index:3;inset:auto 0 0;background:#ffda88f5;color:#502f0d;text-align:center;letter-spacing:1.4px;font-weight:bold;font-size:10px;line-height:18px;pointer-events:none}
+  .practicing #stage{position:relative}
+  .practicing #print{background:#834500}
+  .practicing :is(#passwordForm,#pcDownload,#pcCheck,#backupAll,#restoreAll,#goMaintenance,#pcRestore,#accessTitle,#currentLabel){display:none!important}
+  .practicing :is(#backup,#access,#maintenance)::before{content:"Treinamento • O backup completo e a gestão de senha ficam disponíveis em produção.";display:block;background:var(--sun);color:var(--amber);padding:12px 14px;font-size:13px;border-radius:9px;margin:0 0 15px}
+  .printerBar #checkOutput{flex:none;color:var(--accent);border:0;background:var(--tint);font-size:12px;gap:6px;padding:3px 8px;min-height:30px}
+  #checkOutput .ico{width:16px;height:16px}
+  .printerBar #queueSummary,.printerBar #pressSummary{overflow-wrap:anywhere;min-width:0}
+  #hub #linksBtn{margin-right:auto;border:0;background:var(--tint);color:var(--accent);font-size:13px}
+  #studio #dsVersions{width:100%;color:var(--accent);background:var(--tint);border:1px solid var(--line);font-weight:600;margin:0 0 15px;gap:8px}
+  #studio .ds-pane button:is(#dsVersions,#pageOpen,#dsLook):hover,.printerBar #checkOutput:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+  #studio .ds-head{background:linear-gradient(105deg,#102d50 0%,#123e6d 78%,#10335e 100%)}
+  #studio #dsSheet{box-shadow:0 0 0 1px #1d395829,0 9px 25px #10284829}
+  #studio .ds-pane{scrollbar-width:thin}
+  #studio .ds-palette button{border-radius:10px}
+  #studio #dsLayers button[aria-current=true]{box-shadow:inset 3px 0 var(--accent)}
+  dialog.review47{width:min(610px,96vw);max-height:94dvh;padding:26px;overflow:auto;color:var(--ink)}
+  #linksReview{width:min(690px,96vw)}
+  #versions{width:min(910px,96vw)}
+  .rHead{justify-content:space-between;margin-bottom:12px}
+  .rHead h2{font-size:23px;letter-spacing:-.5px;margin:4px 0 0}
+  .rHead button{flex:none}
+  .rFoot{justify-content:flex-end;flex-wrap:wrap;margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+  .review47 .rFoot [data-dismiss]{font-size:14px;padding-inline:16px;width:auto;height:40px}
+  .review47 .navy{color:white;background:var(--day);border-color:transparent}
+  #vDelete{margin-right:auto;color:var(--red);border-color:transparent}
+  #vName,#outName{font-weight:600;margin:4px 0 14px;color:var(--accent)}
+  .vSaveBox{border-radius:12px;background:var(--soft);padding:13px;align-items:flex-end}
+  .vSaveBox label{flex:1;min-width:0}
+  .vSaveBox button,.vSaveBox input,.vCurrent,#vPick{height:40px;min-height:40px}
+  .vSaveBox input,#vPick,.vCurrent{margin-top:6px}
+  .vGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+  .vCurrent{padding:10px;background:var(--tint);color:var(--accent);border-radius:8px;font-size:14px}
+  .vPicture{background:var(--soft);border:1px solid var(--line);border-radius:10px;margin-top:10px;height:clamp(165px,28dvh,295px);padding:15px;display:grid;place-items:center;overflow:hidden;grid-template:100% / 100%;text-align:center;font-size:14px}
+  .vPicture canvas{box-shadow:0 3px 12px #13264c26;max-width:100%;max-height:100%;object-fit:contain}
+  #vCount{font-size:15px;margin:15px 0 8px}
+  #vChanges{max-height:210px;overflow:auto}
+  #vChanges>div{display:grid;grid-template-columns:1fr 2fr 2fr;gap:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;padding:9px 1px;overflow-wrap:anywhere}
+  #outRows{display:grid;grid-template-columns:37% 63%;font-size:14px;line-height:1.45}
+  #outRows :is(dt,dd){padding-block:11px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;margin:0}
+  #outRows dt{color:var(--secondary);padding-right:10px}
+  #outRows dd{font-weight:600}
+  #outState[data-kind=match]{background:var(--mint);color:var(--leaf)}
+  #outState[data-kind=conflict]{background:var(--rose47);color:var(--red)}
+  .depRow{padding:0 15px;border:1px solid var(--line);border-radius:12px;margin-block:10px}
+  .depRow[open]{padding-bottom:14px}
+  .depRow summary{cursor:pointer;list-style:none;padding:15px 0;overflow-wrap:anywhere}
+  .depRow summary::before{content:'+';color:var(--accent);font-size:18px}
+  .depRow[open] summary::before{content:'−'}
+  .depRow summary span{margin-left:auto;color:var(--accent);font-size:13px}
+  .depRow p{margin:2px 0 7px}
+  .depHint{background:var(--tint);color:var(--accent);font-size:13px}
+  .depRow button{margin-top:10px}
+  @media(max-height:720px){#printer .sections button{min-height:34px}}
+  @media(max-width:900px){
+    #labBar>span,.printerBar #checkOutput .ico{display:none}
+    #hub .hubHeading{gap:6px}
+    #hub #linksBtn{order:4;width:100%}
+    .printerBar{flex-wrap:wrap}
+    #printer .sections button{min-height:32px;padding-inline:3px}
+  }
+  @media(max-width:620px){
+    .vGrid{grid-template-columns:minmax(0,1fr)}
+    .vSaveBox,.rFoot{flex-wrap:wrap;align-items:stretch}
+    .vSaveBox label,.vSaveBox button{flex-basis:100%}
+    .rFoot button{flex:1 1 150px;font-size:13px}
+    .rHead h2,#training .labHero h3{font-size:19px}
+    dialog.review47{padding:18px}
+    .printerBar{gap:3px}
+    #labBar{padding:6px}
+    #labBar .ico{display:none}
+    #printer .sections button{font-size:11px;min-height:28px}
+  }
+}
+@media print {
+  .practicing body *{visibility:hidden!important}
+  .practicing body::before{content:"TREINAMENTO — SEM VALIDADE";font-size:22pt;font-weight:bold;visibility:visible}
+}

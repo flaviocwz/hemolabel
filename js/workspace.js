@@ -250,11 +250,11 @@ window.HemoWorkspace=(()=>{
     if(HemoStore.blocked)return report('Armazenamento indisponível ou restauração interrompida. Confira o espaço e reabra o sistema.',true);
     if(recovered)return report('Restauração interrompida. Os dados anteriores foram recuperados. Confira os padrões.',true);
     try{
-      if(sessionStorage.getItem('hemolabel.restored')){
-        sessionStorage.removeItem('hemolabel.restored');
+      if(sessionStorage.getItem(HemoStore.restoredKey)){
+        sessionStorage.removeItem(HemoStore.restoredKey);
         report('Restauração concluída. Confira os padrões e a impressora. Revise e publique os desenhos em Designer → Modelos.');
       }else if(autos().length||archived().length)report('Há edições interrompidas. Abra Administração → Backup → Histórico e recuperação.');
     }catch{}
   }
-  return {ready,library,snapshot,saveUnits,checkpoint,saveDrafts,people,authorize,prepare,mount,startup};
+  return {ready,library,recent,snapshot,saveUnits,checkpoint,saveDrafts,people,authorize,prepare,mount,startup};
 })();

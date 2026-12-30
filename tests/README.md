@@ -18,6 +18,7 @@ python tests/batch.py
 python tests/experience.py
 python tests/units.py
 python tests/maintenance.py
+python tests/consolidation.py
 ```
 
 | Arquivo | O que verifica |
@@ -33,6 +34,7 @@ python tests/maintenance.py
 | advanced.py | Grupos, tabelas, edição proporcional, margens, guias, ZPL filtrado e formato 5 nas quatro posições |
 | rules.py | Regras, máscaras, cálculos, datas, impressão simulada, reimpressão, falha, concorrência e restauração de séries |
 | experience.py | Tutorial e ajuda, foco, validação, tela cheia, personalização, imagem, migração e dispositivos estreitos |
+| consolidation.py | Treinamento, numeração isolada, ZPL marcado, restauração de versões, giro, zoom, revisão por setor, perfil, fila simulada e tela estreita |
 | maintenance.py | Conferência sem gravação, integridade, formato anterior, relatório, lote pendente, simulação, falha de escrita e retomada do diário |
 | units.py | Painel, agrupamento, cópias, seletor inicial, cancelamento de troca, filtros, aparência, séries, arquivo de setor, migração completa, reversão e telas estreitas |
 | batch.py | Perfis, calibração, CSV, Excel, provas, lote, concorrência, falha, retomada e backup |

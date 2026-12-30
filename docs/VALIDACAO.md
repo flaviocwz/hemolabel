@@ -2,6 +2,10 @@
 
 Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
 
+## Piloto da 4.7 no computador do setor
+
+Siga o [roteiro de homologação da 4.7](HOMOLOGACAO-4.7.md) em um perfil de teste antes de mudar de versão. O [guia com telas](../Guia-HemoLabel-4.7.pdf) acompanha a equipe do backup até a saída do treinamento.
+
 ## Piloto da 4.6 no computador do setor
 
 - [ ] Encerrar lotes, anotar a última numeração de teste, baixar um backup da 4.5 e preservar a pasta. Não limpar o perfil antigo.

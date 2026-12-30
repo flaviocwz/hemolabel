@@ -1,22 +1,32 @@
-# HemoLabel 4.6
+# HemoLabel 4.7
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.6](Guia-HemoLabel-4.6.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.7](Guia-HemoLabel-4.7.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
 
-## Comece pela versão 4.6
+## Comece pela versão 4.7
 
 1. Na versão anterior, encerre os lotes e salve os desenhos. Use **Administração → Backup → Baixar backup completo**. Guarde a pasta e o arquivo originais.
-2. Extraia o ZIP da 4.6 em outra pasta. Abra **INICIAR_HEMOSE.bat** no Windows. Em **Administração → Manutenção**, use **Conferir backup** para conferir o arquivo da versão antiga sem substituir os dados locais.
+2. Extraia o ZIP da 4.7 em outra pasta. Abra **INICIAR_HEMOSE.bat** no Windows. Em **Administração → Manutenção**, use **Conferir backup** para conferir o arquivo da versão antiga sem substituir os dados locais.
 3. Se o destino já estiver em uso, guarde também uma cópia dele. Em **Administração → Backup → Restaurar ou migrar**, selecione o arquivo de origem. Confira o resumo antes de confirmar. A página recarrega. Os modelos chegam como rascunhos.
 4. Confira a próxima numeração, a impressora, os setores e os modelos. Teste no papel e publique os aprovados. Mantenha a emissão de cada série em um único computador.
+
+### O que mudou na 4.7
+
+- **Administração → Treinamento** abre um ambiente temporário nesta aba. Escolha o exemplo fictício ou copie os modelos e setores do posto. A faixa amarela identifica a sessão. A fila e os contadores da produção ficam de fora. A impressora usa papel de verdade. Descarte as vias de teste. Use **Voltar à produção → Encerrar treinamento** ao terminar.
+- **Designer → Versões e comparação** guarda versões nomeadas do modelo, compara o editor com uma referência e permite voltar ao desenho escolhido sem publicá-lo. Use Ctrl + Z para desfazer. Para ampliar um detalhe, segure Ctrl e gire a roda do mouse sobre o desenho.
+- **Administração → Painel → Revisar modelos** mostra os desenhos do setor, o estado da publicação, as regras, os campos sem vínculo direto com a impressão, a série e os ajustes de saída.
+- **Conferir saída** compara a etiqueta com a fila e o perfil selecionados. **Verificar fila** consulta o QZ Tray sem enviar etiquetas. Verifique o rolo físico, o corte e a leitura dos códigos.
+- O backup completo da 4.7 inclui as versões nomeadas. Use a 4.7 para restaurá-las. A edição local continua sem contas individuais ou autenticação da autoria das etapas.
+
+[Guia ilustrado](Guia-HemoLabel-4.7.pdf) · [Limites e testes da 4.7](docs/HOMOLOGACAO-4.7.md)
 
 ### Manutenção e cópias de segurança
 
 - O painel **Manutenção** mostra o espaço estimado usado pelo HemoLabel, o número de setores, rascunhos, publicações e séries já iniciadas. Ele sinaliza vínculos ausentes, setores com modelos sem publicação, edições interrompidas e lotes pendentes.
 - **Conferir backup** verifica um arquivo completo e permite simular a restauração. Na origem, observe se o conteúdo ainda coincide com o do navegador. É comum haver diferenças no destino. Uma conferência bem-sucedida não testa a impressora nem garante espaço livre.
 - **Baixar relatório de suporte** produz um TXT com contagens e avisos técnicos. O relatório não leva dados preenchidos, nomes, senhas, modelo de etiqueta, nome de setor ou fila da impressora.
-- Os backups completos da 4.6 usam o formato 2 com SHA-256 para detectar danos acidentais. O formato 1 das versões 4.0 a 4.5 continua legível com verificação estrutural. **A 4.5 não lê o novo backup completo.** Preserve o arquivo antigo para eventual retorno.
+- Os backups completos da 4.6 e da 4.7 usam o formato 2 com SHA-256 para detectar danos acidentais. O formato 1 das versões 4.0 a 4.5 continua legível com verificação estrutural. **A 4.5 não lê o novo backup completo.** Preserve o arquivo antigo para eventual retorno.
 - Os dados continuam no perfil deste navegador. A soma de verificação não protege a confidencialidade nem comprova autoria. Use arquivos de origem conhecida e guarde cópias externas em local autorizado.
 
 [Guia de manutenção](Guia-HemoLabel-4.6.pdf) · [Formato e limites técnicos](docs/MANUTENCAO-4.6.md) · [Conferência no posto](docs/VALIDACAO.md)
@@ -90,7 +100,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.6, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.7, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -193,7 +203,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.6, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.7, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 

@@ -1,24 +1,38 @@
-﻿HemoLabel 4.6 | Guia de instalação e uso local
+﻿HemoLabel 4.7 | Guia de instalação e uso local
 
-Comece pelo Guia-HemoLabel-4.6.pdf. Para atualizar da 4.5, leia a página 1.
+Comece pelo Guia-HemoLabel-4.7.pdf. Para atualizar da 4.6, leia a página 1.
 
 Antes de trocar de pasta ou de computador
 • Conclua os lotes. Na versão antiga, abra Administração > Backup.
   Baixe o backup completo e guarde também a pasta antiga.
-• Extraia todo o ZIP da 4.6 em outra pasta e abra INICIAR_HEMOSE.bat.
-• Na 4.6, abra Administração > Manutenção > Conferir backup. Selecione
+• Extraia todo o ZIP da 4.7 em outra pasta e abra INICIAR_HEMOSE.bat.
+• Na 4.7, abra Administração > Manutenção > Conferir backup. Selecione
   o arquivo .json da origem. Esta conferência preserva os dados atuais.
   A faixa amarela de formato anterior é esperada em cópias da 4.5.
 • Para aplicar a cópia, use Administração > Backup > Restaurar ou migrar.
   Se o destino já estiver em uso, guarde também uma cópia dele antes.
   Revise a numeração, as impressoras e os rascunhos. Teste antes de publicar.
-• A versão 4.5 não abre o backup completo da 4.6. Preserve o arquivo antigo.
+• Use a 4.7 para recuperar versões nomeadas. Preserve a cópia antiga.
 • O relatório de suporte é um resumo técnico. Para transferir os dados,
   use o backup completo. Guarde-o em local autorizado, pois inclui nomes.
 • A senha local, os dados digitados na etiqueta e o lote em andamento
   ficam fora do backup. Trabalhe em um único posto por série.
 
+Primeiro teste com a equipe
+• Em Administração > Treinamento, clique em Usar um exemplo pronto.
+  Inicie o treinamento e confirme a faixa amarela antes de praticar.
+• Em um dos três originais, clique em Preencher exemplo. Use somente
+  dados fictícios. A impressão usa papel real. Descarte as vias de treino.
+• Clique em Voltar à produção e depois em Encerrar treinamento.
+  As mudanças da aula são descartadas. Confira se a faixa desapareceu.
+• Em Designer > Versões e comparação, guarde uma versão antes de editar.
+  As versões da produção entram no backup completo.
+• Em Administração > Painel > Revisar modelos, escolha a equipe.
+• Em Conferir saída, confira o rolo e a resolução. Verificar fila
+  consulta o QZ Tray sem enviar uma impressão.
+
 Para organizar setores, abra Guia-HemoLabel-4.5.pdf.
+Para conferir um backup, abra Guia-HemoLabel-4.6.pdf.
 
 Organizar a equipe na versão 4.5
 • Em Administração > Painel > Novo setor, dê um nome e marque os modelos.
@@ -61,7 +75,7 @@ Guia-HemoLabel-4.0.pdf explica o backup, o acesso e a impressora.
 
 Já usa a versão 4.0, 4.2, 4.3, 4.4 ou 4.5?
 Salve os desenhos. Em Administração > Backup, clique em Baixar backup completo.
-Guarde a pasta antiga. Extraia a 4.6 em uma nova pasta e abra INICIAR_HEMOSE.bat.
+Guarde a pasta antiga. Extraia a 4.7 em uma nova pasta e abra INICIAR_HEMOSE.bat.
 Em Administração > Backup, use Restaurar ou migrar. Confira os padrões e a fila.
 Os modelos chegam como rascunhos. Teste na impressora antes de publicar.
 
@@ -86,7 +100,7 @@ Atualização com arquivos antigos
    Exporte os padrões em Administração > Backup > Exportar JSON e os
    responsáveis em Arquivos > Cadastro e backup de responsáveis > Exportar.
 3. Extraia o ZIP inteiro em outra pasta e abra INICIAR_HEMOSE.bat.
-4. Na 4.6, use Administração > Backup > Restaurar ou migrar. Selecione
+4. Na 4.7, use Administração > Backup > Restaurar ou migrar. Selecione
    os arquivos juntos, confira o resumo e clique em Restaurar e reabrir.
    Confira fila, resolução e modelo inicial. Teste os desenhos e publique
    os modelos aprovados. Veja docs/VALIDACAO.md para a lista completa.
@@ -141,7 +155,7 @@ Criar o formulário de outro setor (páginas 8 e 9 do guia)
    ajuste os títulos no Designer. Um campo sem vínculo só aparece na tela.
    Campos usados em códigos exigem preenchimento.
 7. O backup da galeria inclui abas e campos. Exporte as configurações à parte.
-   Os setores não separam permissões. Use a 4.6 para restaurar backups atuais.
+   Os setores não separam permissões. Use a 4.7 para restaurar backups atuais.
 
 Abra Guia-Designer-3.9.pdf. A primeira página mostra como usar as etiquetas
 publicadas. As outras nove páginas explicam como criar modelos e fazer cópias.
@@ -217,7 +231,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.6, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.7, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.

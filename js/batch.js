@@ -399,6 +399,8 @@ const Batch=(()=>{
       const config=qz.configs.create(q,{forceRaw:true,encoding:'UTF-8',jobName});
       if(!confirm((j.status==='partial'?'REIMPRESSÃO • Confirme que o envio anterior terminou.\n':'')+
         summary.join('\n')+'\n'+info(ctx)+'\nEnviar agora?'))return;
+      const dispatch=Lab.preparePrint(config,[z]);
+      if(!dispatch){say('Impressão de treinamento cancelada.');return}
       try{
         await lock(()=>{
           checkLive();
@@ -421,7 +423,7 @@ const Batch=(()=>{
         checkLive();
         say('Enviando '+jobName+'…');
         check(!alarm,'Confira a impressora.');
-        await qz.print(config,[z]);
+        await dispatch();
         for(const rec of j.records.slice(i,i+count))rec.result='sent';
         await lock(()=>{checkLive();save({...j,status:'sent'})});
         say('Trabalho '+jobName+' enviado. Confira as vias no papel.');

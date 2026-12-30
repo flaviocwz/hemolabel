@@ -9,7 +9,7 @@ window.HemoTransfer=function(app,repository){
   const waitBatch='Conclua ou encerre o lote pendente antes de restaurar.';
   function values(){
     ensure(ready()&&app.inSync(),'Reabra o sistema e confira os padrões antes do backup.');
-    return {units:HemoUnits.pack(HemoUnits.read()),identities:SectorIdentity.read(),profiles:Press.read(),links:Press.getLinks(),counters:FieldRules.counters(),preferences:app.checked(app.prefs()),
+    return {versions:Versions.read(),units:HemoUnits.pack(HemoUnits.read()),identities:SectorIdentity.read(),profiles:Press.read(),links:Press.getLinks(),counters:FieldRules.counters(),preferences:app.checked(app.prefs()),
       names:people(array(get(names))),drafts:library(),published:app.live(),history:recent(),
       interrupted:[...archived(),...autos().map(record)],theme:document.documentElement.dataset.theme,operator:get(simple)==='1'};
   }
@@ -56,6 +56,11 @@ window.HemoTransfer=function(app,repository){
       lines.push('Adicionar '+result.added.length+' rascunho(s). '+result.renamed+' renomeado(s) e '+result.skipped+' repetido(s) ignorado(s).');
     }
     if(full){
+      if(full.versions!==undefined){
+        const {items,count}=Versions.merge(full.versions,layouts[0],destinations);
+        if(count)changes[HemoStore.keys.versions]=JSON.stringify(items);
+        if(full.versions.length)lines.push('Versões nomeadas a adicionar: '+count+'. As anteriores serão mantidas.');
+      }
       if(full.units!==undefined){
         const {data,added,skipped,missing}=HemoUnits.restore(full.units,layouts[0],destinations,app.live());
         if(added)changes[HemoUnits.key]=JSON.stringify(data);
@@ -123,6 +128,7 @@ window.HemoTransfer=function(app,repository){
     return {...review,checked,full};
   }
   async function download(){
+    ensure(!HemoStore.practice,'O backup completo só está disponível em produção.');
     const original=snapshot(),data=values();
     const doc=await F.create(data);
     ensure($('printer').open&&snapshot()===original,'Os dados mudaram. Gere uma nova cópia.');
@@ -147,6 +153,7 @@ window.HemoTransfer=function(app,repository){
     const request=++attempt;
     $('backupMsg').textContent='';
     try{
+      ensure(!HemoStore.practice,'A restauração está desativada no treinamento.');
       const review=await inspect(files,false);
       if(request!==attempt||!$('printer').open||$('backup').hidden)return;
       ensure(get(batch)===null,waitBatch);
@@ -167,7 +174,7 @@ window.HemoTransfer=function(app,repository){
           const apply=()=>{
             validate();
             transaction(review.changes);
-            try{sessionStorage.setItem('hemolabel.restored','1')}catch{}
+            try{sessionStorage.setItem(HemoStore.restoredKey,'1')}catch{}
             location.reload();
           };
           // Compartilha a fila já usada pelo emissor para não recuar uma série durante a troca.

@@ -36,6 +36,10 @@ Implementada. O [guia de setores](Guia-HemoLabel-4.5.pdf) apresenta o Painel, a 
 
 Implementada na edição HTML. O [guia de manutenção](Guia-HemoLabel-4.6.pdf) apresenta o diagnóstico e a conferência de backups. O [documento técnico](docs/MANUTENCAO-4.6.md) descreve o armazenamento, o formato de migração e os limites desta versão.
 
+## 4.7 · Treinamento e revisão antes da impressão
+
+Implementada na edição HTML portátil. O [guia da 4.7](Guia-HemoLabel-4.7.pdf) apresenta o treinamento separado, as versões do Designer, a revisão por setor e a conferência de saída. O [roteiro de homologação](docs/HOMOLOGACAO-4.7.md) orienta os testes pendentes com o equipamento físico.
+
 ## Antes de um piloto com contas individuais
 
 Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.

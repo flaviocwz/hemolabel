@@ -458,6 +458,7 @@
       else $('hubShortcut').parentElement.after($('recoverNotice'));
     }
     if(name==='hub')UnitPanel.dashboard();
+    if(name==='training')Lab.prepare();
     if(name==='maintenance')Maintenance.refresh();
   }
   $$('[data-pane]').forEach(btn=>btn.onclick=()=>pane(btn.dataset.pane));
@@ -840,7 +841,7 @@ ${paiBorderExtra}${crossBorderExtra}
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `HEMOSE_etiqueta_${$('model')?.value}_${d}dpi.zpl`;
+    a.download = (HemoStore.practice?'TREINAMENTO_':'')+`HEMOSE_etiqueta_${$('model')?.value}_${d}dpi.zpl`;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
@@ -871,9 +872,11 @@ ${paiBorderExtra}${crossBorderExtra}
       if(pub.active&&!pub.validate())return;
       const zpl=outputZpl(dpi,Number($('qty').value),printer);
       const config = qz.configs.create(printer, { encoding: 'UTF-8', forceRaw: true, jobName: pub.active?.tabs?'HemoLabel - Etiqueta de setor':'HEMOSE - Etiqueta transfusional' });
+      const dispatch=Lab.preparePrint(config,[zpl]);
+      if(!dispatch){setStatus('Impressão de treinamento cancelada.');return}
       if(pub.serial)await pub.reserve();
       setStatus('Enviando ZPL à ' + printer + '…');
-      await qz.print(config, [zpl]);
+      await dispatch();
       const modelLabel = pub.active ? pub.active.name : $('model')?.value === 'dual' ? 'Segmento+Bolsa (Rotacionado)' : ($('model')?.value === 'modern' ? 'Moderno' : 'Padrão');
       setStatus('Comando ZPL (' + modelLabel + ', ' + dpi + ' DPI) enviado à fila ' + printer + '. Confirme fisicamente a escala, o corte e todos os dados antes de qualquer uso.');
     } catch (e) {
@@ -942,10 +945,10 @@ ${paiBorderExtra}${crossBorderExtra}
     applySettings();
     newDefaults();
     workspace.startup(setStatus);
-    const station={queue:()=>selected||prefs.printer,find:()=>findZebraPrinters(true),ready:()=>inSync()&&!loadError,
+    const station={openTraining:()=>{openPanel($('adminBtn'));pane('training')},queue:()=>selected||prefs.printer,find:()=>findZebraPrinters(true),ready:()=>inSync()&&!loadError,
       pub,refresh,validate:validateForm,ids:IDS,prefs:()=>prefs,collect:collectValues,legacy:(v,d,q)=>$('model').value==='dual'?makeZPLDual(v,d,q):makeZPL(v,d,q),
       status:setStatus,preview:labelPreview.build};
-    Press.setup(station);Batch.mount(station);
+    Press.setup(station);Batch.mount(station);Lab.mount(station,pane);Readiness.mount(station,pane);
     if(loadError)setStatus('Não foi possível ler as configurações locais. Confira o armazenamento ou restaure o backup.',true);
     updateQZBanner();
     if (typeof qz === 'undefined') {
@@ -1002,7 +1005,7 @@ ${paiBorderExtra}${crossBorderExtra}
       if(!inSync()||target!==expected||target!==$('printerName').value||JSON.stringify(profile)!==JSON.stringify(Press.current()))throw Error('Fila alterada. Confira a impressora.');
       if(!confirm('Imprimir UMA amostra de teste?\n'+description+'\nFila: '+target+'\nUse apenas dados fictícios.'))return false;
       const config=qz.configs.create(target,{encoding:'UTF-8',forceRaw:true,jobName:'HemoLabel - TESTE'});
-      await qz.print(config,[zpl]);
+      await Lab.send(config,[zpl]);
       return true;
     }
   });

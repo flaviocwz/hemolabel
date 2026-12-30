@@ -1,8 +1,8 @@
 // Formato de intercâmbio. A soma SHA-256 detecta danos acidentais, sem autenticar a origem.
 window.HemoBackupFormat=(()=>{
   'use strict';
-  const format='HemoLabel-workspace',version=2,release='4.6',limit=20*1024*1024;
-  const sections=['preferences','names','units','identities','profiles','links','counters',
+  const format='HemoLabel-workspace',version=2,release='4.7',limit=20*1024*1024;
+  const sections=['versions','preferences','names','units','identities','profiles','links','counters',
     'drafts','published','history','interrupted','theme','operator'];
   // A ordem das propriedades e a indentação não alteram a conferência.
   function canonical(value){
@@ -26,13 +26,13 @@ window.HemoBackupFormat=(()=>{
     if(doc.version===1&&!Object.hasOwn(doc,'integrity')&&!Object.hasOwn(doc,'release'))return false;
     if(doc.version!==version)throw Error('Versão de backup incompatível. Confira a versão do programa de origem.');
     const {integrity,...body}=doc;
-    if(!sections.every(k=>Object.hasOwn(body,k))||typeof body.release!=='string'||
+    if(!sections.every(k=>(k==='versions'&&body.release==='4.6')||Object.hasOwn(body,k))||typeof body.release!=='string'||
        !/^\d+\.\d+$/.test(body.release)||typeof body.exportedAt!=='string'||!Number.isFinite(Date.parse(body.exportedAt))||
        integrity?.algorithm!=='SHA-256'||integrity.value!==await digest(body))
       throw Error('Integridade inválida. O arquivo está incompleto ou foi alterado. Baixe outro backup na origem.');
     return true;
   }
-  const matches=(a,b)=>sections.every(k=>canonical(a[k])===canonical(b[k]));
+  const matches=(a,b)=>sections.every(k=>canonical(k==='versions'&&a[k]===undefined?[]:a[k])===canonical(b[k]));
   async function read(files){
     if(!files.length||files.length>100||files.reduce((sum,f)=>sum+f.size,0)>limit)
       throw Error('Limite de 100 arquivos e 20 MB por vez.');

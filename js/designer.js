@@ -348,7 +348,17 @@ window.mountDesigner = function mountDesigner(app) {
   }
   $('dsUndo').onclick=()=>history(undo,redo);
   $('dsRedo').onclick=()=>history(redo,undo);
-  $('dsZoom').onclick=()=>{zoom=100;fit()};
+  $('dsZoom').onclick=()=>{zoom=100;fit();stage.scrollLeft=stage.scrollTop=0};
+  stage.addEventListener('wheel',e=>{
+    if(!e.ctrlKey||drag||!doc||modalOpen()||!e.deltaY)return;
+    e.preventDefault();
+    const before=sheet.getBoundingClientRect();
+    const x=(e.clientX-before.left)/before.width,y=(e.clientY-before.top)/before.height;
+    zoom=clamp(zoom+(e.deltaY<0?25:-25),50,300);fit();
+    const after=sheet.getBoundingClientRect();
+    stage.scrollLeft+=after.left+x*after.width-e.clientX;
+    stage.scrollTop+=after.top+y*after.height-e.clientY;
+  },{passive:false});
   $('dsMinus').onclick=()=>{zoom-=25;fit()};
   $('dsPlus').onclick=()=>{zoom+=25;fit()};
   $('dsName').oninput=e=>{doc.name=e.target.value;updateStatus()};
@@ -535,6 +545,7 @@ window.mountDesigner = function mountDesigner(app) {
       el[size]=round(begin?end-el[a]:result.pos-el[a]);
     }
   }
+  let dragFrame=0;
   function movePointer(e){
     if(!doc||preview)return;
     const [x,y]=point(e);rulers.cursor([x,y]);
@@ -554,9 +565,13 @@ window.mountDesigner = function mountDesigner(app) {
     }
     if(drag.action==='resize')resizeDrag(x-drag.x,y-drag.y,e.altKey);
     else moveDrag(x-drag.x,y-drag.y,e.altKey);
-    draw();inspector();
+    // Manter o último movimento sem refazer o bitmap para cada evento do mouse.
+    if(!dragFrame)dragFrame=requestAnimationFrame(()=>{
+      dragFrame=0;if(doc&&drag){draw();inspector()}
+    });
   }
   function finish(save){
+    cancelAnimationFrame(dragFrame);dragFrame=0;
     if(!drag)return;
     const state=drag;drag=null;
     if(sheet.hasPointerCapture(state.id))sheet.releasePointerCapture(state.id);
@@ -667,6 +682,17 @@ window.mountDesigner = function mountDesigner(app) {
     lastSaved=imported?'':serialize();
     $('dsShelf').close();$('dsSource').value='demo';paint(true);
   }
+  Versions.bind(app.pub.list);
+  $('dsVersions').onclick=()=>{
+    try{
+      if(!doc.name.trim()||!doc.items.length)return message('Dê um nome ao desenho e insira pelo menos uma camada.');
+      Versions.open(doc,model=>{
+        const before=capture();
+        doc=model;choose([]);preview=false;multi=false;$('dsSource').value='demo';
+        remember(before);paint();message('Versão no editor. Use Salvar para substituir o rascunho.');
+      });
+    }catch(e){message(storageError(e))}
+  };
   $('dsSave').onclick=()=>{
     doc.name=doc.name.trim();$('dsName').value=doc.name;
     if(!doc.name){$('dsName').focus();return message('Dê um nome ao modelo antes de salvar.')}
@@ -780,7 +806,7 @@ window.mountDesigner = function mountDesigner(app) {
     const zpl=Press.tune(E.zpl($('dsProof')),profile);
     $('dsDownload').onclick=()=>{
       if(!source||confirm('O ZPL terá os dados do formulário sem senha. Confirma que são fictícios?'))
-        download('HemoLabel-teste-'+doc.dpi+'dpi.zpl','text/plain',zpl);
+        download((HemoStore.practice?'TREINAMENTO_':'')+'HemoLabel-teste-'+doc.dpi+'dpi.zpl','text/plain',zpl);
     };
     $('dsPrint').onclick=async()=>{
       $('dsPrint').disabled=true;
@@ -808,6 +834,10 @@ window.mountDesigner = function mountDesigner(app) {
     auto.detach();doc=null;drag=null;clip=null;undo=[];redo=[];selected=[];
   });
   $('dsExit').onclick=exit;
+  root.addEventListener('close',()=>{
+    cancelAnimationFrame(dragFrame);dragFrame=0;
+    if(!root.open)for(const id of ['dsCanvas','dsMini','dsProof'])$(id).width=1;
+  });
   root.oncancel=e=>{e.preventDefault();if(drag)finish(false);else if(!preview&&(multi||selected.length))$('dsClear').click();else exit()};
   window.addEventListener('beforeunload',e=>{if(dirty()){auto.flush();e.preventDefault();e.returnValue=''}});
   const openForm=SectorForms.mount(app);

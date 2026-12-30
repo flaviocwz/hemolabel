@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.7 · Treinamento, versões e conferência de saída
+
+- Treinamento temporário por aba com exemplo fictício, cópia opcional dos modelos e setores, séries separadas, aviso de impressão física e marca nas saídas. Cada parte de Segmento + Bolsa recebe a marca no ZPL.
+- Versões nomeadas no Designer e no backup completo. Comparação com rascunho, publicação e histórico do modelo. Recuperação no editor com opção de desfazer.
+- Zoom no ponto indicado pelo mouse com Ctrl e roda, atualização do desenho durante o arrasto e liberação de telas temporárias.
+- Revisão de modelos por setor. Conferência de posição, tamanho, DPI, perfil e mídia, com consulta opcional da fila no QZ Tray.
+- [Guia ilustrado](Guia-HemoLabel-4.7.pdf) e [roteiro de homologação](docs/HOMOLOGACAO-4.7.md).
+
 ## 4.6 · Manutenção e preparação para migração
 
 - Painel de verificação do posto, alertas de pendências e relatório de suporte sem dados preenchidos ou nomes de cadastro.
