@@ -1,5 +1,12 @@
 # Histórico do HemoLabel
 
+## 5.0 · Piloto 1
+
+- Contas, autorizações por setor, proteção de sessão e confirmação de cada ato com senha individual.
+- Serviço local com SQLite, histórico por revisão, troca de plantão, pedidos idempotentes e conferência no papel.
+- Três etiquetas nativas marcadas, formulário simples para outros setores, tela escura, prévia e configuração de fila.
+- Cópia verificada e restauração em diretório novo. [Roteiro do piloto](docs/PILOTO-5.0.md).
+
 ## 4.7 · Treinamento, versões e conferência de saída
 
 - Treinamento temporário por aba com exemplo fictício, cópia opcional dos modelos e setores, séries separadas, aviso de impressão física e marca nas saídas. Cada parte de Segmento + Bolsa recebe a marca no ZPL.

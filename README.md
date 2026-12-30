@@ -1,3 +1,13 @@
+# HemoLabel 5.0 · Piloto local
+
+**Pré-lançamento para exercícios com dados fictícios.** Use [o pacote x64 do piloto](https://github.com/flaviocwz/hemolabel/releases/tag/v5.0-piloto.1) e execute **INICIAR_HEMOLABEL_5.bat**. O serviço local usa SQLite e contas individuais para registrar as etapas do plantão. Cada pedido de teste exige conferência física. As vias têm a marca PILOTO - SEM VALIDADE.
+
+[Guia da equipe](Guia-HemoLabel-5.0.pdf) · [Instalação, segurança e restauração](docs/PILOTO-5.0.md) · [Versão estável 4.7](https://github.com/flaviocwz/hemolabel/releases/tag/v4.7)
+
+O fluxo protegido atende aos três modelos originais e a setores com formulário simples. A importação assistida da 4.7 aproveita dados de configuração. O Designer, os lotes e os modelos livres continuam na edição anterior. Os arquivos HTML e o iniciador antigos na raiz deste repositório pertencem à 4.7. O pacote da 5.0 contém apenas o piloto.
+
+---
+
 # HemoLabel 4.7
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.

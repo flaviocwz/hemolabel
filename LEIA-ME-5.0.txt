@@ -1,0 +1,26 @@
+﻿HemoLabel 5.0 | Piloto local para Windows 10 e 11 x64
+
+Somente para exercícios com informações fictícias.
+Mantenha a versão 4.7 e o backup dela separados.
+
+1. Extraia todo o ZIP em uma pasta local.
+2. Dê dois cliques em INICIAR_HEMOLABEL_5.bat.
+3. Deixe a janela preta aberta. O navegador mostra a tela do posto.
+4. No primeiro acesso, crie uma conta para a administração.
+   Não existe senha de fábrica. Guarde sua senha em local seguro.
+5. Em Administração, clique em Nova conta. Para o primeiro teste, crie
+   uma pessoa com Registrar e outra com Liberar e Imprimir.
+   Cadastre um segundo administrador para ajudar na recuperação.
+6. Clique em Sair. Entre com a primeira conta de teste. Troque a senha
+   provisória. Use Nova etiqueta e Preencher exemplo. Confira e confirme.
+7. Saia. Entre com a outra conta e abra a ficha pendente. A senha da
+   primeira pessoa não é necessária. Cada pessoa confirma sua etapa.
+
+Leia o Guia-HemoLabel-5.0.pdf. É possível treinar o registro e a liberação
+sem instalar uma impressora. Para imprimir, use QZ Tray e uma fila ZPL
+de teste. Descarte as vias com a marca PILOTO - SEM VALIDADE.
+
+Na próxima abertura, use o mesmo perfil do Windows e o mesmo computador.
+O banco e as cópias ficam em %LOCALAPPDATA%\HemoLabel\Piloto-5.
+Proteja essa pasta. As cópias contêm dados privados e não são criptografadas.
+O programa não substitui a ficha oficial ou a validação do setor.

@@ -1,5 +1,7 @@
 # Conferência do HemoLabel
 
+Para o piloto da 5.0, execute `node tests/pilot-service.js` e `python tests/pilot.py`. Os testes usam diretórios temporários. O segundo simula a impressão no Chromium. O restante deste arquivo refere-se à versão 4.7.
+
 Execute a partir da raiz do código-fonte, com Python 3, Chromium disponível como `chromium` no PATH e os pacotes Playwright, Pillow, zxing-cpp, openpyxl e PyMuPDF. Cada teste inicia um servidor restrito a 127.0.0.1 em uma porta temporária e um perfil isolado. Os exemplos usam dados fictícios. Os comandos de impressão usam uma simulação.
 
 ```sh

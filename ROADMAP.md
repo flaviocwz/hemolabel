@@ -44,7 +44,11 @@ Implementada na edição HTML portátil. O [guia da 4.7](Guia-HemoLabel-4.7.pdf)
 
 Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
 
-## 5.0 · Estudo de aplicativo Windows
+## 5.0 · Piloto local
+
+O [piloto](docs/PILOTO-5.0.md) usa navegador e serviço local em um único PC. A próxima etapa é a homologação com dados fictícios, testes com equipamento físico, revisão da administração de identidades e do histórico e avaliação dos modelos personalizados e lotes. A 4.7 permanece separada.
+
+## Avaliação posterior de aplicativo Windows
 
 Avaliar Tauri para instalação opcional, dados em arquivos, cópias externas programadas e atualização. Comparar implantação em PCs sem internet, permissões, suporte ao QZ Tray e retorno à versão anterior. Preservar a edição HTML portátil.
 
