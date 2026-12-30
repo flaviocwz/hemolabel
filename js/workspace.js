@@ -7,7 +7,7 @@ window.HemoWorkspace=(()=>{
   const preferences=prefix+'preferences.v1', theme=prefix+'theme.v1', simple=prefix+'operator.v1';
   const archive=prefix+'interrupted.v1';
   const names='hemose_compat_responsaveis_v1', journal=prefix+'restore.v1', limit=15;
-  const allowed=[Press.key,Press.links,FieldRules.storage,historyKey,archive,drafts,preferences,theme,simple,names];
+  const allowed=[SectorIdentity.key,Press.key,Press.links,FieldRules.storage,historyKey,archive,drafts,preferences,theme,simple,names];
   const get=k=>localStorage.getItem(k);
   const put=(k,v)=>{
     if(v===null)localStorage.removeItem(k);
@@ -177,7 +177,7 @@ window.HemoWorkspace=(()=>{
   const format='HemoLabel-workspace';
   function backup(app){
     ensure(ready()&&app.inSync(),'Reabra o sistema e confira os padrões antes do backup.');
-    const data={format,version:1,profiles:Press.read(),links:Press.getLinks(),counters:FieldRules.counters(),exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
+    const data={format,version:1,identities:SectorIdentity.read(),profiles:Press.read(),links:Press.getLinks(),counters:FieldRules.counters(),exportedAt:new Date().toISOString(),preferences:app.checked(app.prefs()),
       names:people(array(get(names))),drafts:library(),published:app.live(),history:recent(),
       interrupted:[...archived(),...autos().map(record)],theme:document.documentElement.dataset.theme,operator:get(simple)==='1'};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
@@ -191,7 +191,7 @@ window.HemoWorkspace=(()=>{
   function plan(docs,app){
     const original=snapshot(),changes={},lines=[],layouts=[];
     ensure(ready(),'Reabra o sistema para conferir uma restauração pendente.');
-    let settings,roster,full;
+    let settings,roster,full,destinations=[];
     ensure(docs.length>0);
     for(const d of docs){
       if(d?.format===format){
@@ -220,10 +220,19 @@ window.HemoWorkspace=(()=>{
     }
     if(layouts.length){
       const result=L.restore(layouts,library());
+      destinations=result.destinations;
       changes[drafts]=JSON.stringify(result.merged);
       lines.push('Adicionar '+result.added.length+' rascunho(s). '+result.renamed+' renomeado(s) e '+result.skipped+' repetido(s) ignorado(s).');
     }
     if(full){
+      if(full.identities!==undefined){
+        const result=SectorIdentity.restore(full.identities,layouts[0],destinations,app.live());
+        if(result.count){
+          changes[SectorIdentity.key]=JSON.stringify(result.list);
+          lines.push('Aplicar '+result.count+' identidade(s) visual(is) aos modelos correspondentes. Revisar em Aparência.');
+        }
+        if(result.skipped)lines.push('Identidades sem modelo ou com publicação local diferente, mantidas de fora: '+result.skipped+'.');
+      }
       if(full.profiles!==undefined){
         const profiles=Press.sanitize(full.profiles);
         changes[Press.key]=JSON.stringify({...profiles,active:'',list:profiles.list.map(p=>({...p,approved:false}))});
@@ -403,5 +412,5 @@ window.HemoWorkspace=(()=>{
       }else if(autos().length||archived().length)report('Há edições interrompidas. Abra Administração → Backup → Histórico e recuperação.');
     }catch{}
   }
-  return {ready,checkpoint,saveDrafts,people,authorize,prepare,mount,startup};
+  return {ready,library,checkpoint,saveDrafts,people,authorize,prepare,mount,startup};
 })();

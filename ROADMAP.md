@@ -26,7 +26,11 @@ Implementada com [perfis, ajustes de posição, calibração assistida, provas P
 
 ## 4.4 · Experiência de uso
 
-Reorganizar a Administração, permitir cores e logotipo por setor, incluir tutorial, ajuda contextual, tela cheia do operador e melhorias de acessibilidade e avisos. Validar com usuários iniciantes.
+Implementada. A Administração reúne ajustes de etiquetas e do computador. A aparência por setor, o tutorial, a ajuda contextual, a tela cheia e os avisos estão no [guia da 4.4](Guia-HemoLabel-4.4.pdf). A validação com usuários iniciantes, Windows, leitor e impressora reais continua pendente. Veja o [roteiro do piloto](docs/VALIDACAO.md).
+
+## Propostas posteriores à 4.4
+
+Avaliar administração modular e preparação da migração. A definição da sequência depende da aprovação do projeto. Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
 
 ## 5.0 · Estudo de aplicativo Windows
 

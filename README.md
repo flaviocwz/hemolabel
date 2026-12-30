@@ -1,12 +1,26 @@
-# HemoLabel 4.3
+# HemoLabel 4.4
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.3](Guia-HemoLabel-4.3.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.4](Guia-HemoLabel-4.4.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
 
-## Comece pela versão 4.3
+## Comece pela versão 4.4
 
 Na versão antiga, baixe o backup completo em **Administração → Backup** e guarde a pasta. Extraia o ZIP em uma nova pasta e abra **INICIAR_HEMOSE.bat**. Use **Restaurar ou migrar**, revise os rascunhos e publique os modelos validados. Verifique a numeração antes de emitir.
+
+### Novidades da 4.4
+
+- **Conheça a tela em 4 passos** destaca os controles sem preencher ou enviar etiquetas. O convite aparece no primeiro uso. Para repetir, abra **Ajuda**.
+- Use **F1** no campo ou clique na interrogação da seção. O contador inclui os campos obrigatórios ativos em todas as abas. Os avisos de erro podem ser dispensados. A contagem não substitui a conferência.
+- **Tela cheia** amplia o trabalho do operador e esconde Administração e Arquivos. Use Esc ou **Sair da tela cheia** para voltar. O botão de quatro cantos abaixo da etiqueta amplia só a prévia.
+- Em **Administração → Aparência**, escolha o setor, defina o nome do cabeçalho, uma das seis cores e, se desejar, uma imagem local PNG ou JPG de até 2 MB. Clique em **Salvar aparência**. Para voltar ao padrão, use **Usar aparência original** e salve.
+- Cada formulário com abas salvo em **Setores** usa uma identidade vinculada ao nome do modelo. Os originais e os modelos sem abas usam a mesma opção HEMOSE. Confira a identidade ao mudar ou reutilizar um nome. Cor e logotipo afetam apenas a interface.
+- As aparências acompanham o **backup completo**. O arquivo da galeria e o de configurações isoladas não levam a aparência. Importar um backup antigo mantém as identidades locais. Confira o resumo de restauração e revise os rascunhos, principalmente se houver modelos de mesmo nome.
+- A edição HTML continua local e portátil, com senha administrativa opcional. Não há conta individual, assinatura técnica ou comprovação de autoria nesta versão.
+
+[Guia rápido da 4.4](Guia-HemoLabel-4.4.pdf) · [Conferência antes do uso](docs/VALIDACAO.md)
+
+### Perfis de impressão e lotes
 
 1. Em **Administração → Impressora**, localize a fila ZPL, defina como padrão e abra **Perfis e calibração**. Confira impressora, rolo e resolução. Imprima uma amostra, meça e só depois ative o perfil.
 2. Selecione o modelo na tela principal. Em **Impressão em lote**, use **Baixar planilha modelo** ou abra um CSV ou XLSX. Confira a aba, ligue as colunas e revise as miniaturas e a contagem. Comece com um registro por envio.
@@ -34,6 +48,7 @@ Na versão antiga, baixe o backup completo em **Administração → Backup** e g
 
 | Quero | Onde encontrar |
 | --- | --- |
+| Trocar o nome no cabeçalho, a cor ou o logotipo do setor | **Administração → Aparência** |
 | Retomar uma edição ou recuperar um desenho apagado | **Administração → Backup → Histórico e recuperação** |
 | Levar configurações, responsáveis e modelos para outro PC | **Administração → Backup → Baixar backup completo** |
 | Simplificar a tela ou configurar a senha local | **Administração → Acesso** |
@@ -43,7 +58,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.3, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.4, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -146,7 +161,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.3, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.4, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 

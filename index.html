@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 4.3 · HEMOSE</title>
+<title>HemoLabel 4.4 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -14,24 +14,28 @@
 <link rel="stylesheet" href="css/workspace.css">
 <link rel="stylesheet" href="css/advanced.css">
 <link rel="stylesheet" href="css/press.css">
+<link rel="stylesheet" href="css/experience.css">
 </head>
 <body>
 <header><nav>
 <img src="assets/hemolabel.svg" alt="HemoLabel" class="logo">
-<span class="org">FSPH <span>/</span> HEMOSE</span>
+<div class="org"><img id="stationLogo" alt="" hidden><span id="stationName">FSPH / HEMOSE</span></div>
 <div class="row tools">
 <button id="adminBtn" data-open="printer" aria-label="Administração" title="Administração"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg><span>Administração</span></button>
 <button data-open="files" aria-label="Arquivos"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> <span>Arquivos</span></button>
 <button data-open="printer" id="connection"><i></i><span id="qzState">QZ Tray desconectado</span></button>
+<button id="focusMode" aria-label="Tela cheia do operador" title="Tela cheia do operador" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M4 4l5 5m11-5-5 5M4 20l5-5m11 5-5-5"/></svg><span>Tela cheia</span></button>
 <button type="button" id="themeSwitch" title="Ativar modo escuro" aria-label="Ativar modo escuro">
 <svg class="ico moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 13.8A9 9 0 0 1 10.2 3.2a9 9 0 1 0 10.6 10.6Z"/></svg>
 <svg class="ico sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 <span id="themeLabel">Modo escuro</span></button>
-<button data-open="help" title="Ajuda" aria-label="Ajuda"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg></button>
+<button data-open="help" title="Ajuda" aria-label="Ajuda"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg><span>Ajuda</span></button>
 </div></nav></header>
 <main>
 <article>
-<div class="title"><h1 id="formHeading">Dados da etiqueta</h1><button class="plain" id="clear"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg> Limpar</button></div>
+<div class="title"><div class="panelTitle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 3h6v4H9zM9 11h6m-6 4h4"/></svg><h1 id="formHeading">Dados da etiqueta</h1></div><button class="plain" id="clear"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/></svg> Limpar</button></div>
+<div class="completion" hidden id="completion"><span id="countFields"></span><progress id="fieldMeter" aria-label="Campos obrigatórios preenchidos" max="1" value="0"></progress></div>
+<div id="welcome" hidden><button id="startTour"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 8l6 4-6 4z"/></svg> Conheça a tela em 4 passos</button><button aria-label="Dispensar tutorial" title="Dispensar tutorial" id="dismissTour">×</button></div>
 <form id="form" autocomplete="off" novalidate>
         <!-- Grupo 1: Receptor -->
         <fieldset class="form-group" aria-labelledby="grp-receptor">
@@ -159,7 +163,7 @@
 <footer><span><b>*</b> Campos obrigatórios</span><button id="generate"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5H5v16h14V5h-3M9 3h6v4H9zM9 14l2 2 4-5"/></svg> Conferir campos</button></footer>
 </article>
 <aside id="viewer">
-<div class="title"><h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Pré-visualização</h2><span id="mediaSpec"></span></div>
+<div class="title"><h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Pré-visualização</h2><span id="mediaSpec"></span><button class="hintBtn" data-tip="view" aria-label="Ajuda da prévia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg></button></div>
 <div class="tabs" role="group" aria-label="Modelo de etiqueta">
 <button data-model="standard" aria-pressed="true">Padrão</button>
 <button data-model="modern" aria-pressed="false">Moderno</button>
@@ -179,7 +183,7 @@
 <button type="button" hidden id="switchView" title="Mudar somente a visualização"></button>
 <div class="row">
 <button id="turn" title="Girar apenas a prévia em 90°" aria-label="Girar prévia"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
-<button id="full" title="Tela cheia" aria-label="Tela cheia" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+<button id="full" title="Ampliar só a prévia" aria-label="Ampliar só a prévia" aria-pressed="false"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
 </div>
 </div>
 <div id="warning" role="status"></div>
@@ -189,8 +193,8 @@
 <label>Resolução<select id="dpi"><option value="203">203 DPI</option><option value="300">300 DPI</option></select></label>
 <label>Cópias<input id="qty" type="number" value="1" min="1" max="100"></label>
 </div>
-<div class="batchTools"><button id="batchOpen"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M10 9v12"/></svg><span>Impressão em lote</span></button><button id="singleProof">Prova PDF / PNG</button></div>
-<button id="pressSummary"></button><button id="queueSummary" data-open="printer"></button><div class="actions"><button id="zpl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Baixar ZPL</button><button id="print" class="primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir na Zebra</button></div>
+<div class="batchTools"><button id="batchOpen"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M3 15h18M10 9v12"/></svg><span>Impressão em lote</span></button><button id="singleProof"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg>Prova PDF / PNG</button></div>
+<div class="printerBar"><button id="queueSummary" data-open="printer"></button><button id="pressSummary"></button><button class="hintBtn" data-tip="print" aria-label="Ajuda de impressão"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg></button></div><div class="actions"><button id="zpl"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v6h16v-6"/></svg> Baixar ZPL</button><button id="print" class="primary"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6zM18 11.5h.3"/></svg> Imprimir na Zebra</button></div>
 </aside>
 </main>
 <dialog id="pressProfiles" class="press" aria-labelledby="prTitle">
@@ -279,13 +283,21 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 4.3</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.4</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
-<button data-pane="prefs">Padrões</button><button data-pane="fields">Campos</button>
-<button data-pane="sectors">Setores</button><button data-pane="queues">Impressora</button><button data-pane="backup">Backup</button><button data-pane="access">Acesso</button>
+<div class="navGroup">Etiquetas</div>
+<button data-pane="prefs" aria-controls="prefs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h5M3 18h5m4 0h9M6 4h4v4H6zM13 10h4v4h-4zM8 16h4v4H8z"/></svg>Padrões</button>
+<button data-pane="fields" aria-controls="fields"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 3h6v4H9zM9 11h6m-6 4h4"/></svg>Campos</button>
+<button data-pane="sectors" aria-controls="sectors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg>Setores</button>
+<button data-pane="appearance" aria-controls="appearance"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M14 8h.2"/></svg>Aparência</button>
+<div class="navGroup">Computador</div>
+<button data-pane="queues" aria-controls="queues"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Impressora</button>
+<button data-pane="backup" aria-controls="backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5H3zM5 10v10h14V10M10 14h4"/></svg>Backup</button>
+<button data-pane="access" aria-controls="access"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Acesso</button>
 </div>
+<div id="settingsBody" tabindex="-1">
 <div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.3</span></button>
+<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.4</span></button>
 <button hidden id="recoverNotice"></button>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
@@ -312,6 +324,21 @@
 <label>Ao iniciar o HemoLabel<select id="pStartup"></select></label>
 <p>Somente setores publicados podem abrir automaticamente. Use <b>Salvar configurações</b> para guardar essa escolha.</p>
 </div>
+<div id="appearance" class="pane" hidden>
+<h3>Identidade do setor</h3>
+<p>Personalize o cabeçalho e os destaques do operador. A etiqueta impressa continua igual.</p>
+<label>Setor ou conjunto de modelos<select id="brandSector"></select></label>
+<div class="brandSample" aria-label="Amostra do cabeçalho"><img id="brandPreview" alt="" hidden><strong id="brandPreviewName"></strong><span>Prévia</span></div>
+<label>Nome no cabeçalho<input id="brandName" maxlength="60" autocomplete="off"></label>
+<div id="brandColors" role="group" aria-label="Cor de destaque"><strong>Cor de destaque</strong>
+<div id="swatches"></div></div>
+<label for="brandFile">Logotipo do setor</label>
+<div class="upload"><button id="pickLogo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M14 8h.2"/></svg> Escolher imagem</button><button id="clearLogo">Remover imagem</button></div>
+<input hidden type="file" id="brandFile" accept="image/png,image/jpeg">
+<small>PNG ou JPG de até 2 MB. A imagem fica neste navegador e no backup completo.</small>
+<div class="row"><button id="resetBrand">Usar aparência original</button><button id="saveBrand" class="navy">Salvar aparência</button></div>
+<div class="ws-msg" id="brandMsg" role="status"></div>
+</div>
 <div id="queues" class="pane" hidden>
 <h3>Impressora padrão do HemoLabel</h3>
 <div class="prefCard"><small>Fila salva neste navegador</small><strong id="savedQueue"></strong></div>
@@ -326,11 +353,11 @@
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup completo do sistema</h3>
-<p>Guarde os padrões, a impressora, os responsáveis, o tema, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
+<p>Guarde os padrões, a impressora, os responsáveis, o tema, as identidades dos setores, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
 <div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
 <input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
 <div role="status" id="backupMsg" class="ws-msg"></div>
-<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da versão 4.0, selecione o backup completo em Restaurar ou migrar.</p>
+<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da versão 4.3, selecione o backup completo em Restaurar ou migrar.</p>
 <hr><h3>Resgatar um desenho</h3>
 <p>Abra cópias de edições interrompidas, versões anteriores ou modelos excluídos. A etiqueta em uso fica preservada.</p>
 <button id="showRecovery">Histórico e recuperação</button>
@@ -358,15 +385,23 @@
 </form><div id="accessMsg" role="status" class="ws-msg"></div>
 <p>A proteção é local. Use também uma conta protegida no Windows. O backup não transfere a senha.</p>
 </div>
-<div id="adminMsg" role="status"></div>
-<div class="adminFoot"><button id="leavePanel">Fechar</button><button class="navy" id="savePrefs">Salvar configurações</button></div>
+<div id="adminMsg" role="status"></div></div>
+<div class="adminFoot"><button id="adminTip" class="hintBtn" aria-label="Ajuda desta seção" data-tip="admin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg> Ajuda desta seção</button><button id="leavePanel">Fechar</button><button class="navy" id="savePrefs">Salvar configurações</button></div>
 </dialog>
 <dialog id="files"><h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Arquivos locais</h2>
 <p>Salve um único preenchimento criptografado neste navegador. Cada gravação substitui a anterior. A senha não pode ser recuperada.</p>
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
 <div class="row"><button id="save" class="navy">Salvar dados</button><button id="load">Carregar dados</button></div>
 <hr><button data-open="names"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10h6m-3-3v6M15 21v-2q0-5-6-5t-6 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg> Cadastro e backup de responsáveis</button></dialog>
-<dialog id="help"><h2>HemoLabel 4.3</h2>
+<dialog id="walk" aria-labelledby="walkTitle" aria-describedby="walkText" class="lesson">
+<div id="walkStep"></div><h2 id="walkTitle"></h2><p id="walkText"></p><div id="walkTrack"></div>
+<div class="walkActions"><button class="plain" id="walkStop">Pular</button><button id="walkBack">Voltar</button><button id="walkNext" class="navy">Próximo</button></div></dialog>
+<dialog id="tipBox" class="lesson" aria-labelledby="tipTitle" aria-describedby="tipText">
+<div class="tipOver">Ajuda rápida</div><h2 id="tipTitle"></h2><p id="tipText"></p><button class="navy" id="tipDone">Entendi</button></dialog>
+<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Ajuda do HemoLabel 4.4</h2>
+<button id="replay" class="navy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 8l6 4-6 4z"/></svg> Conheça a tela em 4 passos</button>
+<p>Use o botão de interrogação em cada seção ou pressione <b>F1</b> com um campo selecionado. Para ampliar a área de trabalho, use <b>Tela cheia</b> no topo.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.4.pdf">Guia 4.4 · Uso diário e aparência</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.3.pdf">Guia 4.3 · Perfis, planilhas e lotes</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.2.pdf">Guia ilustrado · Designer e campos 4.2</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.0.pdf">Backup e recuperação · 4.0</a>
@@ -753,6 +788,8 @@
 <script src="js/press.js"></script>
 <script src="js/sheets.js"></script>
 <script src="js/batch.js"></script>
+<script src="js/identity.js"></script>
+<script src="js/experience.js"></script>
 <script src="js/workspace.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>

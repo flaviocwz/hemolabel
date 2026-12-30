@@ -2,7 +2,21 @@
 
 Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
 
-## Piloto da 4.3
+## Piloto da 4.4 com usuários iniciantes
+
+Use uma cópia de treinamento em um perfil separado. Observe a pessoa executar as tarefas sem instruções verbais. Anote onde ela pediu ajuda e repita com o tema escuro. Não registre dados de pacientes.
+
+- [ ] Abrir o programa, concluir ou dispensar o tutorial e encontrá-lo novamente em Ajuda.
+- [ ] Escolher o modelo certo, abrir uma explicação pela interrogação e por F1, identificar e corrigir uma pendência.
+- [ ] Preencher um hospital livremente e verificar a contagem ao mudar um campo condicional do setor.
+- [ ] Entrar e sair da tela cheia e distinguir a ampliação da prévia da orientação de impressão.
+- [ ] Conferir papel, fila, resolução, vias e códigos antes e depois de uma emissão de treinamento.
+- [ ] Na Administração, acessar a ajuda da seção, personalizar um setor, trocar o modelo e conferir a separação das aparências.
+- [ ] Restaurar um backup de treinamento da 4.3 e um da 4.4. Conferir cada cor e logotipo antes de publicar desenhos importados. Usar nomes distintos para modelos de setores diferentes.
+
+A conferência automatizada em Chromium incluiu as 12 suítes de navegador, a restauração de um backup da 4.3, 24 comparações de ZPL dos modelos originais e 20 de exemplos do Designer contra a versão anterior. Impressão simulada. O QR, o leitor, a Zebra, o Windows, o QZ Tray real e a usabilidade com a equipe precisam de conferência no local.
+
+## Impressoras e lotes desde a 4.3
 
 Siga o [guia de perfis e lotes](LOTES-4.3.md). O teste automático usa Chromium com fila simulada. Valide o atalho do Windows e o acesso a arquivos locais no computador do setor. Não inicie o piloto com dados reais.
 

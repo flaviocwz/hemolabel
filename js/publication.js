@@ -128,7 +128,7 @@ window.setupPublished = function setupPublished(app){
         if(el.disabled)continue;
         if(computed?.[FieldRules.meta][id]?.error||!el.validity.valid||el.required&&!el.value.trim()){
           showTab(i);el.focus();el.reportValidity();
-          app.error('Confira “'+extras.find(f=>f.id===id).title+'” na aba “'+g.title+'”.');return false;
+          OperatorUI.invalid(el,'Confira “'+extras.find(f=>f.id===id).title+'” na aba “'+g.title+'”.');return false;
         }
       }
     }
@@ -205,7 +205,7 @@ window.setupPublished = function setupPublished(app){
   }
   function validate(){
     const missing=extras.find(f=>!$(f.id).disabled&&$(f.id).required&&!$(f.id).value.trim());
-    if(missing){$(missing.id).focus();app.error('Preencha “'+missing.title+'”.');return false}
+    if(missing){$(missing.id).focus();OperatorUI.invalid($(missing.id),'Preencha “'+missing.title+'”.');return false}
     const problem=render();
     if(problem){app.error(problem);return false}
     return true;

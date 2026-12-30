@@ -1,6 +1,16 @@
-﻿HemoLabel 4.3 | Guia de instalação e uso local
+﻿HemoLabel 4.4 | Guia de instalação e uso local
 
-Comece pelo Guia-HemoLabel-4.3.pdf. Ele mostra as telas passo a passo.
+Comece pelo Guia-HemoLabel-4.4.pdf.
+• Extraia toda a pasta e abra INICIAR_HEMOSE.bat.
+• Clique em Conheça a tela em 4 passos. Você pode repetir em Ajuda.
+• Use F1 com o campo selecionado ou clique na interrogação da seção.
+• Tela cheia amplia a área do operador. Pressione Esc para sair.
+• Em Administração > Aparência, escolha o setor, o nome, a cor e um logotipo
+  PNG ou JPG de até 2 MB. Clique em Salvar aparência. Isso só muda a tela.
+• Use o backup completo para levar as aparências para outro PC.
+• A senha administrativa local não comprova a autoria de uma atividade.
+
+Impressora e lotes • Guia-HemoLabel-4.3.pdf
 • Para imprimir individualmente, escolha o modelo e confira a prévia.
 • Para usar lotes, prepare a fila e a amostra em Administração > Impressora >
   Perfis e calibração. Só ative o perfil depois de medir a etiqueta de teste.
@@ -14,9 +24,9 @@ Comece pelo Guia-HemoLabel-4.3.pdf. Ele mostra as telas passo a passo.
 Abra Guia-HemoLabel-4.2.pdf para conhecer o Designer e os campos do setor.
 Guia-HemoLabel-4.0.pdf explica o backup, o acesso e a impressora.
 
-Já usa a versão 4.0 ou 4.2?
+Já usa a versão 4.0, 4.2 ou 4.3?
 Salve os desenhos. Em Administração > Backup, clique em Baixar backup completo.
-Guarde a pasta antiga. Extraia a 4.3 em uma nova pasta e abra INICIAR_HEMOSE.bat.
+Guarde a pasta antiga. Extraia a 4.4 em uma nova pasta e abra INICIAR_HEMOSE.bat.
 Em Administração > Backup, use Restaurar ou migrar. Confira os padrões e a fila.
 Os modelos chegam como rascunhos. Teste na impressora antes de publicar.
 
@@ -41,7 +51,7 @@ Atualização com arquivos antigos
    Exporte os padrões em Administração > Backup > Exportar JSON e os
    responsáveis em Arquivos > Cadastro e backup de responsáveis > Exportar.
 3. Extraia o ZIP inteiro em outra pasta e abra INICIAR_HEMOSE.bat.
-4. Na 4.3, use Administração > Backup > Restaurar ou migrar. Selecione
+4. Na 4.4, use Administração > Backup > Restaurar ou migrar. Selecione
    os arquivos juntos, confira o resumo e clique em Restaurar e reabrir.
    Confira fila, resolução e setor inicial. Teste os desenhos e publique
    os modelos aprovados. Veja docs/VALIDACAO.md para a lista completa.
@@ -172,7 +182,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.3, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.4, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.

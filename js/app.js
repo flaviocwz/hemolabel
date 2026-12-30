@@ -24,12 +24,13 @@
   function setStatus(message, isError = false) {
     const el = $('status');
     if (!el) return;
+    el.setAttribute('aria-live',isError?'assertive':'polite');
     el.textContent = message;
     el.classList.toggle('error', isError);
     el.classList.toggle('success', !isError);
-    // Força reflow para transição
+    // O erro permanece disponível até a correção ou dispensa pelo operador.
     clearTimeout(setStatus.timer);
-    setStatus.timer=setTimeout(()=>el.textContent='',isError?13000:7500);
+    if(!isError)setStatus.timer=setTimeout(()=>el.textContent='',9000);
   }
 
   // --------------------------------------------------------------------------
@@ -166,16 +167,18 @@
 
   function validateForm() {
     if(pub.active?.tabs&&!pub.validateTabs())return false;
-    if (!$('form')?.reportValidity()) return false;
+    if (!$('form')?.reportValidity()) {
+      OperatorUI.invalid($('form').querySelector(':invalid:is(input,select)'));return false;
+    }
     const missing = IDS.filter(id => !$(id).disabled && $(id).required && !$(id).value.trim());
     if (missing.length) {
       $(missing[0])?.focus();
-      setStatus('Preencha todos os campos obrigatórios antes de gerar ou imprimir.', true);
+      OperatorUI.invalid($(missing[0]));
       return false;
     }
     const q = Number($('qty')?.value);
     if (!Number.isInteger(q) || q < 1 || q > 100) {
-      setStatus('A quantidade deve ser um número inteiro entre 1 e 100.', true);
+      $('qty').focus();setStatus('Informe de 1 a 100 cópias, sem casas decimais.', true);
       return false;
     }
     return !pub.active||pub.validate();
@@ -189,7 +192,8 @@
 
   function refresh() {
     applyConditionalHighlights();
-    if(pub.active)return pub.render();
+    if(pub.active){pub.render(); OperatorUI.progress();return}
+    OperatorUI.progress();
     const dpi = Number($('dpi').value);
     const mode=$('model').value,zpl=generateZPL(collectValues(),dpi,1);
     try{
@@ -215,6 +219,7 @@
   function setModel(val,layout=null) {
     if(val==='published'&&!layout)return;
     pub.select(layout);
+    SectorIdentity.apply(layout);
     $('model').value = val;
     $$('[data-model]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.model===val));
     refresh();
@@ -447,6 +452,8 @@
     $('status').textContent='';
     if(name==='sectors')$('printer').dispatchEvent(new Event('sectors'));
     $('printer').scrollTop=0;
+    $('settingsBody').scrollTop=0;
+    if(name==='appearance')SectorIdentity.prepare();
   }
   $$('[data-pane]').forEach(btn=>btn.onclick=()=>pane(btn.dataset.pane));
   $('leavePanel').onclick=()=>$('printer').close();
@@ -923,6 +930,8 @@ ${paiBorderExtra}${crossBorderExtra}
   // 10. INICIALIZAÇÃO
   // --------------------------------------------------------------------------
   function init() {
+    SectorIdentity.mount(pub,workspace,setStatus);
+    OperatorUI.mount(setStatus);
     renderCompatNames();
     applySettings();
     newDefaults();
@@ -941,6 +950,7 @@ ${paiBorderExtra}${crossBorderExtra}
   function updateQZBanner() {
     const active=window.qz?.websocket?.isActive();
     $('connection').classList.toggle('online',!!active);
+    $('connection').title=active?'QZ Tray conectado. Abrir ajustes de impressão.':'Abra o QZ Tray no computador. Clique para conferir a conexão e a impressora.';
     $('qzState').textContent=active?'QZ Tray conectado':window.qz?'QZ Tray desconectado':'QZ Tray indisponível';
   }
   window.qz?.websocket?.setClosedCallbacks(()=>setTimeout(updateQZBanner,100));

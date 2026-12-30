@@ -57,7 +57,7 @@ window.LabelLibrary=(()=>{
       return {...m,name:label(m.name,' · em uso na origem'),catalog:{category:draft?.catalog?.category||'',favorite:false}};
     });
     const merged=local.slice(), existing=new Map(merged.map(m=>[key(m.name),m]));
-    const added=[];
+    const added=[],destinations=[];
     let skipped=0,renamed=0;
     for(const m of [...incoming,...snapshots]){
       const base=m.name.trim();
@@ -69,12 +69,14 @@ window.LabelLibrary=(()=>{
         if(n>10000)throw Error('Há muitos nomes semelhantes. Revise o backup.');
         name=label(base,' ('+n+')');
       }
+      // Preserve a associação entre a aparência do setor e o nome de destino.
+      destinations.push(duplicate ? existing.get(key(name)).name : name);
       if(duplicate){skipped++;continue}
       if(name!==base)renamed++;
       const item={...m,name};
       existing.set(key(name),item);merged.push(item);added.push(name);
     }
-    return {merged,added,skipped,renamed,snapshots:snapshots.length};
+    return {merged,added,skipped,renamed,destinations,snapshots:snapshots.length};
   }
   function examples(dpi){
     const a=E.item;

@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.4 · Experiência de uso
+
+- Menu da Administração reorganizado por tarefa, com explicação para cada seção.
+- Aparência por setor, com seis cores, título, imagem local, prévia e restauração pelo backup completo. O ZPL permanece independente.
+- Tutorial interativo de quatro passos, ajuda pela interrogação ou F1, tela cheia do operador e ampliação separada da prévia.
+- Contagem dos campos obrigatórios ativos, indicação de pendências, foco visível, avisos persistentes de erro e suporte à preferência por movimento reduzido.
+- Guia de seis páginas e testes de migração, temas, telas estreitas e uso pelo teclado. A validação com a equipe e o equipamento do setor ainda é necessária.
+
 ## 4.3 · Perfis, provas e impressão em lote
 
 - Perfis por fila e rolo, ajuste de posição, teste de calibração, velocidade e intensidade opcionais. A impressão individual continua disponível sem perfil.

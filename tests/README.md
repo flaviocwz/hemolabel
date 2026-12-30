@@ -15,6 +15,7 @@ python tests/workspace.py
 python tests/advanced.py
 python tests/rules.py
 python tests/batch.py
+python tests/experience.py
 ```
 
 | Arquivo | O que verifica |
@@ -29,6 +30,7 @@ python tests/batch.py
 | workspace.py | Cópia automática, recuperação, senha, modo simplificado, troca de aba, diagnóstico, migração, falha de escrita e limite de histórico |
 | advanced.py | Grupos, tabelas, edição proporcional, margens, guias, ZPL filtrado e formato 5 nas quatro posições |
 | rules.py | Regras, máscaras, cálculos, datas, impressão simulada, reimpressão, falha, concorrência e restauração de séries |
+| experience.py | Tutorial e ajuda, foco, validação, tela cheia, personalização, imagem, migração e dispositivos estreitos |
 | batch.py | Perfis, calibração, CSV, Excel, provas, lote, concorrência, falha, retomada e backup |
 
 Para validar o PC e a impressora, use o [roteiro do setor](../docs/VALIDACAO.md).

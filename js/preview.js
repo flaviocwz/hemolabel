@@ -43,14 +43,14 @@ const labelPreview = (() => {
   function expand() {
     const active=viewer.classList.toggle('expanded');
     $('full').setAttribute('aria-pressed',active);
-    $('full').title=active?'Sair da tela cheia (Esc)':'Tela cheia';
+    $('full').title=active?'Voltar ao formulário (Esc)':'Ampliar só a prévia';
     $('full').setAttribute('aria-label',$('full').title);
     document.querySelector('article').inert=active;
     document.querySelector('header').inert=active;
     resize(100);
   }
   $('full').onclick=expand;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape' && viewer.classList.contains('expanded'))expand()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.querySelector('dialog[open]') && viewer.classList.contains('expanded'))expand()});
   new ResizeObserver(fit).observe(stage);
   function decode(raw) {
     return raw.replace(/(?:_[a-f0-9]{2})+/gi,seq=>decoder.decode(Uint8Array.from(seq.match(/[a-f0-9]{2}/gi),v=>parseInt(v,16))));

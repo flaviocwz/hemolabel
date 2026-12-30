@@ -52,11 +52,14 @@ click('dsApproved');click('dsRelease');click('dsExit');click('leavePanel')
 select('publishedModel',m['name'])
 assert t.is_hidden('#'+ids['Hospital']) and val('Unidades')=='10'
 assert val('Número')=='MAT-00030' and val('Hora') and not counter()
+required=t.locator('#form :is(input,select):required:enabled').count()
 select(ids['Destino'],'Externo')
+assert t.locator('#fieldMeter').evaluate('el=>el.max')==required+1
 assert t.is_visible('#'+ids['Hospital']) and t.locator('#'+ids['Hospital']).evaluate('e=>e.required')
 edit(ids['Hospital'],'NOME LIVRE')
 assert t.locator('#'+ids['Hospital']).evaluate('e=>e.closest(".field").classList.contains("dynamic-mark")')
 select(ids['Destino'],'Interno');assert val('Hospital')==''
+assert t.locator('#fieldMeter').evaluate('el=>el.max')==max(1,required)
 edit(ids['Código'],'AB12')
 assert not t.locator('#'+ids['Código']).evaluate('e=>e.validity.valid')
 edit(ids['Código'],'AB0123');assert val('Código')=='AB-0123' and val('Resumo')=='AB-0123 / 10'
