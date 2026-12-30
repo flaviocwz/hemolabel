@@ -174,8 +174,8 @@ window.FieldRules=(()=>{
     }
     return data;
   }
-  const storage='hemolabel.serial.v1';
-  function counters(input=JSON.parse(localStorage.getItem(storage)??'{}')){
+  const storage=HemoStore.keys.serial;
+  function counters(input=JSON.parse(HemoStore.get(storage)??'{}')){
     check(input&&typeof input==='object'&&!Array.isArray(input)&&Object.entries(input).every(([k,v])=>/^\d{1,20}$/.test(k)&&integer(v,1,999999999)),
       'Não foi possível conferir a numeração. Verifique o backup.');
     return {...input};
@@ -193,12 +193,12 @@ window.FieldRules=(()=>{
       async reserve(payload,verify){
         check(navigator.locks,'A numeração exige um navegador com bloqueio entre abas.');
         await navigator.locks.request('hemolabel-serial',()=>{
-          check(!localStorage.getItem('hemolabel.batch.v1'),'Conclua ou encerre o lote pendente antes de emitir outra etiqueta numerada.');
+          check(!HemoStore.get(HemoStore.keys.batch),'Conclua ou encerre o lote pendente antes de emitir outra etiqueta numerada.');
           check(verify()&&HemoWorkspace.ready(),'O formulário mudou. Confira os dados e a prévia antes de enviar.');
           if(reserved){check(signature===payload,'Os dados foram alterados. Use Limpar para iniciar uma nova etiqueta.');return}
           check(next()===n,'A série avançou em outra aba. Use Limpar para atualizar o número.');
           const values=counters();values[series]=n;
-          localStorage.setItem(storage,JSON.stringify(values));
+          HemoStore.put(storage,JSON.stringify(values));
           check(counters()[series]===n,'Não foi possível reservar o número.');
           reserved=true;signature=payload;
         });
@@ -279,7 +279,7 @@ window.FieldRules=(()=>{
     dialog.showModal();
   }
   function copyList(m,f,done){
-    const drafts=JSON.parse(localStorage.getItem('hemolabel.designer.v2')??localStorage.getItem('hemolabel.designer.v1')??'[]');
+    const drafts=JSON.parse(HemoStore.get(HemoStore.keys.drafts)??HemoStore.get(HemoStore.keys.legacy)??'[]');
     const lists=[m,...drafts.map(LabelLibrary.parse)].flatMap(d=>d.fields.filter(g=>g!==f&&g.type==='list'&&g.options.length)
       .map(g=>({title:(d.name||'Neste setor')+' · '+g.title,options:g.options})));
     $('listSource').replaceChildren(...lists.map((g,i)=>new Option(g.title,i)));

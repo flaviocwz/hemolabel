@@ -1,7 +1,7 @@
 // Saída física, perfis e provas locais. Não altera os modelos publicados.
 const Press=(()=>{
   'use strict';
-  const $=id=>document.getElementById(id), key='hemolabel.profiles.v1', links='hemolabel.links.v1';
+  const $=id=>document.getElementById(id), key=HemoStore.keys.profiles, links=HemoStore.keys.links;
   const check=(ok,msg='Confira os valores do perfil.')=>{if(!ok)throw Error(msg)};
   const range=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
   const validString=s=>typeof s==='string'&&s.trim()&&s.length<=255&&!/[\x00-\x1f]/.test(s);
@@ -25,8 +25,8 @@ const Press=(()=>{
     check(Array.isArray(v)&&v.length<=60&&v.every(e=>/^[0-9a-f]{64}$/.test(e.id)&&Array.isArray(e.cols)&&e.cols.length<=100&&e.cols.every(i=>Number.isInteger(i)&&i>=-1&&i<100)),'Vínculos inválidos.');
     return v.map(({id,cols})=>({id,cols}));
   }
-  const getLinks=()=>validLinks(JSON.parse(localStorage.getItem(links)||'[]'));
-  const read=()=>sanitize(JSON.parse(localStorage.getItem(key)||'{"active":"","list":[]}'));
+  const getLinks=()=>validLinks(JSON.parse(HemoStore.get(links)||'[]'));
+  const read=()=>sanitize(JSON.parse(HemoStore.get(key)||'{"active":"","list":[]}'));
   const current=()=>{const s=read();return s.list.find(p=>p.name===s.active)||null};
   const px=(m,d)=>Math.round(m*d/25.4);
   const geometry=(m,mode,dpi)=>m?LabelEngine.output(m):mode==='dual'?
@@ -159,7 +159,7 @@ const Press=(()=>{
     }
     function store(action){
       const state=read(),old=$('prPick').value;
-      check(!localStorage.getItem('hemolabel.batch.v1')||!state.active||state.active!==old||action==='use','Há um lote pendente. Mantenha ou reative o perfil original para retomar.');
+      check(!HemoStore.get(HemoStore.keys.batch)||!state.active||state.active!==old||action==='use','Há um lote pendente. Mantenha ou reative o perfil original para retomar.');
       check(snapshot===JSON.stringify(state)&&app.ready(),'Os ajustes mudaram em outra aba. Reabra o sistema.');
       const edit=action==='save'||action==='use';
       let name=old;
@@ -173,7 +173,7 @@ const Press=(()=>{
           const p=parse();name=p.name;
           check(!state.list.some(a=>a.name===name),'Já existe um perfil com esse nome.');
           if(action==='use'){
-            if(localStorage.getItem('hemolabel.batch.v1')&&read().active===old&&old)
+            if(HemoStore.get(HemoStore.keys.batch)&&read().active===old&&old)
               check(JSON.stringify(read().list.find(s=>s.name===old))===JSON.stringify(p),'Mantenha o perfil original até encerrar o lote.');
             check(p.queue===app.queue(),'Selecione esta mesma fila em Administração → Impressora primeiro.');
             check(p.approved,'Imprima uma amostra e marque a conferência.');
@@ -183,7 +183,7 @@ const Press=(()=>{
           state.list.push(p);
         }
       }
-      localStorage.setItem(key,JSON.stringify(sanitize(state)));load(name);app.refresh();summary();
+      HemoStore.put(key,JSON.stringify(sanitize(state)));load(name);app.refresh();summary();
       status(action==='use'?'Perfil ativado. Confira a prévia.':state.active?'Em uso • '+state.active:'Salvo. Nenhum perfil ativo.');
     }
     function summary(){

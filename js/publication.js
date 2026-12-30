@@ -2,7 +2,7 @@
 window.setupPublished = function setupPublished(app){
   'use strict';
   const E=window.LabelEngine,M=window.LabelMedia,$=id=>document.getElementById(id);
-  const key='hemolabel.published.v1', menu=$('publishedModel');
+  const key=HemoStore.keys.published, menu=$('publishedModel');
   const canvas=document.createElement('canvas');
   const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const find=(list,name)=>list.find(m=>m.name.toLowerCase()===name.toLowerCase());
@@ -11,7 +11,7 @@ window.setupPublished = function setupPublished(app){
   let active=null, used=new Set(),extras=[],previousDpi;
   let cachedRaw,cache;
   function list(){
-    const raw=localStorage.getItem(key)||'[]';
+    const raw=HemoStore.get(key)||'[]';
     if(raw===cachedRaw)return cache.slice();
     const models=JSON.parse(raw);
     if(!Array.isArray(models))throw Error('Não foi possível conferir os modelos publicados.');
@@ -25,8 +25,8 @@ window.setupPublished = function setupPublished(app){
     if(old)models.splice(models.indexOf(old),1);
     if(next)models.push(next);
     const data=JSON.stringify(models);
-    localStorage.setItem(key,data);
-    if(localStorage.getItem(key)!==data)throw Error('Não foi possível confirmar a publicação.');
+    HemoStore.put(key,data);
+    if(HemoStore.get(key)!==data)throw Error('Não foi possível confirmar a publicação.');
     sync();
   }
   function sync(redraw=true){

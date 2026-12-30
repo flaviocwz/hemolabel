@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.6 · Manutenção e preparação para migração
+
+- Painel de verificação do posto, alertas de pendências e relatório de suporte sem dados preenchidos ou nomes de cadastro.
+- Conferência de backups sem gravação, comparação com os dados locais e simulação das mudanças. Formato 2 com SHA-256 e leitura de arquivos anteriores.
+- Acesso ao armazenamento separado das regras, do formato dos arquivos e da interface. Recuperação antes da leitura do tema. Gravação conjunta do histórico e do desenho quando há substituição ou exclusão.
+- Nova conferência de alterações antes de restaurar, inclusive em cópias automáticas e contadores. Ao limpar uma etiqueta, a quantidade inicial do setor volta imediatamente.
+- [Guia ilustrado de manutenção](Guia-HemoLabel-4.6.pdf) e [documentação técnica](docs/MANUTENCAO-4.6.md).
+
 ## 4.5 · Administração de setores
 
 - Painel de setores, modelos salvos e publicações. A antiga seção Setores passa a se chamar Formulários.

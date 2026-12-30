@@ -1,0 +1,56 @@
+@media screen {
+  #maintenance,#inspection{--good:#096749;--goodBg:#e5f7ef;--review:#89500a;--reviewBg:#fff2d9;--halt:#a6223c;--haltBg:#fee9ed}
+  [data-theme=dark] :is(#maintenance,#inspection){--good:#82e9c1;--goodBg:#143b36;--review:#ffdc97;--reviewBg:#48361f;--halt:#ffa9b8;--haltBg:#482732}
+  :is(#maintenance,#inspection) [data-state=ok]{background:var(--goodBg);color:var(--good)}
+  :is(#maintenance,#inspection) [data-state=warn]{background:var(--reviewBg);color:var(--review)}
+  :is(#maintenance,#inspection) [data-state=stop]{background:var(--haltBg);color:var(--halt)}
+  .pcHead,#pcSummary,.pcLine,.pcTools,.pcActions,.pcEnd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pcHead,.pcTools,.pcActions{flex-wrap:wrap}
+  #maintenance h3{margin:0;font-size:20px;letter-spacing:-.4px}
+  #maintenance #pcRefresh,#maintenance .pcTools button{color:var(--accent);min-height:34px;font-size:13px;padding:5px 9px}
+  #pcSummary,#inspectionState{padding:12px 15px;border-radius:10px;font-size:15px;margin:12px 0}
+  #pcSummary strong{flex:1}
+  #pcTime{font-size:12px}
+  #pcSummary .ico{width:21px;height:21px}
+  .pcTotals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;padding:12px 0;gap:8px 0;margin:0 0 8px}
+  .pcTotals div{text-align:center;border-left:1px solid var(--line)}
+  .pcTotals div:first-child{border:0}
+  .pcTotals strong,.pcTotals span,.pcLine span,.pcLine strong{display:block}
+  .pcTotals strong{font-size:20px;color:var(--accent)}
+  .pcTotals span,.pcLine span{font-size:12.5px;color:var(--secondary);line-height:1.4}
+  .pcLine{border-bottom:1px solid var(--line);padding:9px 1px}
+  .pcLine strong{font-size:14px;margin-bottom:2px}
+  #maintenance .pcLine .pcBadge{flex:none;border:0;font-size:12px;padding:5px 10px;font-weight:600;border-radius:8px;min-height:0}
+  #maintenance button.pcBadge{text-decoration:underline}
+  #maintenance .pcSubtitle{font-size:17px;margin-top:17px}
+  #maintenance p{margin:5px 0 10px}
+  #maintenance .pcActions button{flex:1 1 240px;min-height:42px}
+  #pcCheck{color:var(--accent);border-color:var(--accent)}
+  .pcActions span{display:grid;place-items:center;border-radius:50%;width:20px;height:20px;font-size:12px;background:var(--tint);color:var(--accent)}
+  #pcDownload span{background:white;color:var(--day)}
+  #pcDownload:disabled{opacity:.6;cursor:not-allowed}
+  #maintenance .pcTools{margin:12px 0}
+  #maintenance .pcTools button{border-color:transparent;background:transparent}
+  #maintenance .pcTools button:hover{background:var(--tint)}
+  #inspection{width:min(580px,96vw);max-height:94dvh;overflow:auto;color:var(--ink)}
+  #inspection h2{font-size:23px;margin:5px 0}
+  #inspection :is(p,li){font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+  #inspectionDate{margin:4px 0 16px}
+  #inspectionState{display:block}
+  #inspectionBatch{color:var(--halt)}
+  #inspectionDetails{border:1px solid var(--line);border-radius:9px;padding:14px}
+  #inspectionDetails summary{font-size:14px;cursor:pointer;font-weight:600;color:var(--accent)}
+  #inspectionDetails ul{margin:10px 0 0;padding-left:18px}
+  #inspectionDetails li{margin:6px 0}
+  #inspection p.pcFine,#maintenance p.pcFine{color:var(--secondary);font-size:12.5px}
+  .pcEnd{justify-content:end}
+  @media(max-width:760px){
+    #printer .sections{grid-template-columns:repeat(3,minmax(0,1fr))}
+    #maintenance .pcHead h3{font-size:17px}
+    #pcSummary{flex-wrap:wrap}
+    #pcTime{width:100%}
+    .pcTotals{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pcTotals div:nth-child(3){border:0}
+    #maintenance .pcTools{gap:0}
+  }
+}

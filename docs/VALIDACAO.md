@@ -2,6 +2,17 @@
 
 Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
 
+## Piloto da 4.6 no computador do setor
+
+- [ ] Encerrar lotes, anotar a última numeração de teste, baixar um backup da 4.5 e preservar a pasta. Não limpar o perfil antigo.
+- [ ] Abrir a nova pasta no Windows. Em Manutenção, conferir o backup da 4.5. Esperar o aviso de formato anterior e conferir os totais.
+- [ ] Restaurar no perfil de treinamento. Comparar setores, campos, modelo inicial, cópias, histórico e séries. Conferir se os desenhos estão em rascunho. Revisar e publicar após o teste da equipe.
+- [ ] Gerar um backup da 4.6. Conferir o JSON salvo e a indicação de que os dados coincidem. Em outro perfil, abrir a simulação, conferir o resumo e fechar sem aplicar.
+- [ ] Baixar o relatório TXT. Verificar que o nome da fila, do hospital e de pessoas não estão presentes.
+- [ ] Testar as etiquetas no Windows com QZ Tray, impressora, mídia e leitor reais. Reativar os perfis após a calibração. Somente após aprovação local, escolher o posto que continuará cada série.
+
+As 14 suítes em Chromium usam dados de treinamento. Também foram conferidas a migração de um backup da 4.5, a equivalência de 24 saídas dos originais e 20 do Designer e três envios simulados. Uma falha de escrita e um diário interrompido foram simulados. O teste de queda de energia física e a validação com o equipamento e a equipe do posto permanecem pendentes.
+
 ## Piloto da 4.5 com setores
 
 - [ ] Fazer backup completo de treinamento na 4.4. Em uma nova pasta, restaurar na 4.5 e conferir os modelos antes de publicar. Guardar uma cópia da versão antiga.

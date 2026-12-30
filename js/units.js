@@ -2,7 +2,7 @@
 // Um modelo publicado usa o mesmo nome do seu rascunho no catálogo da 4.x.
 window.HemoUnits=(()=>{
   'use strict';
-  const key='hemolabel.units.v1',L=LabelLibrary,k=L.key;
+  const key=HemoStore.keys.units,L=LabelLibrary,k=L.key;
   const format='HemoLabel-sector';
   const ensure=(ok,reason='Cadastro de setores inválido. Confira o arquivo selecionado.')=>{if(!ok)throw Error(reason)};
   const str=(v,n)=>typeof v==='string'&&v.trim()===v&&v.length<=n&&!/[\x00-\x1f\x7f]/.test(v);
@@ -37,7 +37,7 @@ window.HemoUnits=(()=>{
   const pack=list=>({version:1,list:parse({version:1,list})});
   let rawKey,cache;
   function read(){
-    const raw=localStorage.getItem(key);
+    const raw=HemoStore.get(key);
     if(raw!==rawKey){
       cache=raw===null?[]:parse(JSON.parse(raw));
       rawKey=raw;

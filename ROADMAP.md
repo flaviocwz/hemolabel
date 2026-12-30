@@ -32,9 +32,13 @@ Implementada. A Administração reúne ajustes de etiquetas e do computador. A a
 
 Implementada. O [guia de setores](Guia-HemoLabel-4.5.pdf) apresenta o Painel, a organização de várias etiquetas, a aparência compartilhada, a escolha dos controles do operador, as cópias e a transferência de setores. Cada modelo mantém seus próprios campos e regras. Piloto local pendente.
 
-## 4.6 · Em espera
+## 4.6 · Manutenção e preparação para migração
 
-A revisão de estabilidade, a separação de módulos e a preparação de uma eventual migração ficam para uma etapa posterior. Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
+Implementada na edição HTML. O [guia de manutenção](Guia-HemoLabel-4.6.pdf) apresenta o diagnóstico e a conferência de backups. O [documento técnico](docs/MANUTENCAO-4.6.md) descreve o armazenamento, o formato de migração e os limites desta versão.
+
+## Antes de um piloto com contas individuais
+
+Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
 
 ## 5.0 · Estudo de aplicativo Windows
 

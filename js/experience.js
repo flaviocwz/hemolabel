@@ -2,12 +2,12 @@
 window.OperatorUI=(()=>{
   'use strict';
   const $=id=>document.getElementById(id), one=q=>document.querySelector(q);
-  const seen='hemolabel.tour.44';
+  const seen=HemoStore.keys.tour;
   const topics={
     'grp-receptor':['Identificação do receptor','Copie os dados do documento de origem. No hospital, digite o nome livremente. Confira o nome completo e os números, inclusive os zeros à esquerda.'],
     'grp-bolsa':['Número da bolsa','Selecione o campo do número antes de usar o leitor USB. Você também pode digitar o código. Compare o valor mostrado com o documento de origem.'],
     'grp-resultados':['Resultados','Transcreva somente resultados já registrados. Um destaque chama atenção para o valor escolhido. O HemoLabel não avalia compatibilidade nem autoriza a liberação.'],
-    'grp-liberacao':['Identificação dos responsáveis','Preencha conforme o registro oficial do setor. Quem realizou os testes e quem liberou podem ser pessoas diferentes. O botão ao lado da lista abre o cadastro local. A 4.5 não autentica a autoria.'],
+    'grp-liberacao':['Identificação dos responsáveis','Preencha conforme o registro oficial do setor. Quem realizou os testes e quem liberou podem ser pessoas diferentes. O botão ao lado da lista abre o cadastro local. A 4.6 não autentica a autoria.'],
     extraLegend:['Campos do modelo','Passe pelas abas disponíveis e preencha os campos marcados com *. Alguns itens podem aparecer de acordo com o que você escolher. Use Conferir campos para localizar pendências.'],
     view:['Conferir a etiqueta','Escolha o modelo antes de preencher. Use + e − para ajustar o zoom e clique no percentual para voltar a 100%. A seta gira só a prévia. Para mudar a saída no rolo, ajuste a posição no Designer.'],
     print:['Antes de imprimir','Confira fila, rolo, resolução e cópias. Para localizar uma impressora, abra o QZ Tray e acesse Administração → Impressora. Se o papel não sair, confira a fila antes de repetir.'],
@@ -17,6 +17,7 @@ window.OperatorUI=(()=>{
     sectors:['Criar um formulário','Escolha Novo formulário, monte as abas e salve o desenho. Teste antes de publicar. Em Aparência, você pode escolher o nome, as cores e o logotipo do setor.'],
     appearance:['Aparência da tela','Escolha o setor, confira a prévia e clique em Salvar aparência antes de mudar de setor. Uma identidade de setor aparece em todos os seus modelos. Para desfazer, use Usar aparência original e salve novamente.'],
     queues:['Escolher a impressora','Abra o QZ Tray, clique em Localizar impressoras e escolha a fila. Use Definir como padrão. Verificar conexão testa o acesso sem gastar etiquetas.'],
+    maintenance:['Verificar o computador','Confira as pendências. Baixe o backup completo e abra o arquivo em Conferir backup. A conferência não substitui os dados. Para mudar de PC, termine os lotes e preserve a pasta de origem.'],
     backup:['Guardar uma cópia','Finalize lotes pendentes. Clique em Baixar backup completo e guarde o arquivo em local autorizado. Para importar, use Restaurar ou migrar e confira o resumo. Os desenhos voltam como rascunhos.'],
     access:['Acesso neste navegador','O modo simplificado reduz os comandos na tela. A senha local protege a Administração e o cadastro de responsáveis. Ela não identifica quem emite a etiqueta. Guarde a senha com a equipe autorizada.']
   };
@@ -59,9 +60,9 @@ window.OperatorUI=(()=>{
     const box=$('walk');
     function dismiss(){
       $('welcome').hidden=true;
-      try{localStorage.setItem(seen,'1')}catch{}
+      try{HemoStore.put(seen,'1')}catch{}
     }
-    try{$('welcome').hidden=localStorage.getItem(seen)==='1'}catch{$('welcome').hidden=false}
+    try{$('welcome').hidden=HemoStore.get(seen)==='1'}catch{$('welcome').hidden=false}
     function step(i){
       target?.classList.remove('spot');
       index=i;const [selector,heading,copy]=steps[i];

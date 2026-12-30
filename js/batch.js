@@ -2,8 +2,8 @@
 const Batch=(()=>{
   'use strict';
   const $=id=>document.getElementById(id),E=LabelEngine,{check}=Press;
-  const key='hemolabel.batch.v1',recent=key+'.last',message='Os dados mudaram. Reabra a central e confira a planilha original.';
-  const get=()=>localStorage.getItem(key),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const key=HemoStore.keys.batch,recent=key+'.last',message='Os dados mudaram. Reabra a central e confira a planilha original.';
+  const get=()=>HemoStore.get(key),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
   const active=()=>JSON.parse(get());
   const text=(id,v)=>$(id).textContent=v;
   function element(tag,value,css){
@@ -14,8 +14,8 @@ const Batch=(()=>{
   };
   const digest=z=>Sheets.hash(new TextEncoder().encode(z).buffer);
   const write=(k,o)=>{
-    const s=JSON.stringify(o);localStorage.setItem(k,s);
-    check(localStorage.getItem(k)===s,'Não foi possível confirmar a gravação. Confira o espaço no PC.');
+    const s=JSON.stringify(o);HemoStore.put(k,s);
+    check(HemoStore.get(k)===s,'Não foi possível confirmar a gravação. Confira o espaço no PC.');
   };
   function mount(app){
     const dialog=$('batch');
@@ -97,11 +97,11 @@ const Batch=(()=>{
       $('btSource').hidden=n!==0;$('btReview').hidden=n===0;
       $('btMonitorBar').hidden=n!==2;$('btMini').hidden=n===2;$('btCurrent').hidden=n!==2;$('btLaunch').hidden=n!==1;$('btAck').hidden=n!==1;
       $('btResume').hidden=n!==0||!initial;
-      $('btCheckpoint').hidden=!initial&&!localStorage.getItem(recent);
+      $('btCheckpoint').hidden=!initial&&!HemoStore.get(recent);
       $('btCheckpoint').textContent=initial?'Salvar conferência':'Salvar última conferência';
       $('btCloseLost').hidden=n!==0||!initial||!$('btEnd').disabled;
       $('btEnd').hidden=!initial;$('btImport').hidden=n!==0;
-      $('btArchive').hidden=!initial&&!localStorage.getItem(recent)&&n!==0;
+      $('btArchive').hidden=!initial&&!HemoStore.get(recent)&&n!==0;
       dialog.scrollTop=0;
     }
     function open(){
@@ -293,7 +293,7 @@ const Batch=(()=>{
     function finish(j,state){
       check(get()===initial,message);
       write(recent,{...j,status:state,updated:Date.now()});
-      localStorage.removeItem(key);check(!get(),message);initial=null;
+      HemoStore.put(key,null);check(!get(),message);initial=null;
     }
     // Escuta opcional de falhas. Os eventos da fila não alteram as contagens físicas.
     let monitoring=false,alarm='';
@@ -366,7 +366,7 @@ const Batch=(()=>{
       check(ctx.profile&&ctx.queue&&!rows.some(r=>r.error)&&!initial,message);
       checkLive();
       const q=await app.find();check(q===ctx.queue,message);
-      const last=JSON.parse(localStorage.getItem(recent)||'null');
+      const last=JSON.parse(HemoStore.get(recent)||'null');
       const duplicate=last?.fingerprint===plan.fingerprint;
       if(!confirm((duplicate?'ATENÇÃO • Esta planilha já foi usada no último lote. Confira se deseja emitir novamente.\n':'')+
         'Preparar '+rows.length+' registros e '+rows.reduce((s,r)=>s+r.qty,0)+' etiquetas?\n'+info(ctx)+'\nVocê escolhe de 1 a 5 registros por envio e confere cada linha no papel.'))return;
@@ -463,7 +463,7 @@ const Batch=(()=>{
       say('Lote arquivado com pendências. Salve a conferência. Verifique a numeração antes de voltar a emitir.',true);
     }));
     $('btCheckpoint').onclick=run(()=>{
-      const j=active()||JSON.parse(localStorage.getItem(recent));
+      const j=active()||JSON.parse(HemoStore.get(recent));
       check(j,'Sem registro local.');
       Press.download(new Blob([JSON.stringify({format:'HemoLabel-checkpoint',journal:j})],{type:'application/json'}),'Conferencia_'+j.id+'.json');
       say('Cópia para conferência salva. Guarde também a planilha original. A retomada exige o registro atual deste navegador.');

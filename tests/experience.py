@@ -96,7 +96,7 @@ t.evaluate("""()=>{const k='hemolabel.designer.v2',a=JSON.parse(localStorage.get
 t.reload();click('adminBtn');pane('backup');restore(doc)
 result=t.evaluate('SectorIdentity.read()')
 assert [i['sector'] for i in result if i['name']=='Materiais']==['Estoque (2)'],result
-old={k:v for k,v in doc.items() if k!='identities'}
+old={**{k:v for k,v in doc.items() if k not in ('identities','integrity','release')},'version':1}
 click('adminBtn');pane('backup');restore(old)
 assert t.evaluate('SectorIdentity.read()')==result
 print('Backup, restauração de identidade, conflito de nome e formato anterior OK')

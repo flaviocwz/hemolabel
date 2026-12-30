@@ -1,7 +1,7 @@
 // Preferência visual independente da impressão e das configurações do setor.
 (() => {
   'use strict';
-  const key = 'hemolabel.theme.v1';
+  const key = HemoStore.keys.theme;
   const page = document.documentElement;
   function display(dark) {
     page.dataset.theme = dark ? 'dark' : 'light';
@@ -13,13 +13,13 @@
     button.setAttribute('aria-label',button.title);
   }
   let saved = false;
-  try { saved = localStorage.getItem(key) === 'dark'; } catch {}
+  try { saved = HemoStore.get(key) === 'dark'; } catch {}
   display(saved);
   document.addEventListener('DOMContentLoaded', () => {
     display(page.dataset.theme === 'dark');
     document.getElementById('themeSwitch').addEventListener('click', () => {
       display(page.dataset.theme !== 'dark');
-      try { localStorage.setItem(key, page.dataset.theme); }
+      try { HemoStore.put(key, page.dataset.theme); }
       catch {
         const status = document.getElementById('status');
         status.className = 'error';

@@ -1,7 +1,7 @@
 // Identidade da interface. O modelo de impressão, a série e o ZPL são independentes.
 window.SectorIdentity=(()=>{
   'use strict';
-  const key='hemolabel.identities.v1', $=id=>document.getElementById(id);
+  const key=HemoStore.keys.identities, $=id=>document.getElementById(id);
   const colors=[
     ['Azul','#1858ad','#92c6ff'],['Petróleo','#086671','#80d9df'],
     ['Verde','#147149','#80e1b2'],['Violeta','#6441ac','#c5b4ff'],
@@ -35,7 +35,7 @@ window.SectorIdentity=(()=>{
       return {sector:b.sector,name:b.name,color:b.color,logo:b.logo};
     });
   }
-  function read(data=localStorage.getItem(key)){return clean(JSON.parse(data??'[]'))}
+  function read(data=HemoStore.get(key)){return clean(JSON.parse(data??'[]'))}
   function restore(identities,layout,targets,live){
     const incoming=clean(identities),saved=new Map(read().map(b=>[id(b.sector),b]));
     const data=layout?JSON.parse(layout):{models:[],published:[]};
@@ -98,7 +98,7 @@ window.SectorIdentity=(()=>{
   }
   function prepare(){
     try{
-      raw=localStorage.getItem(key);
+      raw=HemoStore.get(key);
       units=HemoUnits.read();unitSnapshot=workspace.snapshot();
       const all=new Map();
       for(const m of [...workspace.library(),...pub.list()])if(m.tabs)all.set(id(m.name),m.name);
@@ -171,7 +171,7 @@ window.SectorIdentity=(()=>{
     };
     $('saveBrand').onclick=()=>{
       try{
-        if(!workspace.ready()||localStorage.getItem(key)!==raw)
+        if(!workspace.ready()||HemoStore.get(key)!==raw)
           throw Error('A aparência mudou em outra aba. Reabra Aparência antes de salvar.');
         const unit=current();
         if(unit){
@@ -184,8 +184,8 @@ window.SectorIdentity=(()=>{
         const list=read(raw).filter(v=>id(v.sector)!==id(editing.sector));
         if(editing.logo||editing.name||editing.color)list.push(editing);
         const data=JSON.stringify(clean(list));
-        localStorage.setItem(key,data);
-        if(localStorage.getItem(key)!==data)throw Error('O navegador não confirmou a gravação.');
+        HemoStore.put(key,data);
+        if(HemoStore.get(key)!==data)throw Error('O navegador não confirmou a gravação.');
         raw=data;unitSnapshot=workspace.snapshot();initial=JSON.stringify(editing);apply(pub.active);msg('Aparência salva. Selecione o modelo na tela do operador para conferir.');
       }catch(err){msg(err.name==='Error'?err.message:'Sem espaço ou permissão para salvar. Tente uma imagem menor.',true)}
     };

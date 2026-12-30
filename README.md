@@ -1,14 +1,29 @@
-# HemoLabel 4.5
+# HemoLabel 4.6
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.5](Guia-HemoLabel-4.5.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.6](Guia-HemoLabel-4.6.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
 
-## Comece pela versão 4.5
+## Comece pela versão 4.6
 
-Na versão antiga, baixe o backup completo em **Administração → Backup** e guarde a pasta. Extraia o ZIP em uma nova pasta e abra **INICIAR_HEMOSE.bat**. Use **Restaurar ou migrar**, revise os rascunhos e publique os modelos validados. Verifique a numeração antes de emitir.
+1. Na versão anterior, encerre os lotes e salve os desenhos. Use **Administração → Backup → Baixar backup completo**. Guarde a pasta e o arquivo originais.
+2. Extraia o ZIP da 4.6 em outra pasta. Abra **INICIAR_HEMOSE.bat** no Windows. Em **Administração → Manutenção**, use **Conferir backup** para conferir o arquivo da versão antiga sem substituir os dados locais.
+3. Se o destino já estiver em uso, guarde também uma cópia dele. Em **Administração → Backup → Restaurar ou migrar**, selecione o arquivo de origem. Confira o resumo antes de confirmar. A página recarrega. Os modelos chegam como rascunhos.
+4. Confira a próxima numeração, a impressora, os setores e os modelos. Teste no papel e publique os aprovados. Mantenha a emissão de cada série em um único computador.
 
-### Administração de setores na 4.5
+### Manutenção e cópias de segurança
+
+- O painel **Manutenção** mostra o espaço estimado usado pelo HemoLabel, o número de setores, rascunhos, publicações e séries já iniciadas. Ele sinaliza vínculos ausentes, setores com modelos sem publicação, edições interrompidas e lotes pendentes.
+- **Conferir backup** verifica um arquivo completo e permite simular a restauração. Na origem, observe se o conteúdo ainda coincide com o do navegador. É comum haver diferenças no destino. Uma conferência bem-sucedida não testa a impressora nem garante espaço livre.
+- **Baixar relatório de suporte** produz um TXT com contagens e avisos técnicos. O relatório não leva dados preenchidos, nomes, senhas, modelo de etiqueta, nome de setor ou fila da impressora.
+- Os backups completos da 4.6 usam o formato 2 com SHA-256 para detectar danos acidentais. O formato 1 das versões 4.0 a 4.5 continua legível com verificação estrutural. **A 4.5 não lê o novo backup completo.** Preserve o arquivo antigo para eventual retorno.
+- Os dados continuam no perfil deste navegador. A soma de verificação não protege a confidencialidade nem comprova autoria. Use arquivos de origem conhecida e guarde cópias externas em local autorizado.
+
+[Guia de manutenção](Guia-HemoLabel-4.6.pdf) · [Formato e limites técnicos](docs/MANUTENCAO-4.6.md) · [Conferência no posto](docs/VALIDACAO.md)
+
+### Administração de setores desde a 4.5
+
+[Guia ilustrado de setores](Guia-HemoLabel-4.5.pdf)
 
 1. Abra **Administração → Painel → Novo setor**. Dê um nome ao grupo e marque os modelos da equipe. Para criar um modelo com abas, abra **Formulários**. O Designer também pode criar modelos sem abas. Os três originais continuam em **Todos os modelos**.
 2. Escolha a etiqueta de abertura do grupo, o número de cópias, um aviso curto e quais botões mostrar. Em **Aparência**, escolha **Setor · nome da equipe** para personalizar todos os seus modelos. Esses ajustes são visuais. A senha administrativa é local e os setores não isolam dados nem autenticam profissionais.
@@ -75,7 +90,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.5, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.6, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -107,7 +122,7 @@ A posição acompanha cada desenho na galeria, na publicação, na cópia, na ex
 6. Confira os vínculos, os textos longos e a leitura dos códigos no equipamento. Use **Testar** e publique somente após a aprovação do setor. O operador pode escolher o modelo em **Meus modelos**. Para iniciar sempre nele, selecione-o em **Administração → Formulários → Ao iniciar o HemoLabel** e salve as configurações. Se a publicação estiver indisponível, o sistema avisa e abre o modelo original configurado.
 7. Ao conferir ou imprimir, o sistema abre a aba do primeiro campo obrigatório pendente. Use **Limpar** para recomeçar com os valores iniciais. O formulário de cada setor acompanha o modelo no **Backup da galeria**. A escolha do modelo inicial fica no backup de configurações. Após restaurar, teste e publique os rascunhos novamente.
 
-Na 4.5, um setor pode reunir vários modelos independentes. Cada modelo pode ter suas próprias abas, campos e regras. Os ajustes do formulário são feitos por modelo. As preferências do grupo ficam no Painel.
+Desde a 4.5, um setor pode reunir vários modelos independentes. Cada modelo pode ter suas próprias abas, campos e regras. Os ajustes do formulário são feitos por modelo. As preferências do grupo ficam no Painel.
 
 ## Como começar no Windows
 
@@ -178,7 +193,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.5, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.6, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 

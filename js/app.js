@@ -37,19 +37,19 @@
   // 2. CADASTRO E BACKUP DE RESPONSÁVEIS (localStorage)
   // --------------------------------------------------------------------------
   const workspace=window.HemoWorkspace;
-  const COMPAT_STORAGE_KEY = 'hemose_compat_responsaveis_v1';
+  const COMPAT_STORAGE_KEY = HemoStore.keys.names;
 
   function getCompatNames() {
     try {
-      const raw = localStorage.getItem(COMPAT_STORAGE_KEY) || '[]';
+      const raw = HemoStore.get(COMPAT_STORAGE_KEY) || '[]';
       const arr = JSON.parse(raw);
       return Array.isArray(arr) ? arr.filter(n => typeof n === 'string' && n.trim()) : [];
     } catch { return []; }
   }
 
   function saveCompatNames(names) {
-    workspace.people(JSON.parse(localStorage.getItem(COMPAT_STORAGE_KEY)??'[]'));
-    localStorage.setItem(COMPAT_STORAGE_KEY, JSON.stringify(workspace.people(names)));
+    workspace.people(JSON.parse(HemoStore.get(COMPAT_STORAGE_KEY)??'[]'));
+    HemoStore.put(COMPAT_STORAGE_KEY, JSON.stringify(workspace.people(names)));
   }
 
   function renderCompatNames(selected = '') {
@@ -232,7 +232,10 @@
   $('clear').onclick=()=>{
     if((!pub.filled()&&!IDS.some(id=>$(id).value)) || confirm('Limpar os dados desta etiqueta?')) {
       $('form').reset();
-      $('patient').focus();
+      // A etiqueta e as cópias do setor precisam mudar juntas, antes do próximo comando.
+      newDefaults();
+      document.querySelector('#form .field:not([hidden]) :is(input,select):not(:disabled)')?.focus();
+      setStatus('Nova etiqueta com os padrões salvos.');
     }
   };
   // --------------------------------------------------------------------------
@@ -255,12 +258,6 @@
   $('generate')?.addEventListener('click', () => {
     if (validateForm()) { refresh(); setStatus('Etiqueta atualizada. Faça a conferência visual dos dados.'); }
   });
-
-  // Reset do formulário
-  $('form')?.addEventListener('reset', () => setTimeout(() => {
-    newDefaults();
-    document.querySelector('#form .field:not([hidden]) :is(input,select):not(:disabled)')?.focus();
-    setStatus('Nova etiqueta com os padrões salvos.'); }, 0));
 
   // Seletor de modelo (radio + select)
   $('model')?.addEventListener('change', (e) => changeModel(null,e.target.value));
@@ -316,7 +313,7 @@
   }
 
   // Configuração local versionada. Não copiar valores do formulário para o backup.
-  const keyPrefs='hemolabel.preferences.v1';
+  const keyPrefs=HemoStore.keys.preferences;
   const locked=REQUIRED.filter(id=>id!=='institution');
   const titles=Object.fromEntries(IDS.map(id=>[id,document.querySelector('label[for="'+id+'"]').textContent.replace('*','').trim()]));
   const factory=()=>({
@@ -346,18 +343,17 @@
   }
   let prefs=factory(), savedRaw=null, loadError=false, selected='', found=[];
   try {
-    savedRaw=localStorage.getItem(keyPrefs);
+    savedRaw=HemoStore.get(keyPrefs);
     if(savedRaw!==null) prefs=checkedPrefs(JSON.parse(savedRaw));
   } catch {loadError=true}
   function inSync(){
-    try {return workspace.ready()&&localStorage.getItem(keyPrefs)===savedRaw} catch {return false}
+    try {return workspace.ready()&&HemoStore.get(keyPrefs)===savedRaw} catch {return false}
   }
   function saveConfig(next){
     if(!inSync()) throw Error('Configuração alterada em outra aba ou armazenamento indisponível. Verifique o navegador e reabra o sistema.');
     const safe=checkedPrefs(next), raw=JSON.stringify(safe);
     try {
-      localStorage.setItem(keyPrefs,raw);
-      if(localStorage.getItem(keyPrefs)!==raw) throw Error();
+      HemoStore.put(keyPrefs,raw);
     }catch {throw Error('Não foi possível gravar. Verifique se o navegador permite armazenamento local.')}
     savedRaw=raw;
     prefs=safe;
@@ -462,6 +458,7 @@
       else $('hubShortcut').parentElement.after($('recoverNotice'));
     }
     if(name==='hub')UnitPanel.dashboard();
+    if(name==='maintenance')Maintenance.refresh();
   }
   $$('[data-pane]').forEach(btn=>btn.onclick=()=>pane(btn.dataset.pane));
   $('leavePanel').onclick=()=>$('printer').close();
@@ -855,7 +852,7 @@ ${paiBorderExtra}${crossBorderExtra}
   // Impressão direta na Zebra (RAW)
   async function printDirectZebra() {
     if ($('print').disabled||!validateForm()) return;
-    const profileSnapshot=localStorage.getItem(Press.key);
+    const profileSnapshot=HemoStore.get(Press.key);
     const expectedModel=pub.active, expectedMode=$('model').value,expectedPrinter=selected||prefs.printer;
     $('print').disabled=true;
     try {
@@ -868,7 +865,7 @@ ${paiBorderExtra}${crossBorderExtra}
       }
       if(!inSync() || (expectedPrinter&&expectedPrinter!==printer) || printer!==$('printerName').value) throw Error('A fila ou a configuração mudou. Confira os ajustes.');
       if(pub.active!==expectedModel||$('model').value!==expectedMode)throw Error('O modelo mudou. Confira a prévia.');
-      if(profileSnapshot!==localStorage.getItem(Press.key))throw Error('O perfil mudou. Confira a prévia.');
+      if(profileSnapshot!==HemoStore.get(Press.key))throw Error('O perfil mudou. Confira a prévia.');
       if (!confirmPrint()) { setStatus('Impressão cancelada.'); return; }
       const dpi = Number($('dpi')?.value ?? 203);
       if(pub.active&&!pub.validate())return;
@@ -906,14 +903,14 @@ ${paiBorderExtra}${crossBorderExtra}
       const data = new TextEncoder().encode(JSON.stringify(layout?{layout,values,extras:pub.extraValues(false)}:values));
       const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data);
       const payload = { salt: Array.from(salt), iv: Array.from(iv), cipher: Array.from(new Uint8Array(cipher)) };
-      localStorage.setItem('hemose_label_encrypted_v1', JSON.stringify(payload));
+      HemoStore.put(HemoStore.keys.encrypted, JSON.stringify(payload));
       setStatus('Dados salvos localmente em formato criptografado neste navegador. Guarde a senha: ela não pode ser recuperada.');
     } catch { setStatus('Não foi possível salvar criptografado neste navegador. Use um contexto seguro e tente novamente.', true); }
   });
 
   $('load')?.addEventListener('click', async () => {
     try {
-      const raw = localStorage.getItem('hemose_label_encrypted_v1');
+      const raw = HemoStore.get(HemoStore.keys.encrypted);
       if (!raw) { setStatus('Não há dados criptografados salvos neste navegador.', true); return; }
       const pass = $('savepass')?.value;
       if (!pass) { setStatus('Informe a senha usada no salvamento.', true); return; }
@@ -991,7 +988,7 @@ ${paiBorderExtra}${crossBorderExtra}
     ids:IDS,prefs:()=>prefs,collect:collectValues,dateBR,date:localDate,inSync:()=>inSync()&&!loadError,
     change:changeModel,refresh,error:msg=>setStatus(msg,true)
   });
-  workspace.mount({date:localDate,prefs:()=>prefs,checked:checkedPrefs,live:pub.list,inSync:()=>inSync()&&!loadError});
+  workspace.mount({pane,date:localDate,prefs:()=>prefs,checked:checkedPrefs,live:pub.list,inSync:()=>inSync()&&!loadError});
   if (window.mountDesigner) window.mountDesigner({
     pub,date:localDate,required:id=>prefs.fields[id].mode==='required',
     fields:()=>Object.fromEntries(IDS.map(id=>[id,prefs.fields[id].title])),

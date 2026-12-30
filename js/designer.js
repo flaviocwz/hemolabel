@@ -5,9 +5,9 @@ window.mountDesigner = function mountDesigner(app) {
   const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
   const root=$('studio'), sheet=$('dsSheet'), stage=$('dsStage'), frame=$('dsFrame');
   const G=window.LabelLayout,rulers=window.mountRulers(sheet,stage);
-  const key='hemolabel.designer.v2';
+  const key=HemoStore.keys.drafts;
   const auto=window.HemoWorkspace.checkpoint();
-  const draftRaw=()=>localStorage.getItem(key)??localStorage.getItem('hemolabel.designer.v1');
+  const draftRaw=()=>HemoStore.get(key)??HemoStore.get(HemoStore.keys.legacy);
   const live=name=>app.pub.list().find(m=>m.name.toLowerCase()===name.toLowerCase());
   function dataFor(sample){
     if(sample)return M.demoData(doc);

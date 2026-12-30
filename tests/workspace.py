@@ -88,6 +88,8 @@ assert 'mudaram' in t.inner_text('#restoreMsg')
 click('cancelRestore')
 # Injetar falha pontual após a primeira gravação.
 prior=t.evaluate("Object.fromEntries(Object.entries(localStorage))")
+# Formato 1 da 4.5 para simular uma cópia anterior com outro valor.
+full={**{k:v for k,v in full.items() if k not in ('integrity','release')},'version':1}
 full['preferences']['hospital']='Hospital de teste'
 t.evaluate("""()=>{const fn=Storage.prototype.setItem;let once=true;Storage.prototype.setItem=function(k,v){
  if(k==='hemolabel.operator.v1'&&once){once=false;throw new DOMException('cheio','QuotaExceededError')}

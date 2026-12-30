@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 4.5 · HEMOSE</title>
+<title>HemoLabel 4.6 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
+<script src="js/storage.js"></script>
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/theme.css">
@@ -16,6 +17,7 @@
 <link rel="stylesheet" href="css/press.css">
 <link rel="stylesheet" href="css/experience.css">
 <link rel="stylesheet" href="css/units.css">
+<link rel="stylesheet" href="css/maintenance.css">
 </head>
 <body>
 <header><nav>
@@ -269,6 +271,18 @@
 <div class="ws-msg" id="recoveryMsg" role="status"></div>
 <div class="row"><button id="recoverDone" class="navy">Fechar</button></div>
 </dialog>
+<dialog id="inspection" class="ds-modal" aria-labelledby="inspectionTitle">
+<div class="unitKicker">Manutenção / Somente leitura</div>
+<h2 id="inspectionTitle">Conferência do backup</h2>
+<p id="inspectionDate"></p>
+<strong id="inspectionState"></strong>
+<div class="pcTotals" id="inspectionTotals"></div>
+<p id="inspectionNote"></p>
+<p id="inspectionBatch" hidden>Há um lote em andamento. Termine a conferência na origem antes de mudar de PC.</p>
+<details id="inspectionDetails"><summary>O que aconteceria ao restaurar aqui?</summary><ul id="inspectionLines"></ul></details>
+<p class="pcFine">Nenhum dado foi substituído. Só restaure arquivos de origem conhecida. A conferência não comprova autoria, espaço livre ou funcionamento da impressora.</p>
+<div class="pcEnd"><button id="inspectionClose" class="navy">Fechar conferência</button></div>
+</dialog>
 <dialog id="restoreReview" class="ds-modal" aria-labelledby="restoreTitle">
 <h2 id="restoreTitle">Conferir restauração</h2>
 <ul id="restoreLines"></ul>
@@ -286,7 +300,7 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 4.5</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.6</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
 <button data-pane="hub" aria-controls="hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Painel</button>
 <div class="navGroup">Etiquetas</div>
@@ -297,12 +311,13 @@
 <div class="navGroup">Computador</div>
 <button data-pane="queues" aria-controls="queues"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Impressora</button>
 <button data-pane="backup" aria-controls="backup"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v5H3zM5 10v10h14V10M10 14h4"/></svg>Backup</button>
+<button data-pane="maintenance" aria-controls="maintenance"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5c0 6 4 9 9 11 5-2 9-5 9-11V6zM8 12l3 3 5-6"/></svg>Manutenção</button>
 <button data-pane="access" aria-controls="access"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Acesso</button>
 </div>
 <div id="settingsBody" tabindex="-1">
 <div id="hub" class="pane" hidden>
 <div class="hubTop"><div><h3>Visão geral</h3><span>Dados deste navegador</span></div>
-<div id="hubShortcut"><button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.5</span></button></div></div>
+<div id="hubShortcut"><button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.6</span></button></div></div>
 <button hidden id="recoverNotice"></button>
 <div class="unitMetrics">
 <div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg><strong id="hubCount">0</strong><span>Setores</span></div>
@@ -376,13 +391,32 @@
 <p>Confira o QZ Tray e a fila selecionada. O teste não gasta etiquetas.</p>
 <button id="checkPrinter">Verificar conexão</button><div role="status" id="diagnosis" class="ws-msg"></div>
 </div>
+<div id="maintenance" class="pane" hidden>
+<div class="pcHead"><h3>Manutenção do computador</h3>
+<button id="pcRefresh"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg>Verificar de novo</button></div>
+<div id="pcSummary" role="status">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5c0 6 4 9 9 11 5-2 9-5 9-11V6z"/><path id="pcIcon" d="M12 7v5M12 16h.01"/></svg>
+<strong id="pcState"></strong><span id="pcTime"></span></div>
+<div class="pcTotals" id="pcTotals"></div>
+<div id="pcRows"></div>
+<h3 class="pcSubtitle">Antes de mudar de PC</h3>
+<p>Baixe a cópia e confira o arquivo salvo. A conferência não altera os dados.</p>
+<div class="pcActions">
+<button id="pcDownload" class="navy"><span>1</span>Baixar backup completo</button>
+<button id="pcCheck"><span>2</span>Conferir backup</button></div>
+<input type="file" accept=".json,application/json" id="pcFile" hidden>
+<div role="status" id="checkMsg" class="ws-msg"></div>
+<div class="pcTools"><button id="pcRestore">Abrir Backup</button><button id="pcReport">Baixar relatório de suporte</button></div>
+<p class="pcFine">O relatório contém apenas totais e avisos técnicos. O backup contém nomes e configurações sem senha. Guarde-o em local autorizado. A fila e a impressora devem ser testadas no posto.</p>
+</div>
 <div id="backup" class="pane" hidden>
 <h3>Backup completo do sistema</h3>
 <p>Guarde os padrões, a impressora, os responsáveis, o tema, os setores, as identidades visuais, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
 <div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
 <input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
 <div role="status" id="backupMsg" class="ws-msg"></div>
-<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da 4.4, selecione o backup completo em Restaurar ou migrar.</p>
+<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da 4.5, selecione o backup completo em Restaurar ou migrar.</p>
+<button id="goMaintenance">Conferir um backup sem restaurar</button>
 <hr><h3>Resgatar um desenho</h3>
 <p>Abra cópias de edições interrompidas, versões anteriores ou modelos excluídos. A etiqueta em uso fica preservada.</p>
 <button id="showRecovery">Histórico e recuperação</button>
@@ -450,9 +484,10 @@
 <div class="walkActions"><button class="plain" id="walkStop">Pular</button><button id="walkBack">Voltar</button><button id="walkNext" class="navy">Próximo</button></div></dialog>
 <dialog id="tipBox" class="lesson" aria-labelledby="tipTitle" aria-describedby="tipText">
 <div class="tipOver">Ajuda rápida</div><h2 id="tipTitle"></h2><p id="tipText"></p><button class="navy" id="tipDone">Entendi</button></dialog>
-<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Ajuda do HemoLabel 4.5</h2>
+<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Ajuda do HemoLabel 4.6</h2>
 <button id="replay" class="navy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 8l6 4-6 4z"/></svg> Conheça a tela em 4 passos</button>
 <p>Use o botão de interrogação em cada seção ou pressione <b>F1</b> com um campo selecionado. Para ampliar a área de trabalho, use <b>Tela cheia</b> no topo.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.6.pdf">Guia 4.6 · Manutenção e troca de PC</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.5.pdf">Guia 4.5 · Painel e setores</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.4.pdf">Guia 4.4 · Uso diário e aparência</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.3.pdf">Guia 4.3 · Perfis, planilhas e lotes</a>
@@ -845,6 +880,9 @@
 <script src="js/experience.js"></script>
 <script src="js/units.js"></script>
 <script src="js/unit-panel.js"></script>
+<script src="js/backup-format.js"></script>
+<script src="js/transfer.js"></script>
+<script src="js/maintenance.js"></script>
 <script src="js/workspace.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>
