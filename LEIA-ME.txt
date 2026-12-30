@@ -1,6 +1,23 @@
-﻿HemoLabel 4.4 | Guia de instalação e uso local
+﻿HemoLabel 4.5 | Guia de instalação e uso local
 
-Comece pelo Guia-HemoLabel-4.4.pdf.
+Comece pelo Guia-HemoLabel-4.5.pdf. Se já usa a 4.4, veja primeiro a página 6.
+
+Organizar a equipe na versão 4.5
+• Em Administração > Painel > Novo setor, dê um nome e marque os modelos.
+  Crie os desenhos em Formulários ou no Designer. As etiquetas originais
+  permanecem disponíveis em Todos os modelos.
+• Escolha a etiqueta inicial, as cópias, o aviso e os botões da equipe.
+  Salve o setor. Em Aparência, escolha a opção que começa com Setor.
+• Ver modelos do setor permite conferir o que falta publicar. O operador
+  vê o grupo quando houver pelo menos um modelo publicado.
+• Para usar o mesmo desenho em outra equipe, clique em Duplicar. Para levar
+  apenas um setor a outro PC, use Exportar e depois Importar no Painel.
+  As cópias entram como rascunhos. Use prefixos inéditos para as novas séries.
+• O arquivo do setor inclui padrões, textos e imagens sem senha. Guarde-o
+  em local autorizado. Para continuar uma numeração na troca de computador,
+  pare a emissão na origem e use o backup completo. Confira o próximo número.
+
+Uso diário • Guia-HemoLabel-4.4.pdf
 • Extraia toda a pasta e abra INICIAR_HEMOSE.bat.
 • Clique em Conheça a tela em 4 passos. Você pode repetir em Ajuda.
 • Use F1 com o campo selecionado ou clique na interrogação da seção.
@@ -24,14 +41,14 @@ Impressora e lotes • Guia-HemoLabel-4.3.pdf
 Abra Guia-HemoLabel-4.2.pdf para conhecer o Designer e os campos do setor.
 Guia-HemoLabel-4.0.pdf explica o backup, o acesso e a impressora.
 
-Já usa a versão 4.0, 4.2 ou 4.3?
+Já usa a versão 4.0, 4.2, 4.3 ou 4.4?
 Salve os desenhos. Em Administração > Backup, clique em Baixar backup completo.
-Guarde a pasta antiga. Extraia a 4.4 em uma nova pasta e abra INICIAR_HEMOSE.bat.
+Guarde a pasta antiga. Extraia a 4.5 em uma nova pasta e abra INICIAR_HEMOSE.bat.
 Em Administração > Backup, use Restaurar ou migrar. Confira os padrões e a fila.
 Os modelos chegam como rascunhos. Teste na impressora antes de publicar.
 
 Novidades reunidas na 4.2
-• Administração > Setores > Exemplo com regras > Ver formulário.
+• Administração > Formulários > Exemplo com regras > Ver formulário.
   Escolha Externo e digite um hospital. O texto continua livre. Para experimentar
   a máscara de Lote, digite AB0123. Use dados de treinamento.
 • Designer > Formatos e guias. Use Ctrl+G para agrupar e Ctrl+Shift+G para
@@ -51,9 +68,9 @@ Atualização com arquivos antigos
    Exporte os padrões em Administração > Backup > Exportar JSON e os
    responsáveis em Arquivos > Cadastro e backup de responsáveis > Exportar.
 3. Extraia o ZIP inteiro em outra pasta e abra INICIAR_HEMOSE.bat.
-4. Na 4.4, use Administração > Backup > Restaurar ou migrar. Selecione
+4. Na 4.5, use Administração > Backup > Restaurar ou migrar. Selecione
    os arquivos juntos, confira o resumo e clique em Restaurar e reabrir.
-   Confira fila, resolução e setor inicial. Teste os desenhos e publique
+   Confira fila, resolução e modelo inicial. Teste os desenhos e publique
    os modelos aprovados. Veja docs/VALIDACAO.md para a lista completa.
 
 Recursos da versão 4.0
@@ -89,7 +106,7 @@ Desenhar em pé e imprimir de lado (página 10 do guia)
    use o HemoLabel 3.9 ou mais recente. Os desenhos antigos abrem sem giro.
 
 Criar o formulário de outro setor (páginas 8 e 9 do guia)
-1. Abra Administração > Setores. Clique em Novo setor ou Exemplo de estoque.
+1. Abra Administração > Formulários. Clique em Novo formulário ou Exemplo de estoque.
    Copiar campos HEMOSE permite adaptar uma cópia independente dos 14 campos.
    Ela usa responsável em texto livre e não traz regras clínicas.
 2. Dê um nome ao modelo e às abas. Use + Campo e escolha o tipo, o valor
@@ -98,15 +115,15 @@ Criar o formulário de outro setor (páginas 8 e 9 do guia)
 3. Teste em Ver formulário. Clique em Salvar e abrir Designer. Confira o
    desenho, as medidas e a impressora. O desenho inicial tem 102 mm de largura.
 4. Use Testar. Após conferência física e aprovação do setor, use Publicar.
-5. No formulário, escolha o setor em Meus modelos. Para abrir sempre nele,
-   volte a Administração > Setores, selecione o modelo em Ao iniciar o
+5. No formulário, escolha o modelo em Meus modelos. Para abrir sempre nele,
+   volte a Administração > Formulários, selecione o modelo em Ao iniciar o
    HemoLabel e clique em Salvar configurações.
 6. Em Editar, trocar o nome cria uma cópia. Para manter um desenho manual,
    desmarque Gerar desenho com todos os campos. Vincule os novos campos e
    ajuste os títulos no Designer. Um campo sem vínculo só aparece na tela.
    Campos usados em códigos exigem preenchimento.
 7. O backup da galeria inclui abas e campos. Exporte as configurações à parte.
-   Os setores não separam permissões. Use a versão 4.0 para abrir esses arquivos.
+   Os setores não separam permissões. Use a 4.5 para manter os grupos.
 
 Abra Guia-Designer-3.9.pdf. A primeira página mostra como usar as etiquetas
 publicadas. As outras nove páginas explicam como criar modelos e fazer cópias.
@@ -182,7 +199,7 @@ Confira a etiqueta, teste no equipamento e obtenha aprovação antes de publicar
 
 Para copiar um desenho, abra-o e use Modelos > Exportar modelo. No destino,
 clique em Modelos > Importar JSON. Confira o desenho e clique em Salvar.
-Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.4, você pode
+Nas versões 3.1 ou 3.4, exporte cada desenho separadamente. Na 4.5, você pode
 selecionar todos esses arquivos juntos em Restaurar galeria. A cópia é separada
 das configurações e dos responsáveis. Evite dados pessoais em nomes, imagens,
 textos fixos, listas ou padrões. O JSON não tem senha.

@@ -32,7 +32,7 @@ window.setupGallery=function setupGallery(app){
     if(!operator)app.track(raw);
     const byName=new Map(drafts.map(m=>[L.key(m.name),m]));
     const byLive=new Map(live.map(m=>[L.key(m.name),m]));
-    records=(operator?live:drafts).map(model=>{
+    records=(operator?UnitPanel.filter(live):drafts).map(model=>{
       const name=L.key(model.name),draft=byName.get(name),active=byLive.get(name);
       const changed=!operator&&active&&!L.same(active,draft);
       return {model,draft,active,changed,tag:draft?.catalog?.category||'',favorite:!!draft?.catalog?.favorite};

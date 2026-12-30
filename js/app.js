@@ -218,7 +218,9 @@
   }
   function setModel(val,layout=null) {
     if(val==='published'&&!layout)return;
+    const previous=pub.active;
     pub.select(layout);
+    UnitPanel.defaults(previous,layout,prefs.qty);
     SectorIdentity.apply(layout);
     $('model').value = val;
     $$('[data-model]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.model===val));
@@ -375,9 +377,9 @@
     if(pub.active)setModel('published',pub.active);
     else if(prefs.startup){
       let sector;
-      try{sector=pub.list().find(m=>m.tabs&&m.name===prefs.startup)}catch{}
+      try{sector=pub.list().find(m=>m.name===prefs.startup)}catch{}
       if(sector)setModel('published',sector);
-      else{setModel(prefs.model);setStatus('Setor inicial indisponível. Confira o modelo em Administração → Setores.',true)}
+      else{setModel(prefs.model);setStatus('Modelo inicial indisponível. Confira em Administração → Formulários.',true)}
     }else setModel(prefs.model);
   }
   function applySettings(){
@@ -454,6 +456,12 @@
     $('printer').scrollTop=0;
     $('settingsBody').scrollTop=0;
     if(name==='appearance')SectorIdentity.prepare();
+    if(name==='hub'||name==='prefs'){
+      $(name==='hub'?'hubShortcut':'designShortcut').append($('launchDesigner'));
+      if(name==='prefs')$('designShortcut').append($('recoverNotice'));
+      else $('hubShortcut').parentElement.after($('recoverNotice'));
+    }
+    if(name==='hub')UnitPanel.dashboard();
   }
   $$('[data-pane]').forEach(btn=>btn.onclick=()=>pane(btn.dataset.pane));
   $('leavePanel').onclick=()=>$('printer').close();
@@ -930,6 +938,7 @@ ${paiBorderExtra}${crossBorderExtra}
   // 10. INICIALIZAÇÃO
   // --------------------------------------------------------------------------
   function init() {
+    UnitPanel.mount({pub,workspace,change:changeModel,pane,status:setStatus,prefs:()=>prefs});
     SectorIdentity.mount(pub,workspace,setStatus);
     OperatorUI.mount(setStatus);
     renderCompatNames();
@@ -970,7 +979,7 @@ ${paiBorderExtra}${crossBorderExtra}
     const dialog=$(btn.dataset.open);
     $('status').textContent='';
     dialog.append($('status'));
-    if(dialog.id==='printer'){workspace.prepare();prepare();pane(btn.id==='adminBtn'?'prefs':'queues')}
+    if(dialog.id==='printer'){workspace.prepare();prepare();pane(btn.id==='adminBtn'?'hub':'queues')}
     dialog.showModal();
   }
   $$('[data-open]').forEach(btn=>btn.onclick=()=>{

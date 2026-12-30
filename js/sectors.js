@@ -1,4 +1,4 @@
-// Cada setor é um modelo com formulário próprio. As abas guardam IDs estáveis.
+// Cada modelo pode ter um formulário próprio. As abas guardam IDs estáveis.
 window.SectorForms=(()=>{
   'use strict';
   const $=id=>document.getElementById(id),E=LabelEngine,M=LabelMedia;
@@ -56,7 +56,7 @@ window.SectorForms=(()=>{
       source=doc;save=callback;
       model=doc?structuredClone(doc):{...E.empty(),version:3,dpi:app.dpi(),name:'',tabs:[{title:'Identificação',ids:[]}]};
       if(!doc&&example==='original'){
-        model.name='Novo setor';
+        model.name='Novo formulário';
         const titles=app.fields();
         model.tabs=Array.from(document.querySelectorAll('#form fieldset:not(#customInputs)'),section=>{
           const ids=[];
@@ -213,7 +213,7 @@ window.SectorForms=(()=>{
       const next=structuredClone(model);
       next.name=next.name.trim();
       if($('scInitial')?.validity.badInput)throw Error('Confira o valor inicial.');
-      if(!next.name)throw Error('Dê um nome ao setor ou modelo.');
+      if(!next.name)throw Error('Dê um nome ao formulário.');
       const seen=new Set();
       for(const g of next.tabs){
         g.title=g.title.trim();

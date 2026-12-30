@@ -816,7 +816,7 @@ window.mountDesigner = function mountDesigner(app) {
       const {list,raw}=read();
       if(draft){
         const fresh=list.find(d=>L.key(d.name)===L.key(draft.name));
-        if(!fresh||!L.same(fresh,draft))throw Error('Modelo alterado em outra aba. Reabra Setores.');
+        if(!fresh||!L.same(fresh,draft))throw Error('Modelo alterado em outra aba. Reabra Formulários.');
       }
       openForm(draft,next=>{
         const idx=list.findIndex(d=>L.key(d.name)===L.key(next.name));
@@ -835,7 +835,7 @@ window.mountDesigner = function mountDesigner(app) {
   $('scOriginal').onclick=()=>configure(null,'original');
   function sectorList(){
     try{
-      const {list}=read(),live=app.pub.list().filter(m=>m.tabs);
+      const {list}=read(),live=app.pub.list();
       const drafts=list.filter(d=>d.tabs);
       const rows=drafts.map(d=>{
         const row=document.createElement('div'),info=document.createElement('span'),title=document.createElement('strong'),edit=document.createElement('button');
@@ -1016,4 +1016,12 @@ window.mountDesigner = function mountDesigner(app) {
   });
 
   $('launchDesigner').onclick=()=>startDesigner();
+  $('printer').addEventListener('unit-design',e=>{
+    if(!$('printer').open||root.open)return;
+    try{
+      const m=read().list.find(item=>L.key(item.name)===L.key(e.detail));
+      if(!m)throw Error('Modelo ausente. Confira a galeria.');
+      startDesigner(L.clean(m));
+    }catch(error){$('adminMsg').textContent=storageError(error)}
+  });
 };

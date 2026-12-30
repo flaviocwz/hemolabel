@@ -1,20 +1,37 @@
-# HemoLabel 4.4
+# HemoLabel 4.5
 
 Editor e visualizador local de etiquetas em português, com geração de ZPL e impressão pelo QZ Tray. Os três modelos originais continuam disponíveis. O Designer cria novos desenhos e permite disponibilizar uma versão revisada no formulário deste navegador.
 
-[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.4](Guia-HemoLabel-4.4.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
+[Baixar o pacote para Windows](https://github.com/flaviocwz/hemolabel/releases/latest) · [Guia ilustrado 4.5](Guia-HemoLabel-4.5.pdf) · [Histórico de versões](CHANGELOG.md) · [Planejamento](ROADMAP.md)
 
-## Comece pela versão 4.4
+## Comece pela versão 4.5
 
 Na versão antiga, baixe o backup completo em **Administração → Backup** e guarde a pasta. Extraia o ZIP em uma nova pasta e abra **INICIAR_HEMOSE.bat**. Use **Restaurar ou migrar**, revise os rascunhos e publique os modelos validados. Verifique a numeração antes de emitir.
 
-### Novidades da 4.4
+### Administração de setores na 4.5
+
+1. Abra **Administração → Painel → Novo setor**. Dê um nome ao grupo e marque os modelos da equipe. Para criar um modelo com abas, abra **Formulários**. O Designer também pode criar modelos sem abas. Os três originais continuam em **Todos os modelos**.
+2. Escolha a etiqueta de abertura do grupo, o número de cópias, um aviso curto e quais botões mostrar. Em **Aparência**, escolha **Setor · nome da equipe** para personalizar todos os seus modelos. Esses ajustes são visuais. A senha administrativa é local e os setores não isolam dados nem autenticam profissionais.
+3. Em **Ver modelos do setor**, confira os rascunhos e as publicações. Use **Abrir no Designer** para revisar. O operador vê o setor depois da primeira publicação. Ao escolher o setor, ele vê apenas os modelos publicados do grupo. Se o modelo inicial estiver indisponível, abre o primeiro publicado em ordem alfabética.
+4. Para mudar o agrupamento, abra **Configurar**. O vínculo usa o nome do desenho no catálogo local. Desmarque um modelo antes de movê-lo para outro setor. Ao apagar um desenho, confira se ficou algum vínculo ausente antes de reutilizar o nome. **Desagrupar** remove os ajustes do grupo e preserva os desenhos e as publicações.
+
+| Preciso de | Onde fazer | Resultado |
+| --- | --- | --- |
+| Outra equipe neste PC | Painel → Duplicar | Cria um setor independente e rascunhos com nomes novos. O cabeçalho usa o nome de destino. |
+| Copiar um setor entre PCs | Painel → Exportar e depois Importar | Um arquivo JSON de até 20 MB com os ajustes do grupo e a última versão salva dos modelos. Revise textos, campos, códigos e aparência antes de publicar. |
+| Continuar o trabalho em outro PC | Backup → Baixar backup completo | Inclui os setores, os contadores, as configurações locais e os modelos. Interrompa a emissão na origem e revise o resumo no destino. |
+
+**Numeração e privacidade.** Cada série duplicada ou importada isoladamente precisa de um prefixo novo e começa no valor inicial do desenho. Confirme com os outros postos se o prefixo está livre. A verificação do programa é local. O arquivo de setor não contém contadores, preenchimentos do operador, cadastro de responsáveis, senha ou fila. Ele pode conter dados em valores iniciais, textos fixos, imagens e na orientação da equipe. Guarde o arquivo em local autorizado.
+
+**Atualização da 4.4.** O agrupamento é opcional. Modelos antigos podem continuar avulsos depois da revisão e publicação. Em uma restauração completa, o programa mantém setores locais com o mesmo nome ou identificador e informa os vínculos não aplicados. Use o resumo e o Painel para conferir os nomes. O backup só da galeria não inclui os grupos.
+
+### Recursos de uso diário desde a 4.4
 
 - **Conheça a tela em 4 passos** destaca os controles sem preencher ou enviar etiquetas. O convite aparece no primeiro uso. Para repetir, abra **Ajuda**.
 - Use **F1** no campo ou clique na interrogação da seção. O contador inclui os campos obrigatórios ativos em todas as abas. Os avisos de erro podem ser dispensados. A contagem não substitui a conferência.
 - **Tela cheia** amplia o trabalho do operador e esconde Administração e Arquivos. Use Esc ou **Sair da tela cheia** para voltar. O botão de quatro cantos abaixo da etiqueta amplia só a prévia.
 - Em **Administração → Aparência**, escolha o setor, defina o nome do cabeçalho, uma das seis cores e, se desejar, uma imagem local PNG ou JPG de até 2 MB. Clique em **Salvar aparência**. Para voltar ao padrão, use **Usar aparência original** e salve.
-- Cada formulário com abas salvo em **Setores** usa uma identidade vinculada ao nome do modelo. Os originais e os modelos sem abas usam a mesma opção HEMOSE. Confira a identidade ao mudar ou reutilizar um nome. Cor e logotipo afetam apenas a interface.
+- Fora dos grupos, cada formulário com abas usa uma identidade vinculada ao nome do modelo. Os originais e os modelos avulsos sem abas usam a mesma opção HEMOSE. Confira a identidade ao mudar ou reutilizar um nome. Cor e logotipo afetam apenas a interface.
 - As aparências acompanham o **backup completo**. O arquivo da galeria e o de configurações isoladas não levam a aparência. Importar um backup antigo mantém as identidades locais. Confira o resumo de restauração e revise os rascunhos, principalmente se houver modelos de mesmo nome.
 - A edição HTML continua local e portátil, com senha administrativa opcional. Não há conta individual, assinatura técnica ou comprovação de autoria nesta versão.
 
@@ -31,7 +48,7 @@ Na versão antiga, baixe o backup completo em **Administração → Backup** e g
 
 ## Designer e formulários da 4.2
 
-1. Para conhecer as regras, abra **Administração → Setores → Exemplo com regras → Ver formulário**. Escolha **Externo** e teste o campo Hospital com texto livre. Digite AB0123 em Lote e confira os resultados em Conferência.
+1. Para conhecer as regras, abra **Administração → Formulários → Exemplo com regras → Ver formulário**. Escolha **Externo** e teste o campo Hospital com texto livre. Digite AB0123 em Lote e confira os resultados em Conferência.
 2. Para desenhar, abra **Administração → Padrões → Designer de etiquetas**. Experimente **Formatos e guias**, a ferramenta **Tabela** e **Importar ZPL → Usar exemplo**.
 3. Para emitir números sequenciais, use uma série por instalação. A confirmação de envio ou exportação ZPL reserva o número mesmo se o envio falhar. Use **Limpar** para avançar. Ao mudar de PC, use o backup completo e verifique o próximo número antes de liberar a emissão.
 
@@ -58,7 +75,7 @@ A cópia automática guarda o trabalho do Designer após uma pausa na edição. 
 
 ## Antes de trocar de pasta
 
-Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.4, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
+Da 3.5 até a 3.9, salve os desenhos e exporte a galeria, as configurações e os responsáveis. Guarde os arquivos e a pasta antiga. Na 4.5, abra **Administração → Backup → Restaurar ou migrar** e selecione juntos os arquivos que tiver. A partir da 4.0, basta um backup completo. Verifique o resumo, a impressora e a resolução. Os modelos recebidos entram como rascunhos para revisão e publicação.
 
 O backup contém nomes, padrões e textos fixos sem criptografia. Guarde-o somente em local autorizado. Leia o [roteiro de migração e conferência](docs/VALIDACAO.md) e a [revisão técnica](docs/REVISAO-4.0.md).
 
@@ -82,15 +99,15 @@ A posição acompanha cada desenho na galeria, na publicação, na cópia, na ex
 
 ## Formulários por setor
 
-1. Em **Administração → Setores**, comece com **Novo setor**, **Exemplo de estoque** ou **Copiar campos HEMOSE**. Esta última opção cria um formulário independente com os nomes e tipos dos 14 campos. O responsável passa a ser texto livre. Os dados digitados, os padrões do operador e as regras clínicas dos modelos originais ficam de fora.
+1. Em **Administração → Formulários**, comece com **Novo formulário**, **Exemplo de estoque** ou **Copiar campos HEMOSE**. Esta última opção cria um formulário independente com os nomes e tipos dos 14 campos. O responsável passa a ser texto livre. Os dados digitados, os padrões do operador e as regras clínicas dos modelos originais ficam de fora.
 2. Nomeie o modelo e as abas. Use **+ Campo** em cada aba. Escolha **Obrigatório** ou **Opcional**. Texto livre mantém zeros à esquerda e permite digitar qualquer hospital. Número aceita decimais. Data pode começar no dia atual. Hora aceita um horário inicial. Para uma lista, separe as opções com `|`. São até 30 campos no total. Cada aba precisa de um campo.
 3. Use as setas para reordenar campos e abas. **Mostrar na aba** move o campo. Uma aba vazia pode ser excluída. **Ver formulário** permite testar a navegação sem guardar o preenchimento.
 4. Clique em **Salvar e abrir Designer**. O rascunho fica na galeria e o primeiro desenho usa 102 mm de largura e altura variável. Ajuste as medidas à mídia. Para alterar o formulário dentro do Designer, clique em **Abas e campos** e salve as mudanças. Editar com outro nome cria uma cópia.
 5. A opção **Gerar desenho com todos os campos** refaz o desenho e as medidas. Para preservar um desenho personalizado, deixe-a desmarcada, ajuste os títulos fixos e vincule manualmente os campos novos em **Campo**. Se um campo excluído ainda estiver vinculado, remova o vínculo antes. A confirmação de publicação informa quais campos permanecem apenas no formulário. Campos vinculados a códigos precisam de valor.
-6. Confira os vínculos, os textos longos e a leitura dos códigos no equipamento. Use **Testar** e publique somente após a aprovação do setor. O operador pode escolher o modelo em **Meus modelos**. Para iniciar sempre nele, selecione-o em **Administração → Setores → Ao iniciar o HemoLabel** e salve as configurações. Se a publicação estiver indisponível, o sistema avisa e abre o modelo original configurado.
-7. Ao conferir ou imprimir, o sistema abre a aba do primeiro campo obrigatório pendente. Use **Limpar** para recomeçar com os valores iniciais. O formulário de cada setor acompanha o modelo no **Backup da galeria**. A escolha do setor inicial fica no backup de configurações. Após restaurar, teste e publique os rascunhos novamente.
+6. Confira os vínculos, os textos longos e a leitura dos códigos no equipamento. Use **Testar** e publique somente após a aprovação do setor. O operador pode escolher o modelo em **Meus modelos**. Para iniciar sempre nele, selecione-o em **Administração → Formulários → Ao iniciar o HemoLabel** e salve as configurações. Se a publicação estiver indisponível, o sistema avisa e abre o modelo original configurado.
+7. Ao conferir ou imprimir, o sistema abre a aba do primeiro campo obrigatório pendente. Use **Limpar** para recomeçar com os valores iniciais. O formulário de cada setor acompanha o modelo no **Backup da galeria**. A escolha do modelo inicial fica no backup de configurações. Após restaurar, teste e publique os rascunhos novamente.
 
-Um setor corresponde a um modelo com formulário próprio. Para várias etiquetas do mesmo setor, crie cópias na galeria e dê nomes distintos. As cópias são independentes. Os setores organizam o trabalho no navegador e não controlam o acesso. Use a versão 3.8 ou posterior para abrir os modelos com abas sem giro.
+Na 4.5, um setor pode reunir vários modelos independentes. Cada modelo pode ter suas próprias abas, campos e regras. Os ajustes do formulário são feitos por modelo. As preferências do grupo ficam no Painel.
 
 ## Como começar no Windows
 
@@ -161,7 +178,7 @@ Use apenas dados fictícios em testes. O uso assistencial depende de validação
 
 A biblioteca, as publicações e as preferências ficam no armazenamento do navegador, dependente do perfil e do caminho do arquivo. A senha opcional limita o acesso pela interface local. Proteja também a conta do Windows e o perfil do navegador. Limpar dados, mudar o caminho ou interromper uma gravação pode causar perda. O modo privado e a falta de espaço podem impedir a persistência. Mantenha cópias externas autorizadas.
 
-Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.4, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
+Na versão 3.1 ou 3.4, abra cada desenho e use **Modelos → Exportar modelo**. Na versão 4.5, selecione os arquivos juntos em **Restaurar galeria**. Para abrir um único modelo no editor e conferir antes de salvar, use **Importar JSON → Salvar**. As publicações são locais e precisam ser refeitas no destino. O backup completo da 4.0 reúne as configurações e o cadastro.
 
 A exportação do modelo inclui textos fixos, imagens, opções e padrões. Não coloque dados pessoais nesses elementos ou no repositório. O ZPL contém os dados impressos sem criptografia. O preenchimento salvo com senha em **Arquivos** usa uma única posição no navegador. Para recuperar dados de modelo personalizado, abra a mesma versão publicada.
 

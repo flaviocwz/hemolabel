@@ -28,9 +28,13 @@ Implementada com [perfis, ajustes de posição, calibração assistida, provas P
 
 Implementada. A Administração reúne ajustes de etiquetas e do computador. A aparência por setor, o tutorial, a ajuda contextual, a tela cheia e os avisos estão no [guia da 4.4](Guia-HemoLabel-4.4.pdf). A validação com usuários iniciantes, Windows, leitor e impressora reais continua pendente. Veja o [roteiro do piloto](docs/VALIDACAO.md).
 
-## Propostas posteriores à 4.4
+## 4.5 · Administração de setores
 
-Avaliar administração modular e preparação da migração. A definição da sequência depende da aprovação do projeto. Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
+Implementada. O [guia de setores](Guia-HemoLabel-4.5.pdf) apresenta o Painel, a organização de várias etiquetas, a aparência compartilhada, a escolha dos controles do operador, as cópias e a transferência de setores. Cada modelo mantém seus próprios campos e regras. Piloto local pendente.
+
+## 4.6 · Em espera
+
+A revisão de estabilidade, a separação de módulos e a preparação de uma eventual migração ficam para uma etapa posterior. Para estudar contas individuais, SQLite e continuidade entre plantões, primeiro mapear os registros oficiais, as permissões e as responsabilidades de cada setor. Preservar a separação entre quem confirma cada etapa e quem imprime.
 
 ## 5.0 · Estudo de aplicativo Windows
 

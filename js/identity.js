@@ -10,7 +10,9 @@ window.SectorIdentity=(()=>{
   const id=name=>name.trim().toLowerCase();
   const base=sector=>({sector,name:'',color:0,logo:''});
   const title=b=>b.name||b.sector||'FSPH / HEMOSE';
-  let pub,workspace,report,raw,editing,initial,revision=0;
+  let pub,workspace,report,raw,editing,initial,revision=0,unitSnapshot,units,selected;
+  const groupKey=u=>'@'+u.id;
+  const current=()=>units.find(u=>groupKey(u)===selected&&$('brandSector').selectedOptions[0]?.dataset.unit);
   function png(s){
     if(s==='')return true;
     if(typeof s!=='string'||s.length>160000||!/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]+=*$/.test(s))return false;
@@ -62,7 +64,10 @@ window.SectorIdentity=(()=>{
   function apply(model){
     const sector=model?.tabs?model.name:'';
     let b;
-    try{b=read().find(v=>id(v.sector)===id(sector))}
+    try{
+      const unit=model&&HemoUnits.owner(HemoUnits.read(),model.name);
+      b=unit?{...unit.brand,sector:unit.name}:read().find(v=>id(v.sector)===id(sector));
+    }
     catch{report?.('Confira as identidades em Administração → Aparência.',true)}
     paint(document.documentElement,b||base(sector),$('stationLogo'),$('stationName'));
   }
@@ -86,21 +91,25 @@ window.SectorIdentity=(()=>{
       confirm('Há alterações de aparência sem salvar. Descartar essas alterações?');
   }
   function pick(){
-    const sector=$('brandSector').value;
-    edit(read(raw).find(v=>id(v.sector)===id(sector))||base(sector));
+    selected=$('brandSector').value;
+    const unit=current();
+    edit(unit?{...unit.brand,sector:unit.name}:read(raw).find(v=>id(v.sector)===id(selected))||base(selected));
     initial=JSON.stringify(editing);
   }
   function prepare(){
     try{
       raw=localStorage.getItem(key);
+      units=HemoUnits.read();unitSnapshot=workspace.snapshot();
       const all=new Map();
       for(const m of [...workspace.library(),...pub.list()])if(m.tabs)all.set(id(m.name),m.name);
       const orphans=read(raw).filter(b=>b.sector&&!all.has(id(b.sector)));
       const sel=$('brandSector');
       sel.replaceChildren(new Option('HEMOSE · Modelos originais e sem abas',''),
+        ...units.map(u=>{const opt=new Option('Setor · '+u.name,groupKey(u));opt.dataset.unit=u.id;return opt}),
         ...[...all.values()].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(n=>new Option(n,n)),
         ...orphans.map(b=>new Option(b.sector+' · sem modelo',b.sector)));
-      sel.value=all.get(id(pub.active?.tabs?pub.active.name:''))||'';
+      const group=pub.active&&HemoUnits.owner(units,pub.active.name);
+      sel.value=group?groupKey(group):all.get(id(pub.active?.tabs?pub.active.name:''))||'';
       pick();
     }catch{
       editing=initial=null;
@@ -136,7 +145,7 @@ window.SectorIdentity=(()=>{
       $('swatches').append(btn);
     });
     $('brandSector').onchange=()=>{
-      if(!leave()){$('brandSector').value=editing.sector;return}
+      if(!leave()){$('brandSector').value=selected;return}
       pick();
     };
     $('printer').addEventListener('cancel',e=>{
@@ -148,7 +157,7 @@ window.SectorIdentity=(()=>{
       }
     },true);
     $('brandName').oninput=e=>{editing.name=e.target.value.trim();preview();msg('')};
-    $('resetBrand').onclick=()=>{edit(base($('brandSector').value));msg('Clique em Salvar aparência para confirmar.')};
+    $('resetBrand').onclick=()=>{edit(base(current()?.name||selected));msg('Clique em Salvar aparência para confirmar.')};
     $('pickLogo').onclick=()=>$('brandFile').click();
     $('clearLogo').onclick=()=>{revision++;editing.logo='';preview();msg('');$('saveBrand').disabled=false};
     $('brandFile').onchange=async e=>{
@@ -164,15 +173,23 @@ window.SectorIdentity=(()=>{
       try{
         if(!workspace.ready()||localStorage.getItem(key)!==raw)
           throw Error('A aparência mudou em outra aba. Reabra Aparência antes de salvar.');
+        const unit=current();
+        if(unit){
+          const {name,color,logo}=editing;
+          const next=units.map(u=>u===unit?{...u,brand:{name,color,logo}}:u);
+          workspace.saveUnits(unitSnapshot,next);
+          units=next;unitSnapshot=workspace.snapshot();initial=JSON.stringify(editing);
+          apply(pub.active);msg('Aparência salva para todos os modelos deste setor.');return;
+        }
         const list=read(raw).filter(v=>id(v.sector)!==id(editing.sector));
         if(editing.logo||editing.name||editing.color)list.push(editing);
         const data=JSON.stringify(clean(list));
         localStorage.setItem(key,data);
         if(localStorage.getItem(key)!==data)throw Error('O navegador não confirmou a gravação.');
-        raw=data;initial=JSON.stringify(editing);apply(pub.active);msg('Aparência salva. Selecione o modelo na tela do operador para conferir.');
+        raw=data;unitSnapshot=workspace.snapshot();initial=JSON.stringify(editing);apply(pub.active);msg('Aparência salva. Selecione o modelo na tela do operador para conferir.');
       }catch(err){msg(err.name==='Error'?err.message:'Sem espaço ou permissão para salvar. Tente uma imagem menor.',true)}
     };
     window.addEventListener('storage',e=>{if(!e.key||e.key===key)apply(pub.active)});
   }
-  return {key,mount,apply,prepare,read,restore};
+  return {key,mount,apply,prepare,read,restore,clean};
 })();

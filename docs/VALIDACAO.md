@@ -2,6 +2,17 @@
 
 Use dados de treinamento até a equipe aprovar cada modelo. Separe o rolo de teste e o leitor de códigos.
 
+## Piloto da 4.5 com setores
+
+- [ ] Fazer backup completo de treinamento na 4.4. Em uma nova pasta, restaurar na 4.5 e conferir os modelos antes de publicar. Guardar uma cópia da versão antiga.
+- [ ] Usar dois setores com modelos distintos. Conferir o modelo inicial do programa e o de cada setor. Filtrar a galeria, cancelar uma troca com dados digitados e conferir as cópias depois de usar Limpar.
+- [ ] Conferir o aviso, a aparência e os botões em telas pequenas, tema escuro e modo simplificado. Confirmar com a equipe que ocultar atalhos não equivale a restringir acesso.
+- [ ] Testar textos longos, hospital livre, valores obrigatórios, listas, posições, códigos, papel e leitura física para cada modelo. Conferir a fila e a resolução no posto.
+- [ ] Duplicar o grupo e importar o arquivo de setor em outro perfil de teste. Conferir os nomes, os textos fixos, as séries independentes e a ausência de publicação automática. Conferir os prefixos com os outros postos.
+- [ ] Restaurar o backup completo de treinamento em um perfil vazio. Conferir a próxima numeração e os vínculos. Testar Desagrupar e verificar se os desenhos continuam na galeria.
+
+Em Chromium passaram as 13 suítes, a migração de um backup criado na 4.4, 24 comparações de saída dos modelos originais, 20 comparações de exemplos do Designer com a 4.4 e três envios simulados. O uso no Windows com a Zebra, o leitor e o QZ Tray reais ainda exige teste no posto. Consulte o [guia da 4.5](../Guia-HemoLabel-4.5.pdf).
+
 ## Piloto da 4.4 com usuários iniciantes
 
 Use uma cópia de treinamento em um perfil separado. Observe a pessoa executar as tarefas sem instruções verbais. Anote onde ela pediu ajuda e repita com o tema escuro. Não registre dados de pacientes.
@@ -27,7 +38,7 @@ Siga o [guia de perfis e lotes](LOTES-4.3.md). O teste automático usa Chromium 
 
 ## Antes de atualizar
 
-1. Salve os desenhos em edição. Registre os nomes da impressora, do setor inicial e dos modelos publicados. Mantenha a pasta original e o mesmo perfil do navegador.
+1. Salve os desenhos em edição. Registre os nomes da impressora, do modelo inicial e dos modelos publicados. Mantenha a pasta original e o mesmo perfil do navegador.
 2. Na 3.9, exporte a galeria em **Designer → Modelos → Backup da galeria**, os padrões em **Administração → Backup → Exportar JSON** e os nomes em **Arquivos → Cadastro e backup de responsáveis → Exportar**. Se não houver desenhos ou nomes, pule a respectiva exportação.
 3. A partir da 4.0, escolha **Administração → Backup → Baixar backup completo**. Guarde o JSON fora da pasta do sistema, em local autorizado. Ele contém nomes, imagens e textos fixos sem criptografia. Um preenchimento salvo com senha permanece no navegador de origem.
 4. Antes de restaurar em um destino que já está em uso, faça também um backup desse destino. Termine a etiqueta em andamento, salve os ajustes e feche as demais abas do HemoLabel.
@@ -44,7 +55,7 @@ Siga o [guia de perfis e lotes](LOTES-4.3.md). O teste automático usa Chromium 
 - [ ] Nome do setor, títulos, ordem das abas, texto livre para hospital, campos obrigatórios e padrões corretos.
 - [ ] Etiqueta de teste com nomes longos, acentos, horários, valores vazios e números com zeros iniciais. Testar os avisos de PAI e prova cruzada nos modelos originais.
 - [ ] Saída de teste em **Designer → Testar** com uma cópia. Conferir posição do topo, dimensões no rolo, corte, margens, textos e todos os códigos com o leitor real.
-- [ ] Após aprovação, publicar e configurar o setor inicial. Fechar e reabrir o programa. Conferir modelo, padrão de fila, resolução, senha, tema e quantidade.
+- [ ] Após aprovação, publicar e configurar o modelo inicial. Fechar e reabrir o programa. Conferir modelo, padrão de fila, resolução, senha, tema e quantidade.
 - [ ] Em uma etiqueta fictícia, verificar o preenchimento, a confirmação e a limpeza dos dados para a próxima etiqueta.
 
 Se a fila aceitar o comando sem soltar a etiqueta, confira o Windows e a impressora antes de repetir. Pode haver trabalhos aguardando impressão.

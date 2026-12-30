@@ -1,5 +1,13 @@
 # Histórico do HemoLabel
 
+## 4.5 · Administração de setores
+
+- Painel de setores, modelos salvos e publicações. A antiga seção Setores passa a se chamar Formulários.
+- Vários modelos por setor, abertura direta no Designer, escolha inicial, aviso, cópias, botões visíveis e identidade visual do grupo. O operador pode filtrar a galeria e cancelar a troca de modelo sem perder os dados.
+- Duplicação, importação e exportação de setor. As cópias entram como rascunhos, com nomes livres e novos prefixos de numeração. O backup completo preserva a relação entre grupos e modelos.
+- Validação antes de salvar, recuperação de gravações interrompidas e aviso de alterações feitas em outra aba. A edição HTML continua local. Ainda não há autenticação individual.
+- [Guia ilustrado para as equipes](Guia-HemoLabel-4.5.pdf) e [roteiro de conferência](docs/VALIDACAO.md).
+
 ## 4.4 · Experiência de uso
 
 - Menu da Administração reorganizado por tarefa, com explicação para cada seção.

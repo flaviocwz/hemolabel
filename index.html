@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HemoLabel 4.4 · HEMOSE</title>
+<title>HemoLabel 4.5 · HEMOSE</title>
 <link rel="icon" href="assets/hemolabel.svg">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="css/styles.css">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="css/advanced.css">
 <link rel="stylesheet" href="css/press.css">
 <link rel="stylesheet" href="css/experience.css">
+<link rel="stylesheet" href="css/units.css">
 </head>
 <body>
 <header><nav>
@@ -164,6 +165,8 @@
 </article>
 <aside id="viewer">
 <div class="title"><h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Pré-visualização</h2><span id="mediaSpec"></span><button class="hintBtn" data-tip="view" aria-label="Ajuda da prévia"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg></button></div>
+<div id="unitPicker" hidden><label for="activeUnit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg> Setor</label><select id="activeUnit"></select></div>
+<div id="operatorNote" hidden></div>
 <div class="tabs" role="group" aria-label="Modelo de etiqueta">
 <button data-model="standard" aria-pressed="true">Padrão</button>
 <button data-model="modern" aria-pressed="false">Moderno</button>
@@ -283,12 +286,13 @@
 <input type="file" hidden id="compatBackupFile" accept=".json,application/json">
 </dialog>
 <dialog id="printer" aria-labelledby="adminTitle">
-<h2 id="adminTitle">Administração <small>HemoLabel 4.4</small></h2>
+<h2 id="adminTitle">Administração <small>HemoLabel 4.5</small></h2>
 <div class="sections" role="group" aria-label="Configurações">
+<button data-pane="hub" aria-controls="hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Painel</button>
 <div class="navGroup">Etiquetas</div>
 <button data-pane="prefs" aria-controls="prefs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m4 0h11M3 12h11m4 0h5M3 18h5m4 0h9M6 4h4v4H6zM13 10h4v4h-4zM8 16h4v4H8z"/></svg>Padrões</button>
 <button data-pane="fields" aria-controls="fields"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H5v17h14V4h-4M9 3h6v4H9zM9 11h6m-6 4h4"/></svg>Campos</button>
-<button data-pane="sectors" aria-controls="sectors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg>Setores</button>
+<button data-pane="sectors" aria-controls="sectors"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg>Formulários</button>
 <button data-pane="appearance" aria-controls="appearance"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M14 8h.2"/></svg>Aparência</button>
 <div class="navGroup">Computador</div>
 <button data-pane="queues" aria-controls="queues"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Impressora</button>
@@ -296,9 +300,30 @@
 <button data-pane="access" aria-controls="access"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Acesso</button>
 </div>
 <div id="settingsBody" tabindex="-1">
-<div id="prefs" class="pane">
-<button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.4</span></button>
+<div id="hub" class="pane" hidden>
+<div class="hubTop"><div><h3>Visão geral</h3><span>Dados deste navegador</span></div>
+<div id="hubShortcut"><button id="launchDesigner"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M10 9v12"/></svg> Designer de etiquetas <span>4.5</span></button></div></div>
 <button hidden id="recoverNotice"></button>
+<div class="unitMetrics">
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg><strong id="hubCount">0</strong><span>Setores</span></div>
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg><strong id="hubDrafts">0</strong><span>Modelos salvos</span></div>
+<div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></svg><strong id="hubLive">0</strong><span>Publicados</span></div>
+</div>
+<div class="hubHeading"><h3>Setores</h3><button id="unitImport"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Importar</button>
+<button id="unitNew" class="navy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Novo setor</button></div>
+<input type="file" id="unitFile" accept="application/json,.json" hidden>
+<div id="hubMsg" role="status" class="ws-msg"></div>
+<div id="unitCards"></div>
+<div id="hubEmpty"><div class="emptyIcon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V3h10v18M15 9h4v12M9 7h2m-2 4h2M9 21v-5h2v5"/></svg></div>
+<strong>Organize as etiquetas da equipe</strong>
+<p>Crie um setor e reúna os modelos usados pela equipe. Os modelos avulsos continuam disponíveis.</p>
+<button id="createForm"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Criar formulário</button></div>
+<div class="hubLinks"><button id="formsLink"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h6"/></svg><span>Formulários e campos<small id="looseCount"></small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+<button id="unitsStyle"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Aparência<small>Cores e logotipo</small></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+<button id="unitsPrint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg><span id="hubQueue"></span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+</div>
+<div id="prefs" class="pane" hidden>
+<div id="designShortcut"></div>
 <h3>Novas etiquetas</h3>
 <p>Valores iniciais que o operador pode editar antes de imprimir.</p>
 <label>Hospital padrão<input id="pHospital" maxlength="90" placeholder="Deixe em branco para digitar a cada etiqueta" autocomplete="off"></label>
@@ -311,22 +336,22 @@
 <label>Tamanho da fonte <output id="pSize"></output><input id="pFont" type="range" min="18" max="36"></label>
 </div>
 <div id="fields" class="pane" hidden>
-<h3>Campos dos modelos originais</h3><p>Para criar abas e parâmetros de outro setor, abra <b>Setores</b>.</p>
+<h3>Campos dos modelos originais</h3><p>Para criar abas e parâmetros de outro setor, abra <b>Formulários</b>.</p>
 <p>Edite os nomes na tela e escolha como preencher os campos. Os títulos impressos seguem o modelo original. Os campos essenciais permanecem obrigatórios.</p>
 <div id="fieldRows"></div>
 </div>
 <div id="sectors" class="pane" hidden>
-<h3>Formulários por setor</h3>
+<h3>Formulários e campos</h3>
 <p>Cada modelo tem suas próprias abas, campos e regras. Crie o formulário, confira o desenho no Designer e publique depois do teste.</p>
-<div class="row"><button id="scNew" class="navy">＋ Novo setor</button><button id="scExample">Exemplo de estoque</button><button id="scOriginal">Copiar campos HEMOSE</button></div>
+<div class="row"><button id="scNew" class="navy">＋ Novo formulário</button><button id="scExample">Exemplo de estoque</button><button id="scOriginal">Copiar campos HEMOSE</button></div>
 <button id="scSmart"><b>Exemplo com regras</b><span>Experimente campos condicionais, datas e numeração</span></button>
 <div id="scList"></div>
 <label>Ao iniciar o HemoLabel<select id="pStartup"></select></label>
-<p>Somente setores publicados podem abrir automaticamente. Use <b>Salvar configurações</b> para guardar essa escolha.</p>
+<p>Somente modelos publicados podem abrir automaticamente. Use <b>Salvar configurações</b> para guardar essa escolha.</p>
 </div>
 <div id="appearance" class="pane" hidden>
 <h3>Identidade do setor</h3>
-<p>Personalize o cabeçalho e os destaques do operador. A etiqueta impressa continua igual.</p>
+<p>Escolha o setor para personalizar todos os seus modelos. A aparência individual fica guardada para quando o modelo estiver avulso. A impressão continua igual.</p>
 <label>Setor ou conjunto de modelos<select id="brandSector"></select></label>
 <div class="brandSample" aria-label="Amostra do cabeçalho"><img id="brandPreview" alt="" hidden><strong id="brandPreviewName"></strong><span>Prévia</span></div>
 <label>Nome no cabeçalho<input id="brandName" maxlength="60" autocomplete="off"></label>
@@ -353,11 +378,11 @@
 </div>
 <div id="backup" class="pane" hidden>
 <h3>Backup completo do sistema</h3>
-<p>Guarde os padrões, a impressora, os responsáveis, o tema, as identidades dos setores, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
+<p>Guarde os padrões, a impressora, os responsáveis, o tema, os setores, as identidades visuais, o modo de uso, os modelos, os contadores, os perfis, os vínculos das planilhas e o histórico em um arquivo JSON. Encerre os lotes antes de migrar.</p>
 <div class="row"><button class="navy" id="backupAll">Baixar backup completo</button><button id="restoreAll">Restaurar ou migrar</button></div>
 <input type="file" accept=".json,application/json" id="backupFiles" hidden multiple>
 <div role="status" id="backupMsg" class="ws-msg"></div>
-<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da versão 4.3, selecione o backup completo em Restaurar ou migrar.</p>
+<p>O arquivo contém nomes e textos fixos sem criptografia. Guarde em local seguro. A senha e os dados preenchidos na etiqueta ficam de fora. Para migrar da 4.4, selecione o backup completo em Restaurar ou migrar.</p>
 <hr><h3>Resgatar um desenho</h3>
 <p>Abra cópias de edições interrompidas, versões anteriores ou modelos excluídos. A etiqueta em uso fica preservada.</p>
 <button id="showRecovery">Histórico e recuperação</button>
@@ -388,6 +413,33 @@
 <div id="adminMsg" role="status"></div></div>
 <div class="adminFoot"><button id="adminTip" class="hintBtn" aria-label="Ajuda desta seção" data-tip="admin"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17v.2"/></svg> Ajuda desta seção</button><button id="leavePanel">Fechar</button><button class="navy" id="savePrefs">Salvar configurações</button></div>
 </dialog>
+<dialog id="unitEdit" class="unitModal ds-modal" aria-labelledby="unitTitle">
+<div class="unitKicker">Administração / Setores</div><h2 id="unitTitle">Novo setor</h2>
+<label>Nome do setor<input id="unitName" maxlength="60" placeholder="Ex. Almoxarifado" autocomplete="off"></label>
+<div class="unitSub"><h3>Modelos do setor</h3><span id="unitSelected"></span></div>
+<p>Marque os modelos da equipe. Só os publicados aparecem para o operador.</p>
+<input id="unitSearch" type="search" placeholder="Procurar modelo" aria-label="Procurar modelo">
+<div id="unitMembers"></div>
+<h3>Tela do operador</h3>
+<div class="unitDefaults"><label>Ao selecionar o setor<select id="unitFirst"></select></label>
+<label>Cópias iniciais<input type="number" min="1" max="100" id="unitQty" placeholder="Padrão geral"></label></div>
+<label>Orientação na tela <small>· opcional, sem dados pessoais</small>
+<input id="unitNote" maxlength="140" placeholder="Ex. Confira o lote e a validade antes de imprimir."></label>
+<div class="unitFlags"><label><input type="checkbox" id="unitBatch">Impressão em lote</label>
+<label><input type="checkbox" id="unitProof">Prova PDF / PNG</label>
+<label><input type="checkbox" id="unitZpl">Baixar ZPL</label></div>
+<p>Essas opções mudam a tela. O modo simplificado continua valendo e um lote pendente pode ser retomado.</p>
+<div id="unitError" role="alert" class="ws-msg"></div>
+<div class="unitFoot"><button id="unitDelete">Desagrupar</button><button id="unitCancel">Cancelar</button><button id="unitSave" class="navy">Salvar setor</button></div></dialog>
+<dialog id="unitTransfer" class="unitModal ds-modal" aria-labelledby="transferHeading">
+<div class="unitKicker">Administração / Setores</div><h2 id="transferHeading">Importar setor</h2>
+<label>Nome no destino<input id="transferName" maxlength="60" autocomplete="off"></label>
+<p id="transferAbout"></p><ul id="transferList"></ul>
+<div id="unitSequences"></div>
+<div class="transferCall">Os modelos entram como rascunhos. Confira os textos fixos, códigos e campos no Designer. Teste e publique cada etiqueta aprovada.</div>
+<div id="transferError" role="alert" class="ws-msg"></div>
+<div class="unitFoot"><button id="transferCancel">Cancelar</button><button id="transferSave" class="navy">Importar setor</button></div>
+</dialog>
 <dialog id="files"><h2><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg> Arquivos locais</h2>
 <p>Salve um único preenchimento criptografado neste navegador. Cada gravação substitui a anterior. A senha não pode ser recuperada.</p>
 <label>Senha de acesso<input id="savepass" type="password" placeholder="Pelo menos 12 caracteres" autocomplete="new-password"></label>
@@ -398,9 +450,10 @@
 <div class="walkActions"><button class="plain" id="walkStop">Pular</button><button id="walkBack">Voltar</button><button id="walkNext" class="navy">Próximo</button></div></dialog>
 <dialog id="tipBox" class="lesson" aria-labelledby="tipTitle" aria-describedby="tipText">
 <div class="tipOver">Ajuda rápida</div><h2 id="tipTitle"></h2><p id="tipText"></p><button class="navy" id="tipDone">Entendi</button></dialog>
-<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Ajuda do HemoLabel 4.4</h2>
+<dialog id="help" aria-labelledby="helpTitle"><h2 id="helpTitle">Ajuda do HemoLabel 4.5</h2>
 <button id="replay" class="navy"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M10 8l6 4-6 4z"/></svg> Conheça a tela em 4 passos</button>
 <p>Use o botão de interrogação em cada seção ou pressione <b>F1</b> com um campo selecionado. Para ampliar a área de trabalho, use <b>Tela cheia</b> no topo.</p>
+<a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.5.pdf">Guia 4.5 · Painel e setores</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.4.pdf">Guia 4.4 · Uso diário e aparência</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.3.pdf">Guia 4.3 · Perfis, planilhas e lotes</a>
 <a class="guide" target="_blank" rel="noopener" href="Guia-HemoLabel-4.2.pdf">Guia ilustrado · Designer e campos 4.2</a>
@@ -671,7 +724,7 @@
 
 <dialog id="scEditor" class="ds-modal" aria-labelledby="scHeading">
 <div class="ds-sub"><h2 id="scHeading">Abas e campos</h2><button id="scClose" aria-label="Fechar editor">×</button></div>
-<div class="sc-top"><label>Nome do setor ou modelo<input id="scName" maxlength="60" placeholder="Ex. Almoxarifado"></label>
+<div class="sc-top"><label>Nome do modelo<input id="scName" maxlength="60" placeholder="Ex. Entrada de materiais"></label>
 <button id="scSee" aria-pressed="false">Ver formulário</button></div>
 <div id="scBuild">
 <section><div class="sc-line"><h3>Abas</h3><button id="scAddTab" title="Adicionar aba">＋ Aba</button></div>
@@ -790,6 +843,8 @@
 <script src="js/batch.js"></script>
 <script src="js/identity.js"></script>
 <script src="js/experience.js"></script>
+<script src="js/units.js"></script>
+<script src="js/unit-panel.js"></script>
 <script src="js/workspace.js"></script>
 <script src="js/designer.js"></script>
 <script src="js/qz-tray.js"></script>

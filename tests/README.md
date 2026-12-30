@@ -16,6 +16,7 @@ python tests/advanced.py
 python tests/rules.py
 python tests/batch.py
 python tests/experience.py
+python tests/units.py
 ```
 
 | Arquivo | O que verifica |
@@ -31,6 +32,7 @@ python tests/experience.py
 | advanced.py | Grupos, tabelas, edição proporcional, margens, guias, ZPL filtrado e formato 5 nas quatro posições |
 | rules.py | Regras, máscaras, cálculos, datas, impressão simulada, reimpressão, falha, concorrência e restauração de séries |
 | experience.py | Tutorial e ajuda, foco, validação, tela cheia, personalização, imagem, migração e dispositivos estreitos |
+| units.py | Painel, agrupamento, cópias, seletor inicial, cancelamento de troca, filtros, aparência, séries, arquivo de setor, migração completa, reversão e telas estreitas |
 | batch.py | Perfis, calibração, CSV, Excel, provas, lote, concorrência, falha, retomada e backup |
 
 Para validar o PC e a impressora, use o [roteiro do setor](../docs/VALIDACAO.md).

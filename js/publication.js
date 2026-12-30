@@ -33,6 +33,7 @@ window.setupPublished = function setupPublished(app){
     let models=[];
     try{models=list().sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
     catch{app.error('Não foi possível abrir os modelos publicados. Confira o armazenamento local.')}
+    models=UnitPanel.options(models,active);
     menu.replaceChildren(new Option('Selecionar etiqueta…',''),...models.map(m=>new Option(m.name,m.name)));
     $('publishedBox').hidden=!models.length&&!active;
     if(!active)return;

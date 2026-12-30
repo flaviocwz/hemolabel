@@ -4,7 +4,7 @@
 
 ## Teste em dois minutos
 
-Em **Administração → Setores → Exemplo com regras**, clique em **Ver formulário**. Mude Destino para Externo, escreva um hospital fictício e digite AB0123 em Lote. Confira o hífen, a aba Conferência e os campos calculados. Volte para Interno e veja o hospital sair do formulário. O prazo de sete dias é um exemplo de treinamento.
+Em **Administração → Formulários → Exemplo com regras**, clique em **Ver formulário**. Mude Destino para Externo, escreva um hospital fictício e digite AB0123 em Lote. Confira o hífen, a aba Conferência e os campos calculados. Volte para Interno e veja o hospital sair do formulário. O prazo de sete dias é um exemplo de treinamento.
 
 Clique em **Continuar editando**. Para levar o exemplo ao Designer, escolha um nome disponível e clique em **Salvar e abrir Designer**. Confira a saída e os dados fictícios antes de testar. Para utilizar o formulário no setor, publique o modelo aprovado.
 
@@ -39,7 +39,7 @@ Comandos desconhecidos, parâmetros fora desse conjunto e itens além da área �
 
 ## Regras e cálculos
 
-Selecione um campo em **Administração → Setores** e use **Regras e cálculos**. As regras ficam no modelo e acompanham o backup. Teste cada possibilidade em **Ver formulário** e com uma impressão de amostra. Ao alterar um setor já publicado, salve o rascunho e publique a revisão aprovada.
+Selecione um campo em **Administração → Formulários** e use **Regras e cálculos**. As regras ficam no modelo e acompanham o backup. Teste cada possibilidade em **Ver formulário** e com uma impressão de amostra. Ao alterar um setor já publicado, salve o rascunho e publique a revisão aprovada.
 
 - **Texto livre** aceita máscara opcional. Use A para letra, # para dígito e * para letra ou número. Deixe em branco para o hospital. Para montar uma referência, junte dois campos com um separador.
 - **Número** permite soma, subtração e multiplicação de dois valores. Os resultados usam até oito casas decimais. Os cálculos destinam-se à identificação e organização do setor. Não use para conduta clínica, dose ou decisão de compatibilidade.
